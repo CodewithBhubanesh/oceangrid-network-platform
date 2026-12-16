@@ -12,6 +12,9 @@ for i in $(seq 1 "$PORT_COUNT"); do
     done
     ip link set "eth$i" up
 done
+if [ -n "${SITE:-}" ]; then
+    . /og-zones.sh
+fi
 if [ "$ROLE" = pc ]; then
     ip addr replace "$ADDRESS" dev eth1
     ip route replace default via "$GATEWAY"

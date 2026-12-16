@@ -5,8 +5,8 @@ import json
 import re
 import time
 
-from model import AS, CLIENT, IMAGE, LAN, NODES, PROVIDERS, RID, ROOT, SITES, other, peers
-from og import call, inventory, on, require_lab, vty
+from model import AS, CLIENT, IMAGE, LAN, NODES, PROVIDERS, RID, ROOT, SITES, ZONES, other, peers
+from og import PREFIX, call, inventory, on, require_lab, vty
 
 
 def expect(value, message):
@@ -136,11 +136,15 @@ def snapshot(failed=False):
             "icmp": parallel(SITES, ping)}
 
 
-def wiring(n):
+def wiring(n, segmented=False):
     addrs = json.loads(on(n, "ip", "-j", "-4", "addr", "show"))
     actual = {a["ifname"]: i["local"]+"/"+str(i["prefixlen"]) for a in addrs
               for i in a["addr_info"] if i["scope"] == "global"}
-    expect(actual == {p.name: p.cidr for p, _ in peers(n)}, f"{n}: addresses {actual}")
+    expected = {p.name: p.cidr for p, _ in peers(n)}
+    if segmented and n.endswith(("-pc", "-lan")):
+        base = expected.pop("eth1")
+        expected.update({f"eth1.{v}": base.replace(".50.", f".{v}.") for v in ZONES})
+    expect(actual == expected, f"{n}: addresses {actual}")
     if not n.endswith("-pc"):
         expect(not on(n, "ip", "-4", "route", "show", "default"), f"{n} unexpected default")
         on(n, "vtysh", "-C", "-f", "/etc/frr/frr.conf")
@@ -149,10 +153,14 @@ def wiring(n):
 
 def verify():
     require_lab()
+    mode = call("docker", "inspect", "-f", '{{index .Config.Labels "oceangrid.profile"}}',
+                PREFIX+"ship-pc")
+    segmented = mode == "segmented"
     wait_for(lambda: edges("wan-a"))
-    result = {"runtime": metadata(), "network_mode": "none", "nodes": inventory(),
-              "addresses": parallel(NODES, wiring), "baseline": wait_for(snapshot)}
-    save("baseline", result)
+    result = {"runtime": metadata(), "profile": mode, "network_mode": "none", "nodes": inventory(),
+              "addresses": wait_for(lambda: parallel(NODES, lambda n: wiring(n, segmented))),
+              "baseline": wait_for(snapshot)}
+    save("tagged" if segmented else "baseline", result)
 
 
 if __name__ == "__main__":

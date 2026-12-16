@@ -14,3 +14,9 @@ The first pre-convergence probe lost 2/2. A subsequent validation timed out when
 | [Cold regression](evidence/regression.json) | 797.4 ms | 2193.4 ms | 1/100 | 0/100 |
 
 Each timestamp is an observation including the Docker command, polling and scheduling, not a measurement of exact downtime. BusyBox ping requested 100 ms spacing. Each stable phase also passed five probes per direction and a 25-packet burst checked against both WAN receive counters. Four eBGP sessions became three and returned to four. No static route was inserted. Five offline tests passed including forced verification failure with link restoration.
+
+## Tagged access
+
+A first negative test unexpectedly reached the IT gateway from passenger IPv4. The Linux local table took precedence over VRF lookup. Ingress policy fixed it. The [segmented regression](evidence/segmented-regression.json) recorded 55 tests per site per state (A, B, A). All 66 allowed probes replied. The 264 expected denials matched 264 measured ingress drops. Each state validated the two DHCP leases, local DNS A answers, VLAN and VRF bindings, and 10 additional replies counted in each passenger queue. [Address and control-plane evidence](evidence/tagged.json).
+
+With tags, both FIBs were observed on B after 1075.8 ms and A after 2161.3 ms. Each direction missed one of 100 during the cut and none during restoration. The clean demo removed the deployment.

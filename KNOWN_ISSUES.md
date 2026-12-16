@@ -4,3 +4,5 @@ GitHub authentication is intentionally deferred. Two simulated providers share o
 
 WSL can shut down after its last active client exits. Docker's default always-restart policy brought containers back without veth links. The lab now sets restart-policy no. Keep a WSL session open or use a single run. If stopped, use og.py down followed by up. Containerlab Linux nodes are privileged. Only run the pinned trusted image and reviewed config.
 FRR on this WSL kernel logs unsupported link settings and disables MPLS. IPv4 unicast is tested. No MPLS dependency.
+
+IPv6 is local to each test VLAN. The intersite dynamic path and IT lease service are IPv4. The same client namespace represents five trusted lab interfaces. Packet-filter checks cover ICMP reachability and the listed service transactions. They are not a general firewall certification. The tagged profile depends on WSL 802.1Q, VRF, clsact, flower and TBF support.

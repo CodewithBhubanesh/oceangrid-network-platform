@@ -7,7 +7,8 @@ from time import monotonic, sleep
 
 from check import edges, expect, metadata, parallel, save, snapshot, stamp, wait_for
 from model import CLIENT, PROVIDERS, SITES, other
-from og import on, require_lab
+from og import PREFIX, call, on, require_lab
+from segments import verify_zones
 
 CUT = ("ship-edge", "ip", "link", "set", "eth2")
 COUNT = 100
@@ -76,9 +77,11 @@ def prove_path(selected):
     return {"rx_delta_by_provider_ship_and_hq": delta, "burst": output.splitlines()[-2]}
 
 
-def phase(failed):
+def phase(failed, segmented):
     data = wait_for(lambda: snapshot(failed))
     data["forwarding"] = prove_path(data["selected"])
+    if segmented:
+        data["segments"] = verify_zones()
     return data
 
 
@@ -88,16 +91,21 @@ def interrupt(*_):
 
 def exercise(name="incident"):
     require_lab()
-    result = {"runtime": metadata(), "before": phase(False)}
+    profile = call("docker", "inspect", "-f", '{{index .Config.Labels "oceangrid.profile"}}',
+                   PREFIX+"ship-pc")
+    segmented = profile == "segmented"
+    if segmented:
+        name = "segmented-" + name
+    result = {"runtime": metadata(), "profile": profile, "before": phase(False, segmented)}
     print("Primary path and standby confirmed", flush=True)
     try:
         result["cut"] = transition("down", "wan-b")
-        result["backup"] = phase(True)
+        result["backup"] = phase(True, segmented)
         print("Ship A down, verified B in both directions", flush=True)
         result["restore"] = transition("up", "wan-a")
     finally:
         on(*CUT, "up")
-    result["after"] = phase(False)
+    result["after"] = phase(False, segmented)
     result["completed_utc"] = stamp()
     save(name, result)
     for key in ("cut", "restore"):

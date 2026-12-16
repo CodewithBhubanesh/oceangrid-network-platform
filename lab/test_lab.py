@@ -37,6 +37,7 @@ class IncidentTests(TestCase):
 
     def test_link_restoration_even_on_failed_verification(self):
         with patch.object(incident, "require_lab"), patch.object(incident, "metadata"), \
+                patch.object(incident, "call", return_value="lite"), \
                 patch.object(incident, "phase", side_effect=[{}, AssertionError("fault")]), \
                 patch.object(incident, "transition"), patch.object(incident, "on") as invoke:
             with self.assertRaisesRegex(AssertionError, "fault"):

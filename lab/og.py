@@ -54,7 +54,9 @@ def vty(n, command):
 def cli():
     p = argparse.ArgumentParser()
     p.add_argument("action", choices=["up", "down", "status", "restore"])
-    action = p.parse_args().action
+    p.add_argument("--segmented", action="store_true", help="up with tagged access and local services")
+    args = p.parse_args()
+    action = args.action
     if action == "status":
         print(json.dumps(inventory(), sort_keys=True))
     elif action == "up":
@@ -64,7 +66,7 @@ def cli():
         RUN.mkdir(exist_ok=True)
         if not OWNER.exists():
             OWNER.write_text(secrets.token_hex(12))
-        render(OWNER.read_text().strip())
+        render(OWNER.read_text().strip(), args.segmented)
         call("containerlab", "deploy", "-t", str(TOPO), "--skip-post-deploy", timeout=180)
         require_lab()
         print("Eight OceanGrid nodes running with network mode none")

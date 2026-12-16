@@ -4,6 +4,6 @@ Use Ubuntu from the Git root. Read AGENTS.md and PROJECT_STATUS.md. Levels are q
 
 | Level | ID | Needs | Status | Acceptance | Next exact action |
 |---|---|---|---|---|---|
-| HEAVY | SEG-4 | FAIL-3 | Ready | Tagged gateways and negative IPv4/IPv6 probes on A and B | Add VLAN subinterfaces and VRFs to access routers |
-| STANDARD | AUTO-5 | SEG-4 | Waiting | Config drift found and reversible | Add source-versus-running config assertions |
-| LIGHT | DOC-4 | SEG-4 | Waiting | Address plan reflects deployed segments | Update the LAN table in ARCHITECTURE.md |
+| HEAVY | AUTO-5 | SEG-4 | Ready | Detect and reverse a preference change | Add preflight backups and check a live route-map rollback |
+| STANDARD | DC-6 | AUTO-5 | Waiting | Real two-spine ECMP survives a cut | Specify an isolated fabric inventory |
+| LIGHT | DOC-5 | AUTO-5 | Waiting | Instructions match rerun | Record backup and restore commands |

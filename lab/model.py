@@ -3,6 +3,8 @@ from dataclasses import dataclass
 from ipaddress import ip_interface, ip_network
 from pathlib import Path
 import shutil
+import hashlib
+import urllib.request
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,6 +19,24 @@ PROVIDERS = ("wan-a", "wan-b")
 NODES = tuple(f"{s}-{r}" for s in SITES for r in ("pc", "lan", "edge")) + PROVIDERS
 RID = {n: f"10.255.0.{i}" for i, n in enumerate(NODES, 1)}
 TOPO = RUN / "oglite.clab.yml"
+DNS_URL = "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/dnsmasq-2.91-r1.apk"
+DNS_SHA = "ea0cdcf3fabad410f961a3b70c51d04a1d43d945811880b04698a44a948410d5"
+ZONES = {10: "passenger", 20: "crew", 30: "administration", 40: "billing", 50: "it"}
+
+
+def prepare_services():
+    # Offline on subsequent deployments. The access container also checks the APK signature.
+    dest = RUN / "dnsmasq.apk"
+    if not dest.is_file():
+        with urllib.request.urlopen(DNS_URL, timeout=45) as response:
+            data = response.read(1024 * 1024)
+        if hashlib.sha256(data).hexdigest() != DNS_SHA:
+            raise ValueError("unexpected dnsmasq package digest")
+        dest.write_bytes(data)
+    if hashlib.sha256(dest.read_bytes()).hexdigest() != DNS_SHA:
+        raise ValueError("cached dnsmasq package digest mismatch")
+    for script in ("zones.sh", "lease.sh"):
+        shutil.copyfile(ROOT / "lab" / script, RUN / script)
 
 
 @dataclass(frozen=True)
@@ -75,13 +95,14 @@ def validate():
         raise ValueError("unwired node")
 
 
-def router(node):
+def router(node, segmented=False):
     edge = node.endswith("-edge")
     local = site(node)
     cfg = ["frr defaults traditional", f"hostname {node}", "log stdout warnings",
            "service integrated-vtysh-config", "ip forwarding"]
     for port, peer in peers(node):
-        cfg += ["!", f"interface {port.name}", f" description to-{peer.node}",
+        name = port.name + (".50" if segmented and peer.node.endswith("-pc") else "")
+        cfg += ["!", f"interface {name}", f" description to-{peer.node}",
                 f" ip address {port.cidr}"]
         if node not in PROVIDERS and peer.node not in PROVIDERS:
             cfg += [" ip ospf area 0.0.0.0"]
@@ -130,22 +151,29 @@ def router(node):
     return "\n".join(cfg + ["!", "end", ""])
 
 
-def render(owner):
+def render(owner, segmented=False):
     validate()
     RUN.mkdir(exist_ok=True)
     shutil.copyfile(ROOT / "lab" / "boot.sh", RUN / "boot.sh")
+    if segmented:
+        prepare_services()
     nodes = {}
     for n in NODES:
         is_pc = n.endswith("-pc")
         env = {"PORT_COUNT": str(len(peers(n))), "ROLE": n.split("-")[-1]}
         binds = ["./boot.sh:/og-boot.sh:ro"]
+        if segmented and n.endswith(("-pc", "-lan")):
+            env.update(SITE=CLIENT[site(n)].split(".")[1], ZONES=" ".join(map(str, ZONES)))
+            binds += ["./zones.sh:/og-zones.sh:ro"]
+            binds += ["./lease.sh:/og-lease.sh:ro" if is_pc else "./dnsmasq.apk:/dnsmasq.apk:ro"]
         if is_pc:
             host, gateway = peers(n)[0]
             env.update(ADDRESS=host.cidr, GATEWAY=gateway.ip)
         else:
-            (RUN / (n+".conf")).write_text(router(n))
+            (RUN / (n+".conf")).write_text(router(n, segmented))
             binds += [f"./{n}.conf:/og-frr.conf:ro"]
-        nodes[n] = {"env": env, "binds": binds, "labels": {"oceangrid.owner": owner},
+        nodes[n] = {"env": env, "binds": binds, "labels": {"oceangrid.owner": owner,
+                    "oceangrid.profile": "segmented" if segmented else "lite"},
                     "sysctls": {"net.ipv4.ip_forward": "0" if is_pc else "1"}}
     data = {"name": LAB, "mgmt": {"skip-when-unused": True, "external-access": False},
             "topology": {"defaults": {"kind": "linux", "image": IMAGE, "network-mode": "none",

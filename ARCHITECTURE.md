@@ -20,3 +20,9 @@ Each site is an independent OSPF domain. Only the access router attaches to the 
 | Expansion | Additional ships reserve separate /28 blocks in 10.254.0.0/16 and 10.253.0.0/16. Reserve 10.252.0.0/16 for DC fabrics and 10.255.0.0/16 for router IDs |
 
 The site edge always holds the even WAN address. The providers hold odd addresses. Router IDs are identifiers, never advertised as client space. The ship-side A link is the primary fault domain. There is one edge and one access router per site, so neither chassis redundancy nor a measured maritime circuit is implied.
+
+## Segmented access profile
+
+The access-to-client veth is an 802.1Q trunk. Each site uses a single tagged endpoint namespace for resource efficiency. VLANs 10, 20, 30 and 40 have independent Linux VRFs with tables 1010 through 1040 on clients and routers. The client may reach its own dual-stack gateway. A router-side unreachable default stops fallback, and ingress flower filters block other destinations before Linux's local routing rule. IPv6 neighbor discovery remains allowed. These are controlled lab endpoints, not hostile-tenant isolation.
+
+Tagged VLAN 50 uses the default routing table. Only its IPv4 /24 reaches OSPF and eBGP. Per-site dnsmasq provides an IT lease and local records for ship.it.og.test and hq.it.og.test with upstream resolution disabled. Static local IPv6 uses the address plan above. The passenger egress token bucket on each access router is configured at 10 Mbit/s. The test checks the configured rate and packet counter, not achieved throughput.
