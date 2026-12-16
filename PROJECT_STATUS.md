@@ -1,3 +1,3 @@
 # Status
 
-Lightweight phases 0–3 and the scoped phase 4 access profile passed from a fresh deployment. Both profiles were torn down with A restored. Segmentation covers five tagged zones at ship and HQ, IPv6 locally, IPv4 IT WAN access and DHCP/DNS on IT. No IPv6 WAN routing or five-ship fleet yet. GitHub deferred.
+Lightweight phases 0–3, scoped phase 4 service isolation and phase 5 change rehearsal passed live. The six running configs matched their backups after rollback. Lab removed after verification. GitHub deferred. Next build the standalone data-centre fabric.

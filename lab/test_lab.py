@@ -26,6 +26,13 @@ class ModelTests(TestCase):
                     self.assertIn(f"neighbor {peer.ip} route-map TO-{peer.node} out", cfg)
             self.assertNotIn("permit 0.0.0.0/0", cfg)
 
+    def test_tagged_it_only_enters_ospf(self):
+        for s in model.SITES:
+            cfg = model.router(s+"-lan", True)
+            self.assertIn("interface eth1.50\n", cfg)
+            self.assertNotIn("interface eth1\n", cfg)
+            self.assertEqual(cfg.count(" ip ospf area "), 2)
+
 
 class IncidentTests(TestCase):
     def test_gap_accounting(self):

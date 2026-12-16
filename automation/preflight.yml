@@ -1,0 +1,27 @@
+---
+- name: Validate generated lab inventory against running FRR
+  hosts: routers
+  gather_facts: false
+  any_errors_fatal: true
+  tasks:
+    - name: Require local scoped container names
+      ansible.builtin.assert:
+        that:
+          - ansible_connection == "local"
+          - inventory_hostname in ['ship-edge', 'hq-edge', 'ship-lan', 'hq-lan', 'wan-a', 'wan-b']
+          - target == 'clab-oglite-' ~ inventory_hostname
+          - ports | length >= 2
+    - name: Check mounted startup config syntax
+      ansible.builtin.command:
+        argv: [docker, exec, "{{ target }}", vtysh, -C, -f, /etc/frr/frr.conf]
+      changed_when: false
+    - name: Collect live IPv4 address assignments
+      ansible.builtin.command:
+        argv: [docker, exec, "{{ target }}", ip, -j, -4, address, show]
+      register: live
+      changed_when: false
+    - name: Match each planned address to the correct interface
+      ansible.builtin.assert:
+        that:
+          - item.value.split('/')[0] in (live.stdout | from_json | selectattr('ifname', 'equalto', item.key) | map(attribute='addr_info') | flatten | map(attribute='local') | list)
+      loop: "{{ ports | dict2items }}"

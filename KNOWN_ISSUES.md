@@ -6,3 +6,5 @@ WSL can shut down after its last active client exits. Docker's default always-re
 FRR on this WSL kernel logs unsupported link settings and disables MPLS. IPv4 unicast is tested. No MPLS dependency.
 
 IPv6 is local to each test VLAN. The intersite dynamic path and IT lease service are IPv4. The same client namespace represents five trusted lab interfaces. Packet-filter checks cover ICMP reachability and the listed service transactions. They are not a general firewall certification. The tagged profile depends on WSL 802.1Q, VRF, clsact, flower and TBF support.
+
+The change drill is scoped to one known policy and an in-memory FRR change. It does not automatically replay arbitrary backups or repair arbitrary drift. Unrelated changes cause the final digest check to fail.

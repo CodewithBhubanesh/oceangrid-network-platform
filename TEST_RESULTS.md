@@ -20,3 +20,7 @@ Each timestamp is an observation including the Docker command, polling and sched
 A first negative test unexpectedly reached the IT gateway from passenger IPv4. The Linux local table took precedence over VRF lookup. Ingress policy fixed it. The [segmented regression](evidence/segmented-regression.json) recorded 55 tests per site per state (A, B, A). All 66 allowed probes replied. The 264 expected denials matched 264 measured ingress drops. Each state validated the two DHCP leases, local DNS A answers, VLAN and VRF bindings, and 10 additional replies counted in each passenger queue. [Address and control-plane evidence](evidence/tagged.json).
 
 With tags, both FIBs were observed on B after 1075.8 ms and A after 2161.3 ms. Each direction missed one of 100 during the cut and none during restoration. The clean demo removed the deployment.
+
+## Controlled drift
+
+[Change evidence](evidence/change.json) shows four Ansible checks on each of six routers, no preflight changes or failures, and a 200 to 80 local preference change on ship-edge. The ship FIB selected 10.254.0.5 via eth3. Restoring the backed-up preference returned both edges to A. All six SHA-256 hashes matched their original running configs and the same snapshot routine retested both directions.

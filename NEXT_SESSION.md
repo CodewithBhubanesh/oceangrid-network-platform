@@ -4,6 +4,6 @@ Use Ubuntu from the Git root. Read AGENTS.md and PROJECT_STATUS.md. Levels are q
 
 | Level | ID | Needs | Status | Acceptance | Next exact action |
 |---|---|---|---|---|---|
-| HEAVY | AUTO-5 | SEG-4 | Ready | Detect and reverse a preference change | Add preflight backups and check a live route-map rollback |
-| STANDARD | DC-6 | AUTO-5 | Waiting | Real two-spine ECMP survives a cut | Specify an isolated fabric inventory |
-| LIGHT | DOC-5 | AUTO-5 | Waiting | Instructions match rerun | Record backup and restore commands |
+| HEAVY | DC-6 | AUTO-5 | Ready | Two equal paths, one on cut, two on restore | Generate two leaves and two spines using the pinned FRR image |
+| STANDARD | FLEET-7 | DC-6 | Waiting | One to five sites with preflight limits | Parameterize site allocation and HQ neighbor filters |
+| LIGHT | DOC-6 | DC-6 | Waiting | Rerun from the command guide | Document the fabric failure target |

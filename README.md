@@ -32,3 +32,7 @@ python3 lab/og.py down
 Keep Ubuntu open during a manual lab. Use `python3 lab/og.py status` to check ownership and state. A forced interrupt may leave A down. Use `python3 lab/og.py restore` to bring it up. For stale nodes after WSL shutdown or a partial deployment, run `python3 lab/og.py down` and deploy again. Preserve the ignored .run directory while deployed. The owner marker prevents adopting another deployment.
 
 Read [the packet path](ARCHITECTURE.md), [recorded tests](TEST_RESULTS.md), [limitations](KNOWN_ISSUES.md) and [the roadmap](PROJECT_SPEC.md). The environment is local and the company is fictional.
+
+### Scoped change rehearsal
+
+From a live segmented lab, after check.py, run `python3 lab/automation.py`. Requires system Jinja2 and an ansible-playbook on PATH or under ~/.venvs/oceangrid/bin. The Ansible inventory uses local Docker exec. No SSH keys or agent are needed. Inventory and six pre-change FRR configs go to .run, only checksums and scoped diagnostics to evidence/change.json. The exercise lowers the ship's preference for A and restores just that setting from backup in a finally block. A killed process can be recovered by a fresh deployment. Do not apply to real routers.

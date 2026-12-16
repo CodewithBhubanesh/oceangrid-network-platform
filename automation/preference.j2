@@ -1,0 +1,4 @@
+route-map FROM-wan-a permit 10
+ match ip address prefix-list HQ
+ set local-preference {{ preference }}
+exit
