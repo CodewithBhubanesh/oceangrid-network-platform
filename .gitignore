@@ -1,0 +1,11 @@
+.run/
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+clab-*/
+*.pcap*
+*.key
+*.pem
+*.tfstate*
+.terraform/

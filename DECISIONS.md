@@ -1,0 +1,6 @@
+# Decision log
+
+1. Isolate every namespace with Docker network mode none. Use explicit veth links and local Docker exec. Skip unused management networking. No host route, physical interface, published port or cloud dependency.
+2. Use two access routers so OSPF actually carries LAN routes. Use independent provider ASes and mirrored policy to make return-path failures observable. Prefer primary by local preference on both sides.
+3. Reuse one immutable FRR image for routers and tool-only endpoints. Run only the needed daemons. No extra appliance image or Docker Desktop. Keep generated files outside Git.
+4. Record actual route and traffic samples with monotonic times. Local timing includes Docker and host scheduling. A link cut tests carrier loss, not satellite impairment or provider blackholing.
