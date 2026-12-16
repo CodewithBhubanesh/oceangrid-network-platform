@@ -1,0 +1,250 @@
+{
+  "addresses": {
+    "hq-edge": {
+      "eth1": "10.253.0.2/31",
+      "eth2": "10.254.0.2/31",
+      "eth3": "10.254.0.6/31"
+    },
+    "hq-lan": {
+      "eth1": "10.100.50.1/24",
+      "eth2": "10.253.0.3/31"
+    },
+    "hq-pc": {
+      "eth1": "10.100.50.10/24"
+    },
+    "ship-edge": {
+      "eth1": "10.253.0.0/31",
+      "eth2": "10.254.0.0/31",
+      "eth3": "10.254.0.4/31"
+    },
+    "ship-lan": {
+      "eth1": "10.1.50.1/24",
+      "eth2": "10.253.0.1/31"
+    },
+    "ship-pc": {
+      "eth1": "10.1.50.10/24"
+    },
+    "wan-a": {
+      "eth1": "10.254.0.1/31",
+      "eth2": "10.254.0.3/31"
+    },
+    "wan-b": {
+      "eth1": "10.254.0.5/31",
+      "eth2": "10.254.0.7/31"
+    }
+  },
+  "baseline": {
+    "bgp": {
+      "hq-edge": {
+        "established": [
+          "10.254.0.3",
+          "10.254.0.7"
+        ],
+        "routes": {
+          "10.1.50.0/24": [
+            {
+              "as_path": "65101 65001",
+              "best": true,
+              "preference": 200,
+              "via": "10.254.0.3"
+            },
+            {
+              "as_path": "65102 65001",
+              "best": false,
+              "preference": 100,
+              "via": "10.254.0.7"
+            }
+          ],
+          "10.100.50.0/24": [
+            {
+              "as_path": "",
+              "best": true,
+              "preference": 100,
+              "via": "0.0.0.0"
+            }
+          ]
+        }
+      },
+      "ship-edge": {
+        "established": [
+          "10.254.0.1",
+          "10.254.0.5"
+        ],
+        "routes": {
+          "10.1.50.0/24": [
+            {
+              "as_path": "",
+              "best": true,
+              "preference": 100,
+              "via": "0.0.0.0"
+            }
+          ],
+          "10.100.50.0/24": [
+            {
+              "as_path": "65101 65000",
+              "best": true,
+              "preference": 200,
+              "via": "10.254.0.1"
+            },
+            {
+              "as_path": "65102 65000",
+              "best": false,
+              "preference": 100,
+              "via": "10.254.0.5"
+            }
+          ]
+        }
+      },
+      "wan-a": {
+        "established": [
+          "10.254.0.0",
+          "10.254.0.2"
+        ],
+        "routes": {
+          "10.1.50.0/24": [
+            {
+              "as_path": "65001",
+              "best": true,
+              "preference": 100,
+              "via": "10.254.0.0"
+            }
+          ],
+          "10.100.50.0/24": [
+            {
+              "as_path": "65000",
+              "best": true,
+              "preference": 100,
+              "via": "10.254.0.2"
+            }
+          ]
+        }
+      },
+      "wan-b": {
+        "established": [
+          "10.254.0.4",
+          "10.254.0.6"
+        ],
+        "routes": {
+          "10.1.50.0/24": [
+            {
+              "as_path": "65001",
+              "best": true,
+              "preference": 100,
+              "via": "10.254.0.4"
+            }
+          ],
+          "10.100.50.0/24": [
+            {
+              "as_path": "65000",
+              "best": true,
+              "preference": 100,
+              "via": "10.254.0.6"
+            }
+          ]
+        }
+      }
+    },
+    "edge_fib": {
+      "hq": {
+        "dev": "eth2",
+        "dst": "10.1.50.0/24",
+        "gateway": "10.254.0.3",
+        "protocol": "bgp"
+      },
+      "ship": {
+        "dev": "eth2",
+        "dst": "10.100.50.0/24",
+        "gateway": "10.254.0.1",
+        "protocol": "bgp"
+      }
+    },
+    "icmp": {
+      "hq": [
+        "PING 10.1.50.10 (10.1.50.10): 56 data bytes",
+        "64 bytes from 10.1.50.10: seq=0 ttl=59 time=1.569 ms",
+        "64 bytes from 10.1.50.10: seq=1 ttl=59 time=0.103 ms",
+        "64 bytes from 10.1.50.10: seq=2 ttl=59 time=0.122 ms",
+        "64 bytes from 10.1.50.10: seq=3 ttl=59 time=0.110 ms",
+        "64 bytes from 10.1.50.10: seq=4 ttl=59 time=0.119 ms",
+        "",
+        "--- 10.1.50.10 ping statistics ---",
+        "5 packets transmitted, 5 packets received, 0% packet loss",
+        "round-trip min/avg/max = 0.103/0.404/1.569 ms"
+      ],
+      "ship": [
+        "PING 10.100.50.10 (10.100.50.10): 56 data bytes",
+        "64 bytes from 10.100.50.10: seq=0 ttl=59 time=0.173 ms",
+        "64 bytes from 10.100.50.10: seq=1 ttl=59 time=0.231 ms",
+        "64 bytes from 10.100.50.10: seq=2 ttl=59 time=0.150 ms",
+        "64 bytes from 10.100.50.10: seq=3 ttl=59 time=0.222 ms",
+        "64 bytes from 10.100.50.10: seq=4 ttl=59 time=0.246 ms",
+        "",
+        "--- 10.100.50.10 ping statistics ---",
+        "5 packets transmitted, 5 packets received, 0% packet loss",
+        "round-trip min/avg/max = 0.150/0.204/0.246 ms"
+      ]
+    },
+    "ospf": {
+      "hq-edge": {
+        "neighbor": "10.255.0.5",
+        "route": {
+          "dev": "eth1",
+          "dst": "10.100.50.0/24",
+          "gateway": "10.253.0.3",
+          "protocol": "ospf"
+        },
+        "state": "Full/-"
+      },
+      "hq-lan": {
+        "neighbor": "10.255.0.6",
+        "route": {
+          "dev": "eth2",
+          "dst": "10.1.50.0/24",
+          "gateway": "10.253.0.2",
+          "protocol": "ospf"
+        },
+        "state": "Full/-"
+      },
+      "ship-edge": {
+        "neighbor": "10.255.0.2",
+        "route": {
+          "dev": "eth1",
+          "dst": "10.1.50.0/24",
+          "gateway": "10.253.0.1",
+          "protocol": "ospf"
+        },
+        "state": "Full/-"
+      },
+      "ship-lan": {
+        "neighbor": "10.255.0.3",
+        "route": {
+          "dev": "eth2",
+          "dst": "10.100.50.0/24",
+          "gateway": "10.253.0.0",
+          "protocol": "ospf"
+        },
+        "state": "Full/-"
+      }
+    },
+    "selected": "wan-a",
+    "utc": "2026-12-16T22:14:19.630+00:00"
+  },
+  "network_mode": "none",
+  "nodes": {
+    "hq-edge": "running",
+    "hq-lan": "running",
+    "hq-pc": "running",
+    "ship-edge": "running",
+    "ship-lan": "running",
+    "ship-pc": "running",
+    "wan-a": "running",
+    "wan-b": "running"
+  },
+  "runtime": {
+    "containerlab": "0.83.0",
+    "docker": "29.10.2",
+    "frr": "10.7.1_git",
+    "image": "quay.io/frrouting/frr:10.7.1@sha256:e995beaa50fdc9edb35eadcfefa29b7f062cc06f2b812613789b68fa541554d2",
+    "utc": "2026-12-16T22:14:15.667+00:00"
+  }
+}
