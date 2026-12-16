@@ -5,3 +5,12 @@ Phase 0 preflight confirmed Containerlab 0.83.0, Docker 29.10.2, Ubuntu's Python
 ## Lightweight routing
 
 The first pre-convergence probe lost 2/2. A subsequent validation timed out when WSL restarted and the original containers lacked links. After specifying restart policy no, adding vtysh.conf to each router and waiting for the FIB, a destroy/deploy/check passed. [Baseline](evidence/baseline.json) contains eight-node IPv4 inventory, four established eBGP sessions checked at both ends, two Full OSPF adjacencies, permitted BGP tables, kernel next hops and five replies each way.
+
+## Provider A carrier failure and recovery
+
+| Evidence | Command start to both FIBs on B | Back on A | Cut loss each way | Restore loss each way |
+|---|---:|---:|---:|---:|
+| [First run](evidence/incident.json) | 1081.2 ms | 2152.9 ms | 1/100 | 0/100 |
+| [Cold regression](evidence/regression.json) | 797.4 ms | 2193.4 ms | 1/100 | 0/100 |
+
+Each timestamp is an observation including the Docker command, polling and scheduling, not a measurement of exact downtime. BusyBox ping requested 100 ms spacing. Each stable phase also passed five probes per direction and a 25-packet burst checked against both WAN receive counters. Four eBGP sessions became three and returned to four. No static route was inserted. Five offline tests passed including forced verification failure with link restoration.

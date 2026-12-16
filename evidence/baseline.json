@@ -161,27 +161,27 @@
     "icmp": {
       "hq": [
         "PING 10.1.50.10 (10.1.50.10): 56 data bytes",
-        "64 bytes from 10.1.50.10: seq=0 ttl=59 time=1.569 ms",
-        "64 bytes from 10.1.50.10: seq=1 ttl=59 time=0.103 ms",
-        "64 bytes from 10.1.50.10: seq=2 ttl=59 time=0.122 ms",
-        "64 bytes from 10.1.50.10: seq=3 ttl=59 time=0.110 ms",
-        "64 bytes from 10.1.50.10: seq=4 ttl=59 time=0.119 ms",
+        "64 bytes from 10.1.50.10: seq=0 ttl=59 time=0.940 ms",
+        "64 bytes from 10.1.50.10: seq=1 ttl=59 time=0.227 ms",
+        "64 bytes from 10.1.50.10: seq=2 ttl=59 time=0.244 ms",
+        "64 bytes from 10.1.50.10: seq=3 ttl=59 time=0.255 ms",
+        "64 bytes from 10.1.50.10: seq=4 ttl=59 time=0.241 ms",
         "",
         "--- 10.1.50.10 ping statistics ---",
         "5 packets transmitted, 5 packets received, 0% packet loss",
-        "round-trip min/avg/max = 0.103/0.404/1.569 ms"
+        "round-trip min/avg/max = 0.227/0.381/0.940 ms"
       ],
       "ship": [
         "PING 10.100.50.10 (10.100.50.10): 56 data bytes",
-        "64 bytes from 10.100.50.10: seq=0 ttl=59 time=0.173 ms",
-        "64 bytes from 10.100.50.10: seq=1 ttl=59 time=0.231 ms",
-        "64 bytes from 10.100.50.10: seq=2 ttl=59 time=0.150 ms",
-        "64 bytes from 10.100.50.10: seq=3 ttl=59 time=0.222 ms",
-        "64 bytes from 10.100.50.10: seq=4 ttl=59 time=0.246 ms",
+        "64 bytes from 10.100.50.10: seq=0 ttl=59 time=0.179 ms",
+        "64 bytes from 10.100.50.10: seq=1 ttl=59 time=0.153 ms",
+        "64 bytes from 10.100.50.10: seq=2 ttl=59 time=0.131 ms",
+        "64 bytes from 10.100.50.10: seq=3 ttl=59 time=0.103 ms",
+        "64 bytes from 10.100.50.10: seq=4 ttl=59 time=0.091 ms",
         "",
         "--- 10.100.50.10 ping statistics ---",
         "5 packets transmitted, 5 packets received, 0% packet loss",
-        "round-trip min/avg/max = 0.150/0.204/0.246 ms"
+        "round-trip min/avg/max = 0.091/0.131/0.179 ms"
       ]
     },
     "ospf": {
@@ -227,7 +227,7 @@
       }
     },
     "selected": "wan-a",
-    "utc": "2026-12-16T22:14:19.630+00:00"
+    "utc": "2026-12-16T22:17:41.786+00:00"
   },
   "network_mode": "none",
   "nodes": {
@@ -245,6 +245,6 @@
     "docker": "29.10.2",
     "frr": "10.7.1_git",
     "image": "quay.io/frrouting/frr:10.7.1@sha256:e995beaa50fdc9edb35eadcfefa29b7f062cc06f2b812613789b68fa541554d2",
-    "utc": "2026-12-16T22:14:15.667+00:00"
+    "utc": "2026-12-16T22:17:39.471+00:00"
   }
 }

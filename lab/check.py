@@ -1,13 +1,12 @@
 """Evidence for wiring, OSPF, eBGP policy, installed routes and real ICMP."""
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
-from pathlib import Path
 import json
 import re
 import time
 
 from model import AS, CLIENT, IMAGE, LAN, NODES, PROVIDERS, RID, ROOT, SITES, other, peers
-from og import PREFIX, call, inventory, on, require_lab, vty
+from og import call, inventory, on, require_lab, vty
 
 
 def expect(value, message):
