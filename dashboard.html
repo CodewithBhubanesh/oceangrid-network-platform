@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OceanGrid · WAN reliability</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f4f5;color:#112e41;font:15px/1.45 "Segoe UI",Arial,sans-serif;--green:#067864;--rule:#d9e3e6}header{background:#0d283b;color:white}header>div,main{width:min(1200px,93%);margin:auto}header>div,.bar,.line{display:flex;align-items:center;justify-content:space-between;gap:14px}header>div{height:68px}.brand{display:flex;align-items:center;gap:11px;font-weight:650;font-size:22px;letter-spacing:-.7px}small,.sub{font-size:13px;color:#536b79}header small{color:#b5cdd5}.badge,.label{font-size:11px;letter-spacing:1.35px;font-weight:700;text-transform:uppercase}.badge{padding:6px 12px;border:1px solid #526d7d;border-radius:20px;color:#ccf5ed}main{padding:28px 0}.bar{margin-bottom:22px;flex-wrap:wrap}.label{color:#567181}h1{font-size:clamp(26px,3vw,36px);letter-spacing:-1.2px;margin:2px 0;font-weight:650}h2{font-size:17px;margin:0;letter-spacing:-.3px}button{font:inherit;cursor:pointer;color:inherit;background:white;border:1px solid var(--rule);border-radius:8px;padding:10px 16px}button:hover{border-color:#007d73}button:focus-visible{outline:3px solid #1b95a2}button:disabled{opacity:.5;cursor:default}button#play{background:var(--green);border:0;color:white;font-weight:600;min-width:142px}.panel{background:white;border:1px solid var(--rule);border-radius:14px;overflow:hidden}.grid{display:grid;gap:18px;grid-template-columns:2.1fr 1fr}.sea{background:#0d3046;color:#f0fbff;padding:20px 22px 12px;display:flex;flex-direction:column;justify-content:space-between}.sea small{color:#b0cdd6}.sea svg{display:block;width:100%;max-height:288px}.status{font-size:13px;font-weight:600;color:#70efcf}.warn{color:#ffc179}.route{fill:none;stroke:#68889c;stroke-width:2;stroke-dasharray:5 7}.route.on{stroke:#5be3c2;stroke-width:4;stroke-dasharray:none}.route.lost{stroke:#ffb179}.hop rect{fill:#1a435b;stroke:#628192}.hop.on rect{fill:#115048;stroke:#5be3c2}.hop.lost rect{fill:#503b34;stroke:#ffb179}.hop text,svg text{font-family:inherit;fill:#edf8fc;font-size:15px;text-anchor:middle}.hop .note,.note{font-size:12px;fill:#bad1da}.legend{display:flex;gap:18px;flex-wrap:wrap;color:#c0dbe3;font-size:12px;padding-bottom:6px}.legend i{display:inline-block;border-top:3px solid #5be3c2;width:24px;margin:0 6px 3px 0}.legend i.dim{border-top:2px dashed #82a1b5}.legend i.warn{border-top:2px dashed #ffb179}aside{padding:20px}.events{display:grid;gap:8px;margin:16px 0}.events button{text-align:left;display:grid;grid-template-columns:10px 1fr auto;align-items:center;gap:10px;padding:12px}.events b{font-size:14px}.events small{display:block;font-size:12px;margin-top:3px}.events button[aria-pressed=true]{border-color:#177a70;background:#ebf9f6}.events button[aria-pressed=true]:nth-child(2){border-color:#df9341;background:#fff6e9}.dot{width:9px;height:9px;background:#18a48b;border-radius:100%}.events button:nth-child(2) .dot{background:#df8734}time,.num{font-variant-numeric:tabular-nums}time{font:12px monospace;color:#455f6e}.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0}.stats div{padding:17px 22px;border-right:1px solid var(--rule)}.stats span{display:block;font-size:27px;font-weight:650;letter-spacing:-.7px}.chart{padding:18px 22px}.chart svg{width:100%;display:block;height:104px}.chart input{width:100%;accent-color:#067864}.chart text{fill:#526d7d;font-size:12px}footer{margin:16px 0}.sub a{color:var(--green)}@media(max-width:900px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats div{padding:13px 15px}.sea{padding:16px 12px}.brand+small{display:none}.chart{padding:14px}.stats span{font-size:22px}.chart .line{flex-wrap:wrap}.legend{gap:10px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand"><svg width="38" height="36" viewBox="0 0 40 36" fill="none" stroke="#60e2c2" stroke-width="3"><path d="M2 14 Q10 7 18 14 T36 14 M2 22 Q10 15 18 22 T36 22 M2 30 Q10 23 18 30 T36 30"/><circle cx="28" cy="5" r="3"/></svg>OceanGrid</div><small>Maritime network operations</small><span class="badge" id="mode">Recorded drill</span></div></header>
+<main>
+<section class="bar"><div><div class="label" id="date"></div><h1>Ship 01 to headquarters</h1><div class="sub" id="subtitle">Dual-provider WAN · Controlled failover</div></div><button id="play">▶ Play incident</button></section>
+<div class="grid">
+<section class="panel sea"><div class="line"><h2>Forwarding path</h2><span class="status" id="status" aria-live="polite"></span></div>
+<svg viewBox="0 0 660 248" role="img" aria-label="Ship edge and headquarters connected by two parallel WAN providers">
+<defs><pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#285069"/></pattern></defs>
+<rect width="660" height="248" fill="url(#dots)"/>
+<path id="patha" class="route" d="M113 124 C174 124 166 53 251 53 H409 C494 53 486 124 547 124"/>
+<path id="pathb" class="route" d="M113 124 C174 124 166 195 251 195 H409 C494 195 486 124 547 124"/>
+<g stroke="#b7e5f1" stroke-width="2.4" fill="#163f55"><rect x="35" y="84" width="80" height="80" rx="20"/><rect x="545" y="84" width="80" height="80" rx="20"/></g>
+<g stroke="#d0f7ff" stroke-linejoin="round" fill="none" stroke-width="2.5"><path d="M55 126 L75 119 L95 126 L88 139 H62 Z M61 123 V111 H89 V123 M68 111 V104 H80 V111 M75 119 V139 M53 146 q6 -5 12 0 t12 0 t12 0 t10 0"/><path d="M561 146 H609 M566 145 V113 L584 103 V145 M584 119 H603 V145 M573 117 H578 M573 126 H578 M573 135 H578 M590 126 H596 M590 135 H596"/></g>
+<text x="75" y="186">Ship 01</text><text x="75" y="204" class="note">AS 65001</text><text x="585" y="186">HQ</text><text x="585" y="204" class="note">AS 65000</text>
+<g class="hop" id="hopa"><rect x="250" y="23" width="160" height="60" rx="12"/><text x="330" y="48">WAN A · Primary</text><text x="330" y="67" class="note" id="peera"></text></g>
+<g class="hop" id="hopb"><rect x="250" y="165" width="160" height="60" rx="12"/><text x="330" y="190">WAN B · Backup</text><text x="330" y="209" class="note" id="peerb"></text></g></svg>
+<div class="legend"><span><i></i>Selected</span><span><i class="dim"></i>Standby</span><span><i class="warn"></i>Peer down</span></div>
+</section>
+<aside class="panel"><div class="line"><h2>Incident timeline</h2><small>UTC</small></div><div class="events" id="events"></div><div class="sub" id="alert"></div></aside>
+</div>
+<section class="stats panel num"><div><small>Round trip · mean</small><span id="rtt"></span></div><div><small>Jitter · mean change</small><span id="jitter"></span></div><div><small>Probe loss</small><span id="loss"></span></div><div><small>BGP peers · ship</small><span id="peers"></span></div></section>
+<section class="panel chart"><div class="line"><h2>Round-trip time <small>ms</small></h2><small id="sample"></small></div>
+<svg id="plot" role="img" aria-label="Round-trip measurements over time" viewBox="0 0 1000 106" preserveAspectRatio="none"></svg>
+<input type="range" id="scrub" min="0" value="0" aria-label="Select probe sample"><div class="line"><time id="start"></time><small>5 probes per sample</small><time id="end"></time></div></section>
+<footer class="sub">Measured in the isolated OceanGrid lab. Sampled loss can miss packets lost between windows. <a href="evidence/monitoring.json" id="source">View recorded evidence</a></footer>
+</main>
+<script type="application/json" id="record">{"rows":[{"rtt_ms":0.1482,"jitter_ms":0.031,"loss_percent":0,"probe_success":1,"ts":1797504839.649,"a":1,"a_peer":1,"a_tx":4474,"b":0,"b_peer":1,"b_tx":2868},{"rtt_ms":0.1558,"jitter_ms":0.0852,"loss_percent":0,"probe_success":1,"ts":1797504842.345,"a":1,"a_peer":1,"a_tx":5219,"b":0,"b_peer":1,"b_tx":3193},{"rtt_ms":0.201,"jitter_ms":0.1205,"loss_percent":0,"probe_success":1,"ts":1797504848.812,"a":0,"a_peer":0,"a_tx":6219,"b":1,"b_peer":1,"b_tx":3886},{"rtt_ms":0.1904,"jitter_ms":0.125,"loss_percent":0,"probe_success":1,"ts":1797504851.287,"a":0,"a_peer":0,"a_tx":6219,"b":1,"b_peer":1,"b_tx":4448},{"rtt_ms":0.19,"jitter_ms":0.0387,"loss_percent":0,"probe_success":1,"ts":1797504856.554,"a":0,"a_peer":1,"a_tx":7738,"b":1,"b_peer":1,"b_tx":6441},{"rtt_ms":0.1752,"jitter_ms":0.0692,"loss_percent":0,"probe_success":1,"ts":1797504859.004,"a":1,"a_peer":1,"a_tx":8688,"b":0,"b_peer":1,"b_tx":7158},{"rtt_ms":0.151,"jitter_ms":0.0515,"loss_percent":0,"probe_success":1,"ts":1797504861.431,"a":1,"a_peer":1,"a_tx":9503,"b":0,"b_peer":1,"b_tx":7328}],"events":[{"alerts":[],"provider":"wan-a","utc":"2026-12-17T10:54:03.760+00:00","key":"healthy","index":1},{"alerts":["PrimaryWanLost"],"provider":"wan-b","utc":"2026-12-17T10:54:12.526+00:00","key":"fault","index":3},{"alerts":[],"provider":"wan-a","utc":"2026-12-17T10:54:22.575+00:00","key":"recovery","index":6}]}</script>
+<script>
+const $=id=>document.getElementById(id), put=(id,value)=>$(id).textContent=value;
+const recorded=JSON.parse($('record').textContent);
+let data=recorded,index=recorded.events[0]?.index??0,mode='replay',timer;
+const utc=t=>new Date(t).toISOString().slice(11,19);
+function draw(){
+ const rows=data.rows,row=rows[index],live=mode==='live';
+ put('date',new Date(row.ts*1000).toISOString().slice(0,10)+' · WAN reliability');
+ put('mode',({replay:'Recorded drill',starting:'Starting · showing archive',live:'Live drill',complete:'Completed drill',offline:'Disconnected · last sample'})[mode]);
+ put('subtitle',live?'Live telemetry · Automatic link cut and recovery':'Dual-provider WAN · Controlled failover');
+ $('play').disabled=live;$('scrub').disabled=live;
+ $('source').hidden=data!==recorded||location.protocol!=='file:';
+ const active=row.a?'A':row.b?'B':'—';
+ put('status',active==='—'?'No selected route':'Forwarding via WAN '+active);
+ $('status').className='status'+(row.a?'':' warn');
+ for(const k of ['a','b']){
+  const title=row[k]?'on':row[k+'_peer']?'':'lost';
+  for(const what of ['path','hop'])$(what+k).setAttribute('class',(what==='path'?'route ':'hop ')+title);
+  put('peer'+k,'eBGP · '+(row[k+'_peer']?'Established':'Down'));
+ }
+ const selected=data.events.filter(x=>x.index<=index).at(-1);
+ const labels=[['Primary verified','WAN A preferred'],['Primary lost','Backup path selected'],['Primary restored','WAN A preferred again']];
+ $('events').replaceChildren();
+ labels.forEach(([label,desc],i)=>{
+   const e=data.events[i],btn=document.createElement('button');
+   btn.innerHTML='<i class="dot"></i><div><b>'+label+'</b><small>'+desc+'</small></div><time>'+(e?utc(e.utc):'Pending')+'</time>';
+   btn.disabled=!e||live;btn.setAttribute('aria-pressed',String(!!e&&e===selected));
+   btn.onclick=()=>{pause();index=e.index;draw()};$('events').append(btn)
+ });
+ put('alert',!selected?'Before first alert check':selected.alerts.length?'Alertmanager · '+selected.alerts.join(', '):'Alertmanager · No active alerts at checkpoint');
+ const fmt=n=>n==null?'—':n.toFixed(3)+' ms';
+ put('rtt',fmt(row.rtt_ms));put('jitter',fmt(row.jitter_ms));put('loss',row.loss_percent+'%');put('peers',(row.a_peer+row.b_peer)+' / 2');
+ put('sample','Sample '+(index+1)+' of '+rows.length+' · '+utc(row.ts*1000)+' UTC');
+ put('start',utc(rows[0].ts*1000));put('end',utc(rows.at(-1).ts*1000));
+ $('scrub').max=rows.length-1;$('scrub').value=index;
+ const peak=Math.max(.01,...rows.map(x=>x.rtt_ms||0))*1.15;
+ const x=i=>8+984*(rows[i].ts-rows[0].ts)/(rows.at(-1).ts-rows[0].ts||1),y=n=>98-n/peak*92;
+ let plot=[8,53,98].map(v=>'<path d="M8 '+v+'H992" stroke="#e2ebee"/>').join('');
+ plot+='<path stroke="#658396" stroke-dasharray="4 4" d="M'+x(index)+' 4V102"/>';
+ rows.forEach((r,i)=>{if(r.rtt_ms==null)return;
+ if(i&&rows[i-1].rtt_ms!=null)plot+='<path d="M'+x(i-1)+' '+y(rows[i-1].rtt_ms)+' L'+x(i)+' '+y(r.rtt_ms)+'" fill="none" stroke="#138778" stroke-width="2.6"/>';
+ plot+='<circle cx="'+x(i)+'" cy="'+y(r.rtt_ms)+'" r="'+(i===index?6:4)+'" fill="'+(r.b?'#df8734':'#067864')+'"><title>'+fmt(r.rtt_ms)+'</title></circle>'});
+ $('plot').innerHTML=plot;
+}
+function pause(){clearInterval(timer);timer=null;put('play','▶ Play incident')}
+$('play').onclick=()=>{if(timer)return pause();index=0;draw();put('play','Ⅱ Pause');timer=setInterval(()=>{index++;draw();if(index>=data.rows.length-1)pause()},1400)};
+$('scrub').oninput=e=>{pause();index=Number(e.target.value);draw()};
+draw();
+async function poll(){
+ try{const r=await fetch('/api/state',{cache:'no-store'});const s=await r.json();
+ if(mode!==s.mode||s.mode==='live'){pause();mode=s.mode;data=s.data||recorded;index=data===recorded?0:data.rows.length-1;draw()}}
+ catch{if(mode==='live'||mode==='starting'){mode='offline';draw()}}
+ setTimeout(poll,1300)
+}
+if(location.protocol==='http:'&&['127.0.0.1','localhost'].includes(location.hostname))poll();
+</script></body></html>

@@ -1,5 +1,4 @@
 """WAN monitoring and recovery drill. Run in Ubuntu, never inside a privileged web app."""
-import argparse
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 import json
@@ -117,7 +116,8 @@ class Stack:
         dash = self.get(3000, "/api/dashboards/uid/og-wan")["dashboard"]
         expect(len(dash["panels"]) == 8, "missing Grafana panels")
         query = self.get(3000, "/api/datasources/proxy/uid/ogprom/api/v1/query?query=og_probe_success")
-        expect(query["data"]["result"][0]["value"][1] == "1", "no live dashboard data")
+        results = query["data"]["result"]
+        expect(len(results) == 1 and results[0]["value"][1] == "1", "no live dashboard data")
         return {"version": info["version"], "uid": dash["uid"], "panels": len(dash["panels"]),
                 "probe_via_datasource": 1}
 
@@ -140,8 +140,8 @@ def managed():
         call("docker", "image", "inspect", "--format", "{{.Id}}", image)
     stack = Stack()
     DATA.mkdir(parents=True, exist_ok=True)
-    subprocess.run([*LAB_CLI, "up"], check=True)
     try:
+        subprocess.run([*LAB_CLI, "up"], check=True)
         wait_for(snapshot)
         sample()
         stack.boot()
@@ -152,11 +152,12 @@ def managed():
         subprocess.run([*LAB_CLI, "down"], check=True)
 
 
-def record(stack, failed, samples):
+def record(stack, failed, samples, publish):
     deadline = time.monotonic()+75
     last = "waiting for rule transition"
     while time.monotonic() < deadline:
         samples.append(sample())
+        publish()
         try:
             observed = stack.observe(failed)
             if observed:
@@ -167,32 +168,38 @@ def record(stack, failed, samples):
     raise RuntimeError(last)
 
 
-def drill(stack):
+def drill(stack, publish):
     report = {"runtime": metadata(), "images": IMAGES, "samples": []}
     samples = report["samples"]
-    report["healthy"] = record(stack, False, samples)
+    def refresh():
+        publish(report)
+    report["healthy"] = record(stack, False, samples, refresh)
     report["grafana"] = wait_for(stack.dashboard, timeout=60)
     print("Grafana and Prometheus verified", flush=True)
+    refresh()
     require_lab()
     try:
         on(*CUT, "down")
-        report["fault"] = record(stack, True, samples)
+        report["fault"] = record(stack, True, samples, refresh)
+        refresh()
         report["backup_icmp"] = wait_for(lambda: snapshot(True))["icmp"]
         print("Alertmanager confirmed PrimaryWanLost on WAN B", flush=True)
     finally:
         on(*CUT, "up")
-    report["recovery"] = record(stack, False, samples)
+    report["recovery"] = record(stack, False, samples, refresh)
+    refresh()
     report["restored_icmp"] = wait_for(snapshot)["icmp"]
     return report
 
 
-def main():
+def main(publish=lambda report: None, name="monitoring"):
     signal.signal(signal.SIGTERM, interrupt)
     with managed() as stack:
-        report = drill(stack)
+        report = drill(stack, publish)
     expect(not inventory() and not monitors(), "incomplete teardown")
     report["remaining_containers"] = 0
-    save("monitoring", report)
+    save(name, report)
+    return report
 
 
 if __name__ == "__main__":

@@ -4,6 +4,6 @@ Use Ubuntu from the Git root. Read AGENTS.md and PROJECT_STATUS.md. Levels are q
 
 | Level | ID | Needs | Status | Acceptance | Next exact action |
 |---|---|---|---|---|---|
-| HEAVY | MON-8C | MON-8B | Ready | Browser can replay and follow live samples | Build read-only view backed by evidence/monitoring.json |
-| STANDARD | P0-CHECK | MON-8C | Waiting | Cold repeat and browser checks pass | Rerun the monitored drill |
-| LIGHT | DOC-8 | P0-CHECK | Waiting | One-page demo commands | Finish README and handover |
+| HEAVY | P0-CHECK | MON-8C | Ready | Clean archive passes with no leftovers | Run bash lab/demo.sh --segmented in a new git archive copy |
+| STANDARD | MON-TEST | MON-8C | Ready | Replay and probe tests pass | Add offline evidence checks in lab/test_monitor.py |
+| LIGHT | DOC-8 | P0-CHECK | Waiting | Self-contained demo | Update README.md and HANDOVER.md |

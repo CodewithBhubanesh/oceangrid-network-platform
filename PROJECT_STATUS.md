@@ -1,3 +1,3 @@
-# Recovery · day 1
+# Delivery status · 17 December 2026
 
-Fresh six-node ECMP and 12-container monitoring drills passed. Eight Grafana panels loaded and its Prometheus datasource returned live reachability. Alertmanager fired on the real ship uplink cut and cleared after restoration. Both runs tore down. Next P0 step is a portable operator dashboard and clean reproduction instructions. See TEST_RESULTS.md. GitHub deferred.
+Recovered at 5925e3f. The six-node ECMP test and two independent monitored drills passed. Grafana returned the provisioned eight panels and a live probe. Verified WAN A → B → A and the alert lifecycle in a browser. The dashboard also embeds the first recording for offline use. No project containers remained after the drills. A fresh segmented demo from a clean archive is next. GitHub stays deferred. See TEST_RESULTS.md.
