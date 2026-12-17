@@ -24,3 +24,7 @@ With tags, both FIBs were observed on B after 1075.8 ms and A after 2161.3 ms. E
 ## Controlled drift
 
 [Change evidence](evidence/change.json) shows four Ansible checks on each of six routers, no preflight changes or failures, and a 200 to 80 local preference change on ship-edge. The ship FIB selected 10.254.0.5 via eth3. Restoring the backed-up preference returned both edges to A. All six SHA-256 hashes matched their original running configs and the same snapshot routine retested both directions.
+
+## Standalone DC
+
+[Fabric evidence](evidence/fabric.json) shows two equal weight-1 kernel next hops on each leaf, only spine2 while leaf1:eth2 was down, and two paths again on restoration. Client ping passed 5/5 in both directions at all three stable checkpoints. The test validated all 30 replies and removed all six nodes. No claim is made about packet loss during convergence or per-flow traffic distribution.

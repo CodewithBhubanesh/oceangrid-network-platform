@@ -36,3 +36,7 @@ Read [the packet path](ARCHITECTURE.md), [recorded tests](TEST_RESULTS.md), [lim
 ### Scoped change rehearsal
 
 From a live segmented lab, after check.py, run `python3 lab/automation.py`. Requires system Jinja2 and an ansible-playbook on PATH or under ~/.venvs/oceangrid/bin. The Ansible inventory uses local Docker exec. No SSH keys or agent are needed. Inventory and six pre-change FRR configs go to .run, only checksums and scoped diagnostics to evidence/change.json. The exercise lowers the ship's preference for A and restores just that setting from backup in a finally block. A killed process can be recovered by a fresh deployment. Do not apply to real routers.
+
+### Data centre
+
+Run `python3 lab/fabric.py` for an independent six-node fabric. It tests both ECMP paths in the FIB, cuts leaf1:eth2 toward spine1, validates the surviving route on each leaf, restores the link and removes the lab. `python3 lab/fabric.py --down` recovers a stopped run. See [fabric.json](evidence/fabric.json).

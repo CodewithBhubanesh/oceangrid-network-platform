@@ -18,19 +18,19 @@ def call(*cmd, timeout=30):
     return p.stdout.strip()
 
 
-def inventory():
-    ids = call("docker", "ps", "-aq", "--filter", "name=^/"+PREFIX).split()
+def inventory(prefix=PREFIX, names=NODES, owner=OWNER):
+    ids = call("docker", "ps", "-aq", "--filter", "name=^/"+prefix).split()
     if not ids:
         return {}
-    if not OWNER.is_file():
+    if not owner.is_file():
         raise RuntimeError("lab name already in use, no ownership record")
-    token = OWNER.read_text().strip()
+    token = owner.read_text().strip()
     rows = {}
     fmt = '{{.Name}} {{index .Config.Labels "oceangrid.owner"}} {{.HostConfig.NetworkMode}} {{.State.Status}}'
     for line in call("docker", "inspect", "-f", fmt, *ids).splitlines():
         name, label, mode, status = line.split()
-        node = name.removeprefix("/"+PREFIX)
-        if node not in NODES or label != token or mode != "none":
+        node = name.removeprefix("/"+prefix)
+        if node not in names or label != token or mode != "none":
             raise RuntimeError("foreign or non-isolated container, refusing operation")
         rows[node] = status
     return rows

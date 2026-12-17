@@ -5,3 +5,4 @@
 - Phase 3. Added guarded link cut, bidirectional loss measurement, FIB and provider counter validation, automatic recovery, offline tests and cold regression.
 - Phase 4. Tagged segment option, kernel VRFs and ingress policy, DHCP/DNS, IPv6 gateway checks, passenger shaping and negative checks on both paths.
 - Phase 5. Python-generated address inventory, local Ansible preflight, running backups, Jinja2 policy change, live drift verification and scoped rollback.
+- Phase 6. Standalone leaf-spine eBGP, kernel ECMP and a six-node cut/restore/cleanup regression.

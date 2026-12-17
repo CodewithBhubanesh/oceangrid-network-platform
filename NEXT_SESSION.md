@@ -4,6 +4,6 @@ Use Ubuntu from the Git root. Read AGENTS.md and PROJECT_STATUS.md. Levels are q
 
 | Level | ID | Needs | Status | Acceptance | Next exact action |
 |---|---|---|---|---|---|
-| HEAVY | DC-6 | AUTO-5 | Ready | Two equal paths, one on cut, two on restore | Generate two leaves and two spines using the pinned FRR image |
-| STANDARD | FLEET-7 | DC-6 | Waiting | One to five sites with preflight limits | Parameterize site allocation and HQ neighbor filters |
-| LIGHT | DOC-6 | DC-6 | Waiting | Rerun from the command guide | Document the fabric failure target |
+| HEAVY | FLEET-7 | DC-6 | Ready | Five dual-homed ships, HQ, working DC and one isolated failure | Reuse Fabric and scoped access policies |
+| STANDARD | LIMIT-7 | DC-6 | Ready | Invalid size and inadequate memory block deployment | Add offline capacity tests |
+| LIGHT | DOC-7 | FLEET-7 | Waiting | Reproducible fleet command and assumptions | Update README and addresses |

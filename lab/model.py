@@ -175,9 +175,13 @@ def render(owner, segmented=False):
         nodes[n] = {"env": env, "binds": binds, "labels": {"oceangrid.owner": owner,
                     "oceangrid.profile": "segmented" if segmented else "lite"},
                     "sysctls": {"net.ipv4.ip_forward": "0" if is_pc else "1"}}
-    data = {"name": LAB, "mgmt": {"skip-when-unused": True, "external-access": False},
+    write_topology(LAB, nodes, LINKS, TOPO)
+
+
+def write_topology(name, nodes, links, path):
+    data = {"name": name, "mgmt": {"skip-when-unused": True, "external-access": False},
             "topology": {"defaults": {"kind": "linux", "image": IMAGE, "network-mode": "none",
                                       "restart-policy": "no", "cmd": "/bin/sh /og-boot.sh"},
                          "nodes": nodes,
-                         "links": [{"endpoints": [a.endpoint, b.endpoint]} for a, b in LINKS]}}
-    TOPO.write_text(yaml.safe_dump(data, sort_keys=False))
+                         "links": [{"endpoints": [a.endpoint, b.endpoint]} for a, b in links]}}
+    path.write_text(yaml.safe_dump(data, sort_keys=False))

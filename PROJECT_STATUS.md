@@ -1,3 +1,3 @@
 # Status
 
-Lightweight phases 0–3, scoped phase 4 service isolation and phase 5 change rehearsal passed live. The six running configs matched their backups after rollback. Lab removed after verification. GitHub deferred. Next build the standalone data-centre fabric.
+Through phase 6, verified the one-ship network, segmented access, change rehearsal and standalone ECMP fabric. Both labs are down after successful tests. The measured fabric evidence survived the session break. The next gate is a resource-aware five-ship WAN. GitHub deferred.

@@ -26,3 +26,7 @@ The site edge always holds the even WAN address. The providers hold odd addresse
 The access-to-client veth is an 802.1Q trunk. Each site uses a single tagged endpoint namespace for resource efficiency. VLANs 10, 20, 30 and 40 have independent Linux VRFs with tables 1010 through 1040 on clients and routers. The client may reach its own dual-stack gateway. A router-side unreachable default stops fallback, and ingress flower filters block other destinations before Linux's local routing rule. IPv6 neighbor discovery remains allowed. These are controlled lab endpoints, not hostile-tenant isolation.
 
 Tagged VLAN 50 uses the default routing table. Only its IPv4 /24 reaches OSPF and eBGP. Per-site dnsmasq provides an IT lease and local records for ship.it.og.test and hq.it.og.test with upstream resolution disabled. Static local IPv6 uses the address plan above. The passenger egress token bucket on each access router is configured at 10 Mbit/s. The test checks the configured rate and packet counter, not achieved throughput.
+
+## Standalone DC
+
+Two spines share AS 65200. Leaves 1 and 2 use AS 65201 and 65202 and originate 10.110.1.0/24 and 10.110.2.0/24. Four point-to-point /31 links start at 10.252.0.0. Each leaf allows only the other service subnet inbound and its own outbound. Equal AS paths plus maximum-paths 2 install two kernel next hops. This is a routed underlay without EVPN or VXLAN.

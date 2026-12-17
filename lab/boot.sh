@@ -23,7 +23,7 @@ fi
 case "$ROLE" in
     edge) daemons="bgpd ospfd" ;;
     lan)  daemons="ospfd" ;;
-    a|b)  daemons="bgpd" ;;
+    a|b|bgp)  daemons="bgpd" ;;
     *) exit 2 ;;
 esac
 for daemon in $daemons; do

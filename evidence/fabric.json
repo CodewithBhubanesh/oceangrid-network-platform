@@ -1,0 +1,204 @@
+{
+  "before": {
+    "established": {
+      "leaf1": [
+        "10.252.0.1",
+        "10.252.0.3"
+      ],
+      "leaf2": [
+        "10.252.0.5",
+        "10.252.0.7"
+      ],
+      "spine1": [
+        "10.252.0.0",
+        "10.252.0.4"
+      ],
+      "spine2": [
+        "10.252.0.2",
+        "10.252.0.6"
+      ]
+    },
+    "icmp": {
+      "leaf1": [
+        "5 packets transmitted, 5 packets received, 0% packet loss",
+        "round-trip min/avg/max = 0.151/0.224/0.314 ms"
+      ],
+      "leaf2": [
+        "5 packets transmitted, 5 packets received, 0% packet loss",
+        "round-trip min/avg/max = 0.075/0.145/0.225 ms"
+      ]
+    },
+    "routing": {
+      "leaf1": {
+        "as_paths": [
+          "65200 65202",
+          "65200 65202"
+        ],
+        "destination": "10.110.2.0/24",
+        "fib_gateway_device_weight": [
+          [
+            "10.252.0.1",
+            "eth2",
+            1
+          ],
+          [
+            "10.252.0.3",
+            "eth3",
+            1
+          ]
+        ]
+      },
+      "leaf2": {
+        "as_paths": [
+          "65200 65201",
+          "65200 65201"
+        ],
+        "destination": "10.110.1.0/24",
+        "fib_gateway_device_weight": [
+          [
+            "10.252.0.5",
+            "eth2",
+            1
+          ],
+          [
+            "10.252.0.7",
+            "eth3",
+            1
+          ]
+        ]
+      }
+    },
+    "utc": "2026-12-16T22:29:30.943+00:00"
+  },
+  "during": {
+    "established": {
+      "leaf1": [
+        "10.252.0.3"
+      ],
+      "leaf2": [
+        "10.252.0.5",
+        "10.252.0.7"
+      ],
+      "spine1": [
+        "10.252.0.4"
+      ],
+      "spine2": [
+        "10.252.0.2",
+        "10.252.0.6"
+      ]
+    },
+    "icmp": {
+      "leaf1": [
+        "5 packets transmitted, 5 packets received, 0% packet loss",
+        "round-trip min/avg/max = 0.064/0.122/0.191 ms"
+      ],
+      "leaf2": [
+        "5 packets transmitted, 5 packets received, 0% packet loss",
+        "round-trip min/avg/max = 0.106/0.194/0.298 ms"
+      ]
+    },
+    "routing": {
+      "leaf1": {
+        "as_paths": [
+          "65200 65202"
+        ],
+        "destination": "10.110.2.0/24",
+        "fib_gateway_device_weight": [
+          [
+            "10.252.0.3",
+            "eth3",
+            1
+          ]
+        ]
+      },
+      "leaf2": {
+        "as_paths": [
+          "65200 65201"
+        ],
+        "destination": "10.110.1.0/24",
+        "fib_gateway_device_weight": [
+          [
+            "10.252.0.7",
+            "eth3",
+            1
+          ]
+        ]
+      }
+    },
+    "utc": "2026-12-16T22:29:33.203+00:00"
+  },
+  "fault": "leaf1:eth2 to spine1",
+  "image": "quay.io/frrouting/frr:10.7.1@sha256:e995beaa50fdc9edb35eadcfefa29b7f062cc06f2b812613789b68fa541554d2",
+  "remaining_nodes": 0,
+  "restored": {
+    "established": {
+      "leaf1": [
+        "10.252.0.1",
+        "10.252.0.3"
+      ],
+      "leaf2": [
+        "10.252.0.5",
+        "10.252.0.7"
+      ],
+      "spine1": [
+        "10.252.0.0",
+        "10.252.0.4"
+      ],
+      "spine2": [
+        "10.252.0.2",
+        "10.252.0.6"
+      ]
+    },
+    "icmp": {
+      "leaf1": [
+        "5 packets transmitted, 5 packets received, 0% packet loss",
+        "round-trip min/avg/max = 0.100/0.153/0.175 ms"
+      ],
+      "leaf2": [
+        "5 packets transmitted, 5 packets received, 0% packet loss",
+        "round-trip min/avg/max = 0.083/0.114/0.148 ms"
+      ]
+    },
+    "routing": {
+      "leaf1": {
+        "as_paths": [
+          "65200 65202",
+          "65200 65202"
+        ],
+        "destination": "10.110.2.0/24",
+        "fib_gateway_device_weight": [
+          [
+            "10.252.0.1",
+            "eth2",
+            1
+          ],
+          [
+            "10.252.0.3",
+            "eth3",
+            1
+          ]
+        ]
+      },
+      "leaf2": {
+        "as_paths": [
+          "65200 65201",
+          "65200 65201"
+        ],
+        "destination": "10.110.1.0/24",
+        "fib_gateway_device_weight": [
+          [
+            "10.252.0.5",
+            "eth2",
+            1
+          ],
+          [
+            "10.252.0.7",
+            "eth3",
+            1
+          ]
+        ]
+      }
+    },
+    "utc": "2026-12-16T22:29:37.255+00:00"
+  }
+}
