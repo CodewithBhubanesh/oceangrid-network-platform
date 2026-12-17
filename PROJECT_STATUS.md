@@ -1,6 +1,6 @@
 # OceanGrid · 17 December 2026
 
-**P0 demo verified locally.** Open dashboard.html offline or follow README.md for a fresh drill. GitHub deferred.
+**Paused after Day 1 at engineering commit `f57b74f`.** The working tree was clean before this documentation checkpoint. No pending code changes or running labs. P0 demo verified locally. Open dashboard.html offline or follow README.md for a fresh drill. GitHub deferred.
 
 | Scope | Measured status |
 |---|---|

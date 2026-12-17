@@ -36,6 +36,10 @@ python3 lab/og.py down
 
 WSL idle exit can remove veth links. Never trust container state alone. Run og.py status first. After a forced stop restore A with python3 lab/og.py restore if live, then use down and a fresh up. For DC use python3 lab/fabric.py --down. For fleet use the identical ship count/profile and --mode down. Never prune Docker. Prior failures included missing links after WSL idle, premature ping before convergence, and local IPv4 gateway leakage. Restart policy no, readiness checks and ingress ACLs addressed those. No claim of physical satellite performance or intersite IPv6.
 
+## Paused after Day 1 · 17 December 2026
+
+Resume on `codex/oceangrid-core`. The last engineering commit is `f57b74f` (WAN timing and IPv6 drop accounting), following `a8c1089` (fleet and ECMP). All six Day 1 JSON records are tracked. No unfinished source edits, open link faults or active blockers. Docker listed zero OceanGrid containers at 11:17 UTC. Keep ignored .run directories and previous evidence intact. The next queued verification is scoped Ansible rollback. Follow NEXT_SESSION.md only when development resumes.
+
 ## Recovery point
 
 Branch codex/oceangrid-core. Day 1 began at 35b69c6. Fleet and two-link ECMP checkpoint a8c1089. Find the WAN checkpoint with `git log -1 --oneline -- evidence/day1-regression.json`. Initial checkpoint 5925e3f, last pre-interruption fleet code 5f79d32. Use git log -1 for the latest checkpoint. At recovery the tree was clean, no project containers were active, all eight evidence files parsed and the topology sizes matched. No unfinished files were discarded. GitHub deferred.

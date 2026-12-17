@@ -78,3 +78,7 @@ Ran the [untagged](evidence/day1-baseline.json) and [tagged](evidence/day1-tagge
 Times start at the ship-edge eth2 link command. Independent polls finish when both Linux forwarding tables or both FRR peer and route checks match. Polling, Docker and scheduling overhead differ. The readings cannot establish the order of internal protocol changes or exact downtime.
 
 All 66 allowed and 264 denied outcomes matched across five zones, two sites and three states. Counters advanced 268 times, including four IPv6 router solicitations identified separately from echo requests. This accounts for the current difference only. DHCP, DNS, VRF bindings and passenger queue checks passed. Both deployments removed. Final offline suite passed 16/16.
+
+## Day 1 pause · 17 December 2026, 11:17 UTC
+
+Six Day 1 JSON files tracked across a8c1089 and f57b74f. Docker inventory including stopped containers returned zero OceanGrid entries. No tests or deployments started during checkpointing. The last offline result was 16/16. Ansible rollback and monitoring retain earlier evidence only. Hosted CI and a second machine remain unverified.
