@@ -4,7 +4,7 @@ Use Ubuntu from the Git root. Read AGENTS.md and PROJECT_STATUS.md. Levels are q
 
 | Level | ID | Needs | Status | Acceptance | Next exact action |
 |---|---|---|---|---|---|
-| HEAVY | P1-FLEET | P0 local demo | Ready | 18 → 17 → 18 BGP sessions, other ships stable, zero nodes afterward | In a clean archive run python3 lab/fleet.py --ships 5 --enterprise --mode plan then repeat without --mode plan if headroom allows |
+| HEAVY | DAY1-WAN | Fleet and DC passed | In progress | Validate FRR and FIB timing, probes and detailed IPv6 counters | Check current inventories and Day 1 evidence before rerunning bash lab/demo.sh --segmented |
 | STANDARD | P1-CHANGE | P1-FLEET teardown | Queued | All six hashes restored | Follow the segmented automation sequence in HANDOVER.md and always run python3 lab/og.py down |
 | LIGHT | P1-INCIDENT | Monitoring evidence | Queued | Open and resolved records link to actual alert checkpoints | Review evidence/monitoring-recovery.json and define a local incident lifecycle |
 

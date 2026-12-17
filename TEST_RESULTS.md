@@ -59,3 +59,9 @@ Added six offline checks for probe math, loss, malformed output, Grafana readine
 ## Monitoring release rehearsal · 724ad71
 
 In a second clean archive, all 14 tests passed and dashboard export reproduced the exact HTML checksum. [Headless rerun](evidence/monitoring-recovery.json) recorded seven sample windows, the expected A → B → A and clear → PrimaryWanLost → clear sequence, eight Grafana panels and live probe value 1. The runner reported zero containers remaining. Docker independently listed zero project names. Both archive tests reused this host's installed tools and cached Docker images. No second machine was tested.
+
+## Day 1 · fleet and DC
+
+[Five ships, HQ and DC](evidence/day1-fleet-5.json) ran in 26 containers. Six site OSPF adjacencies were Full at all three checkpoints. BGP sessions went 18 → 17 → 18. Only the ship 5 path moved to B. Received 300/300 permitted replies, with 30/30 probes denied on the intership ring. Observed container memory totals ranged from 452.35 to 455.46 MiB.
+
+[Standalone ECMP](evidence/day1-fabric.json) cut leaf1 eth2 and eth3 separately, restoring each before proceeding. Each leaf had 2 → 1 → 2 → 1 → 2 equal-weight next hops with the expected BGP peers. Stable bidirectional probes passed 50/50 across five checkpoints. No claim about transient DC loss or flow distribution. Both labs reported zero nodes after teardown.

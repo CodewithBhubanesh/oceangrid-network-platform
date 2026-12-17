@@ -1,9 +1,22 @@
 """Offline invariants. No Docker daemon or privileged operations required."""
 from unittest import TestCase
-from unittest.mock import patch
+from unittest.mock import call, patch
+import fabric
 import incident
 import model
 from fleet import Fleet, budget, memory_mib
+
+
+class FabricTests(TestCase):
+    def test_both_links_restored_even_if_verification_fails(self):
+        for spine, dev in (("spine1", "eth2"), ("spine2", "eth3")):
+            dc = fabric.build()
+            with self.subTest(spine=spine), patch.object(dc, "run") as run, \
+                    patch.object(fabric, "wait_for", side_effect=RuntimeError("timeout")):
+                with self.assertRaisesRegex(RuntimeError, "timeout"):
+                    fabric.exercise_link(dc, spine)
+                self.assertEqual(run.call_args_list, [
+                    call("leaf1", "ip", "link", "set", dev, state) for state in ("down", "up")])
 
 
 class FleetTests(TestCase):

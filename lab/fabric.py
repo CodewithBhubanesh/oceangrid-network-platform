@@ -25,7 +25,7 @@ def add_dc(dc):
     return dc
 
 
-def verify(dc, failed):
+def verify(dc, failed_spine=None):
     def leaf_paths(leaf):
         dst = LEAVES[1-LEAVES.index(leaf)]
         subnet = dc.origins[dst]
@@ -34,8 +34,9 @@ def verify(dc, failed):
         route = routes[0]
         paths = [(hop["gateway"], hop["dev"], hop.get("weight", 1))
                  for hop in route.get("nexthops", [route])]
-        expected = {p.ip for p, *_ in dc.sessions[leaf] if not failed or p.node == "spine2"}
-        expect({p[0] for p in paths} == expected and len({p[2] for p in paths}) == 1,
+        expected = {p.ip for p, *_ in dc.sessions[leaf] if p.node != failed_spine}
+        expect(len(paths) == len(expected) and {p[0] for p in paths} == expected
+               and len({p[2] for p in paths}) == 1,
                f"{leaf} unexpected kernel paths {paths}")
         bgp = dc.show(leaf, "show bgp ipv4 unicast")["routes"]
         expect(set(bgp) == set(dc.origins.values()), "unauthorized fabric prefix")
@@ -48,19 +49,32 @@ def verify(dc, failed):
     peers = parallel(dc.asn, lambda n: sorted(ip for ip, data in
                      dc.show(n, "show bgp ipv4 unicast summary")["peers"].items()
                      if data["state"] == "Established"))
-    expect(sum(map(len, peers.values())) == (6 if failed else 8), "wrong adjacency count")
+    for n, established in peers.items():
+        expected = sorted(p.ip for p, *_ in dc.sessions[n]
+                          if {n, p.node} != {"leaf1", failed_spine})
+        expect(established == expected, f"{n} unexpected BGP peer set")
     probes = parallel(LEAVES, lambda n: dc.ping(n, LEAVES[1-LEAVES.index(n)]))
     return {"utc": stamp(), "routing": fib, "established": peers, "icmp": probes}
 
 
+def exercise_link(dc, spine):
+    port = next(a.name for a, b in dc.links if a.node == "leaf1" and b.node == spine)
+    try:
+        dc.run("leaf1", "ip", "link", "set", port, "down")
+        during = wait_for(lambda: verify(dc, spine), timeout=45)
+    finally:
+        dc.run("leaf1", "ip", "link", "set", port, "up")
+    restored = wait_for(lambda: verify(dc), timeout=45)
+    print(spine, "link loss and recovery verified", flush=True)
+    return {"fault": f"leaf1:{port} to {spine}", "during": during, "restored": restored}
+
+
 def test(dc):
-    report = {"image": IMAGE, "fault": "leaf1:eth2 to spine1"}
+    report = {"image": IMAGE}
     with dc:
-        for key, failed in (("before", False), ("during", True), ("restored", False)):
-            if key != "before":
-                dc.run("leaf1", "ip", "link", "set", "eth2", "down" if failed else "up")
-            report[key] = wait_for(lambda: verify(dc, failed), timeout=45)
-            print(key, "forwarding verified", flush=True)
+        report["before"] = wait_for(lambda: verify(dc), timeout=45)
+        report.update(exercise_link(dc, SPINES[0]))
+        report["second_link"] = exercise_link(dc, SPINES[1])
     expect(not dc.state(), "teardown failed")
     report["remaining_nodes"] = 0
     save("fabric", report)
