@@ -2,6 +2,14 @@
 
 OceanGrid is an intelligent maritime network automation and reliability portfolio for network engineering roles at Google, automation teams and cruise IT management. The maritime setting is fictional. Evidence comes from Linux network namespaces. No prior chat, account or GitHub login is needed.
 
+## Start here · v1.0.0 local foundation
+
+Use the repository itself as memory. Start with AGENTS.md, PROJECT_STATUS.md and NEXT_SESSION.md. Read [DEMO.md](DEMO.md) for the walkthrough and TEST_RESULTS.md for measurements. For a clean copy extract `git archive v1.0.0` into a new empty directory. Never overwrite an active deployment. Use `git show --no-patch v1.0.0` to identify the frozen commit.
+
+Check `bash scripts/oceangrid.sh status` before starting anything. Follow README.md for a fresh setup. Use `bash scripts/oceangrid.sh start` for the viewer and `bash scripts/oceangrid.sh stop` in another terminal. Only the optional operator entrypoint accepts a temporary passphrase and enables POST /api/v1/drills for one fixed drill. Never run the CLI drill and the web drill concurrently. After a hard stop inspect the original .run markers and Docker inventory before attempting cleanup.
+
+The laptop has a Ryzen 7 7840HS, 16 GB DDR5 and RTX 4050 Laptop GPU with 6 GB VRAM. The GPU is optional. Live multi-ship telemetry, shared identities, PostgreSQL, advanced networking, cloud and AI remain on the [v2 register](FUTURE_FEATURES.md). Read EXTENSION_GUIDE.md before extending. Earlier notes below describe the sequence of verified milestones.
+
 ## Delivery contract
 
 Ship a repeatable local demo within four days of the recovery request. P0 is working routing, redundancy, isolation, Python automation, telemetry, a functional dashboard, evidence and documented lifecycle. P1 includes data centre, fleet, Ansible, rollback, incident handling and CI. Preserve the full phase 0–16 scope in PROJECT_SPEC.md. Long-term work includes telemetry history, FastAPI, PostgreSQL, WebSockets, RBAC, explainable incident correlation, React/TypeScript/Tailwind UI, support operations, disaster recovery, Windows integration, offline Google Cloud Terraform, quality gates, publication and interview materials. Defer optional EVPN, AI, effects, enterprise integration and learning content.
@@ -40,7 +48,7 @@ WSL idle exit can remove veth links. Never trust container state alone. Run og.p
 
 The FastAPI root on 127.0.0.1:8766 serves frontend/dist when built before startup. Source, Vite config and lockfile live in frontend/. React 19, TypeScript 5 and Vite 7 compile local assets, including Inter, Lucide and Natural Earth geometry via world-atlas. On an empty checkout run `(cd frontend && npm ci --ignore-scripts && npm run build)`. On this machine use the existing build or `(cd frontend && npm run build)`. Start `~/.venvs/oceangrid-api/bin/python lab/backend.py` once. Check port 8766 before starting another server. See README.md for the five-minute demo. Legacy dashboard.html and port 8765 still work independently.
 
-Fleet, topology, routing and DC use measured Day 1 JSON. Ship positions and routes on the map are illustrative. Inventory, history, incidents, configuration snapshots and Performance use GET endpoints. The collector reads container states, BGP peer states and OSPF routes each window. An alert clearing is independent of healthy path restoration. Incident reviews and theme selection persist in browser storage only. No API writes. No remote access.
+Fleet, topology, routing and DC use measured Day 1 JSON. Ship positions and routes on the map are illustrative. Inventory, history, incidents, configuration snapshots and Performance use GET endpoints. The collector reads container states, BGP peer states and OSPF routes each window. An alert clearing is independent of healthy path restoration. Incident reviews and theme selection persist in browser storage only. Day 3 used viewer-only HTTP. V1 adds the explicitly armed drill. No remote access.
 
 Checkpoint f9e5da7 added routing observations and static hosting. Use `git log -1 -- frontend` for the UI checkpoint. The full trace observed in the browser is evidence/day3-console.json. All test deployments stopped. Keep .run/history.sqlite3 for local incident and run browsing.
 
@@ -63,7 +71,7 @@ Comparison exits 1 on drift. Manifests cover all six running configurations. The
 
 Use one collector at a time with no existing lab. Terminal 1 runs `~/.venvs/oceangrid-api/bin/python lab/backend.py`. Terminal 2 runs `~/.venvs/oceangrid-api/bin/python lab/collect.py --watch` for continuous sampling or `~/.venvs/oceangrid-api/bin/python lab/collect.py --drill` for one deliberate cut and recovery. Stop watch with Ctrl+C, wait for teardown, then stop the API. The existing dashboard remains independent. Avoid concurrent deployments. Use `~/.venvs/oceangrid-api/bin/python lab/verify_api.py` alone for an end-to-end HTTP drill that writes evidence/api-rerun.json.
 
-GET http://127.0.0.1:8766/api/status for freshness, /api/devices for the startup inventory, /api/runs for config hashes and Grafana checks, /api/telemetry and /api/incidents for newest-first records with optional run_id and limit. /healthz checks the API and database. /readyz returns 200 only for a healthy current sample. /openapi.json lists the routes. No public access, HTTP writes or login. Treat local clients as trusted.
+GET http://127.0.0.1:8766/api/status for freshness, /api/devices for the startup inventory, /api/runs for config hashes and Grafana checks, /api/telemetry and /api/incidents for newest-first records with optional run_id and limit. /healthz checks the API and database. /readyz returns 200 only for a healthy current sample. /openapi.json lists the routes. These reads are local. Operator writes are restricted to the opt-in drill. Treat local clients as trusted.
 
 Preserve .run/history.sqlite3 across sessions. It keeps the last 2,000 samples and separate run and incident records. Times are Unix seconds. Samples over 30 seconds old are stale. An unknown Alertmanager response cannot resolve an incident. A stopped run without a clear event leaves an unconfirmed incident. The earlier dashboard and monitor scripts do not populate this database. Keep the tracked JSON evidence for portability.
 
@@ -101,7 +109,7 @@ Pinned image references are in lab/monitor.py. The exporter reuses the FRR image
 | prom/alertmanager:v0.35.1 | sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36 |
 | grafana/grafana:13.4.0 | sha256:0dcf4655bb133fe9f477dadc16c89b28d3da234b4598221ea693c391ac0d68b2 |
 
-The Ubuntu runner reads FRR, the kernel forwarding table, interface byte counters and five-packet probe windows. It atomically replaces .run/samples/metrics. The exporter serves that file inside an isolated network namespace shared with Prometheus, Alertmanager and Grafana. No external receiver. The host's read-only HTTP view exposes only the page and /api/state on loopback. Grafana is checked by API and a datasource query from inside the namespace. The live browser is a separate Python and HTML implementation.
+The Ubuntu runner reads FRR, the kernel forwarding table, interface byte counters and five-packet probe windows. It atomically replaces .run/samples/metrics. The exporter serves that file inside an isolated network namespace shared with Prometheus, Alertmanager and Grafana. No external receiver. The original port 8765 read-only HTTP view exposes only the page and /api/state on loopback. Grafana is checked by API and a datasource query from inside the namespace. The live browser is a separate Python and HTML implementation.
 
 ## Resume from this checkout
 

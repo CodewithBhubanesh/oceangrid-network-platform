@@ -1,6 +1,19 @@
-# OceanGrid · 17 December 2026
+# OceanGrid · v1.0.0 foundation · 17 December 2026
 
-**Day 3 console built and verified.** React + TypeScript is served by FastAPI at http://127.0.0.1:8766/. Browser verification included an actual single-ship WAN failure and recovery. Fleet and DC views use recorded lab data. All 27 automated tests passed. No lab containers remain.
+**Local acceptance passed.** Branch codex/oceangrid-core. Use `git show --no-patch v1.0.0` for the release commit. At handoff, the managed loopback viewer is available on port 8766, operator mode is disabled and no project containers remain. Check current state with `bash scripts/oceangrid.sh status`. No GitHub authentication, push or public release.
+
+| Gate | Evidence |
+|---|---|
+| Network | The segmented release run validated OSPF, eBGP policy, A → B → A, 330 probe outcomes, DHCP/DNS, shaping and teardown. Both FIBs observed B in 696.0 ms and A in 1708.6 ms. Loss per direction was 1/100 on cut and 0/100 on restore. |
+| Fleet and DC | Five ships, HQ, WANs and DC actually ran in 26 containers with 18 → 17 → 18 sessions. Standalone DC passed 2 → 1 → 2 → 1 → 2 paths. |
+| Automation | Eight-device plan, six FRR configs, Ansible, integrity-checked backup, change comparison and six matching restored hashes. |
+| API and monitoring | FastAPI, SQLite schema guard, 2,000 retained samples, incident records, Prometheus, Alertmanager, Grafana and rule-based diagnosis. Protected drill rejected missing and reused authorization. |
+| Console | React and TypeScript viewer, settings, operator controls, performance, replay and incident analysis. Live collection covers one ship. Five-ship and DC views use recordings. Geography is illustrative. |
+| Reproduction | Clean Git archives on the same laptop. 23 lab and 7 API, diagnosis and migration tests passed. Headless Edge test passed and screenshots were saved. |
+
+No known critical local blocker. Hosted CI, another computer, shared authentication, live fleet telemetry, cloud and AI are outside local acceptance. The owner has not selected a public license. See KNOWN_ISSUES.md, LICENSE.md, TEST_RESULTS.md and DEMO.md.
+
+## Earlier milestones
 
 | Scope | Measured status |
 |---|---|
@@ -10,11 +23,3 @@
 | Reproduction | Archive of 724ad71 passed 14 offline tests, identical dashboard export and headless drill. Installed dependencies and images reused |
 | P1 | Day 1 fleet and dual-uplink fabric passed. Day 2 segmented rollback repeated successfully. CI defined locally. Incident history, hosted CI and a second machine are pending |
 | P2 | Deferred per ROADMAP.md. No account, push or cloud access needed for the demo |
-
-Start with HANDOVER.md and NEXT_SESSION.md. Use TEST_RESULTS.md for evidence and KNOWN_ISSUES.md for limitations.
-
-The local console server was left running for inspection. The five-vessel and data-centre recordings, illustrative map, real API history, local review state, failover and verified recovery are documented in README.md. Day 4 release rehearsal is next. Hosted CI, live multi-ship telemetry and multi-user features are still unverified or deferred.
-
-Release gate 1 passed. Versioned API, interface status, typed one-shot operator drill, migration guard and evidence-based diagnosis verified. UI integration and clean rehearsal pending.
-
-Gate 2 passed. Settings, diagnosis, backup manifest inspection, WAN interface state and controlled drills are integrated. Screenshots and browser test saved. Release archive documentation and final verification next.

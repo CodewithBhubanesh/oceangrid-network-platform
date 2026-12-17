@@ -116,3 +116,16 @@ In the in-app browser checked 1366 × 820 desktop and 320 × 670 mobile layouts,
 A fresh archive of 6546d86 ran the segmented, rollback, fabric and five-ship exercises with no carried .run state. [Routing](evidence/release-network/tagged.json) and [segmented failover](evidence/release-network/segmented-regression.json) passed 66 allowed and 264 denied checks. Both FIBs observed B at 696.0 ms and A at 1708.6 ms, both BGP tables at 977.8 and 1787.1 ms respectively. Each direction received 99/100 on cut and 100/100 on restore. [Rollback](evidence/release-network/change.json) restored all six hashes. [Fabric](evidence/release-network/fabric.json) passed 2 → 1 → 2 → 1 → 2. [Fleet](evidence/release-network/fleet-5.json) ran 26 nodes simultaneously with 18 → 17 → 18 BGP sessions and 440.79–441.75 MiB of summed Docker memory readings. This excludes WSL and Docker overhead. No nodes remained.
 
 The production viewer passed frontend/test-console.mjs in an ephemeral Edge profile. The test checked failover, provider and route details, both ECMP path counts, inventory, diagnosis, backups, viewer-only Settings, theme, graphs and mobile width. Screenshots saved under docs/screenshots/.
+
+## Final v1 acceptance
+
+| Release step | Local result |
+|---|---|
+| Network archive 6546d86 | Gate 2 passed. Active network, DC and fleet tests ran sequentially. See evidence/release-network/. |
+| Clean UI archive 1fe73c0 | No prior runtime database or node_modules. Reused installed API venv and cached npm packages. pip check passed. Locked npm install added 29 packages inside the fresh archive. TypeScript and Vite built the console. |
+| Automated tests in archive | 23 lab tests and 7 API, permission, diagnosis and migration tests passed. |
+| Startup and shutdown | Managed viewer served the console on 8791. Health OK. New database empty and offline. Operator disabled. Managed stop completed and port closed. |
+| Browser | Viewer test used local Microsoft Edge and an isolated profile. See [fleet](docs/screenshots/fleet.png) and [performance](docs/screenshots/performance.png). |
+| Artifact checks | Parsed 33 evidence JSON files and the workflow YAML. Verified local document links, PNG headers and all 78 master expansion requirements in FUTURE_FEATURES.md. |
+
+Separate runs on the same WSL2 computer. Cached software and pinned images were reused. No pristine OS install, physical WAN, external GitHub Actions execution or public deployment is claimed. Vite ignored client-only directives in two Lucide modules for the client build. The compiled browser test passed.

@@ -4,23 +4,20 @@ Use Ubuntu from the Git root. Read AGENTS.md and PROJECT_STATUS.md. Levels are q
 
 | Level | ID | Needs | Status | Acceptance | Next exact action |
 |---|---|---|---|---|---|
-| HEAVY | D4-RELEASE | Day 3 passed | Ready | Clean archive builds and runs with no carried runtime state | Use git archive HEAD in a fresh directory and follow README.md |
-| STANDARD | D4-DEMO | D4-RELEASE | Queued | Five-minute demo with evidence and offline fallback | Verify recorded and live procedures, incident history and teardown |
-| LIGHT | D3-VIEW | D2-API | Passed | Browser and live drill verified | See TEST_RESULTS.md and evidence/day3-console.json |
+| HEAVY | V2-60 | v1.0.0 | Future | Explicit role matrix and denial tests for shared deployments | Review FUTURE_FEATURES.md rows 60–62 and lab/control.py before designing a second trust boundary |
+| STANDARD | V2-63 | v1.0.0 | Future | Reproduce on a second prepared host | Follow README.md from a clean archive and compare the new evidence with TEST_RESULTS.md |
+| LIGHT | REVIEW | v1.0.0 | Ready | Five-minute walkthrough and owner licensing decision | Read DEMO.md, LICENSE.md and the release limitations before discussing publication |
 
-Before changing anything, check the current server, owned lab inventories and worktree in Ubuntu. At Day 3 delivery the console was serving on port 8766 and the lab was stopped. Use the existing server if available. A fresh archive needs its own frontend build, API history and free port (e.g. backend.py --port 8767). Do not copy runtime ownership markers, publish or authenticate.
+## Resume safely
+
+Day 4 work is complete locally. No new setup or link cut is needed for a review. The original viewer is managed by scripts/oceangrid.sh. At the checkpoint no lab was active. Always inspect first.
 
 ```bash
 git status --short --branch
 git log -3 --oneline
-ss -lnt | grep ':8766' || true
-docker ps -a --filter 'name=^/clab-og' --format '{{.Names}} {{.State}}'
-docker ps -a --filter 'name=^/ogmon-' --format '{{.Names}} {{.State}}'
-api=~/.venvs/oceangrid-api/bin/python
-"$api" -m unittest discover -s lab -p 'test_*.py'
-PYTHONPATH=lab "$api" -m unittest discover -s tests -p 'test_*.py'
+git show --no-patch v1.0.0
+bash scripts/oceangrid.sh status
+bash scripts/oceangrid.sh test
 ```
 
-Release gate 1 passed. Next connect Settings, diagnosis and local backup records to /api/v1. Rehearse in an archive before tagging.
-
-Gate 2 passed. Finish release instructions, v2 registry, clean console reproduction and tag review.
+Use [the console](http://127.0.0.1:8766/) if available or `bash scripts/oceangrid.sh start` if offline. The initial build is documented in README.md. Stop the viewer with `bash scripts/oceangrid.sh stop`. Preserve ignored runtime history. Never move the release tag. Publishing and paid resources require new explicit permission. Use EXTENSION_GUIDE.md before implementing the expansion track.

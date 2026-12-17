@@ -1,6 +1,24 @@
-# OceanGrid · Maritime network reliability lab
+# OceanGrid – Intelligent Maritime Network Automation and Reliability Platform
+
+**v1.0 · Local portfolio foundation** · [Five-minute demo](DEMO.md) · [Architecture and IP plan](ARCHITECTURE.md) · [Test results](TEST_RESULTS.md) · [V2 backlog](FUTURE_FEATURES.md)
+
+![Five-vessel replay with dual WAN status](docs/screenshots/fleet.png)
 
 What happens to traffic between a ship and headquarters when its primary carrier fails? OceanGrid cuts a real virtual Ethernet link, observes both routing tables and counts missed packets in both directions. It runs on one laptop with FRRouting, Containerlab and Python.
+
+## Quick start
+
+Use Ubuntu 24.04 on x86-64 with Python 3.12, venv, Node.js and npm. No Docker or account is required to explore the viewer with the bundled recordings. From a fresh checkout run the following, skipping any existing environment setup.
+
+```bash
+python3 -m venv ~/.venvs/oceangrid-api
+~/.venvs/oceangrid-api/bin/python -m pip install -r requirements-api.txt
+bash scripts/oceangrid.sh build
+bash scripts/oceangrid.sh test
+bash scripts/oceangrid.sh start
+```
+
+Use another terminal for `bash scripts/oceangrid.sh status` and `bash scripts/oceangrid.sh stop`. OCEANGRID_PORT and OCEANGRID_PYTHON override the default port and Python path. The release was rehearsed from clean archives on a 16 GB Windows 11 WSL2 laptop. See [limits and troubleshooting](KNOWN_ISSUES.md) and [recovery instructions](HANDOVER.md).
 
 ## Operations console
 
@@ -21,7 +39,7 @@ On a fresh checkout use [the backend environment instructions](HANDOVER.md#day-2
 4. Under **Performance** select a drill or the built-in WAN replay. **Inventory** shows each device's recorded or live state. **Incidents** links each stored alert to its telemetry. Marking a review is local to this browser.
 5. In **Configurations**, compare the preference change and six restored hashes. Expand the hash comparison to see the exact change.
 
-The map uses illustrative positions and logical routes. The fleet and DC are recorded lab measurements. For a real single-ship demo, start with no other lab deployed. Run `~/.venvs/oceangrid-api/bin/python lab/collect.py --drill` in another Ubuntu terminal and watch **Performance → Current lab**. This triggers one real laboratory link cut and automatic recovery. Use `--watch` instead for continuous observation without a deliberate fault. Stop watch with Ctrl+C. On a fresh machine a drill populates the local history. The console itself has no router controls.
+The map uses illustrative positions and logical routes. The fleet and DC are recorded lab measurements. For a real single-ship demo, start with no other lab deployed. Run `~/.venvs/oceangrid-api/bin/python lab/collect.py --drill` in another Ubuntu terminal and watch **Performance → Current lab**. This triggers one real laboratory link cut and automatic recovery. Use `--watch` instead for continuous observation without a deliberate fault. Stop watch with Ctrl+C. On a fresh machine a drill populates the local history. The default viewer cannot initiate changes. The [optional operator control](DEMO.md#optional-live-path) allows one guarded drill.
 
 **[Open the original offline dashboard](dashboard.html)** locally in a browser and choose **Play incident**. It works offline. The timeline lets you inspect the selected path, BGP peers, probe loss and alerts at each checkpoint. A Git hosting preview may display the HTML source. Open the file from the checkout.
 
@@ -35,15 +53,15 @@ Both edges prefer A by local preference. When A withdraws the route, B carries t
 
 | Check | Observed result |
 |---|---|
-| [Tagged failover](evidence/segmented-recovery.json) | Both FIBs on B after 1076 ms, back on A after 2119.6 ms. 99/100 replies each way during cut and 100/100 during restoration |
-| [Access policy](TEST_RESULTS.md) | Five zones at both sites. 66 allowed probes and 264 denials as expected across A → B → A. Three extra aggregate drop increments remain unexplained |
-| [Live monitoring](evidence/dashboard-run.json) | Grafana returned eight panels and a probe value of 1. Alertmanager fired PrimaryWanLost and cleared it |
-| [Data centre](evidence/fabric-recovery.json) | Two equal paths, one surviving path, then two again |
-| [Earlier fleet run](evidence/fleet-5.json) | Five ships plus HQ and data centre, 26 nodes. Only ship 5 switched WAN |
+| [Tagged failover](evidence/release-network/segmented-regression.json) | Both FIBs on B after 696.0 ms, back on A after 1708.6 ms. 99/100 replies each way during cut and 100/100 during restoration |
+| [Access policy](TEST_RESULTS.md) | Five zones at both sites. 66 allowed probes and 264 denials as expected across A → B → A. Earlier counter caveats are in TEST_RESULTS.md |
+| [Live monitoring](evidence/release-drill.json) | Grafana returned eight panels and a probe value of 1. Alertmanager fired PrimaryWanLost and cleared it |
+| [Data centre](evidence/release-network/fabric.json) | Two equal paths, one surviving path, then two again |
+| [Fleet deployment](evidence/release-network/fleet-5.json) | Five ships plus HQ and data centre, 26 nodes. Only ship 5 switched WAN |
 
 ## Standalone WAN viewer and lab dependencies
 
-Use the Git root in an open Ubuntu 24.04 WSL2 terminal. The tested versions are Containerlab 0.83.0, native Docker 29.10.2 and FRR 10.7.1 on x86-64. Use Ubuntu's system Python 3 with PyYAML. Docker and clab_admins membership grant effective root privileges. Use a dedicated lab environment. All experiment interfaces are namespace-local. There is no management bridge, external lab uplink or published container port. The operator view binds only to host loopback.
+Use the Git root in an open Ubuntu 24.04 WSL2 terminal. The tested versions are Containerlab 0.83.0, native Docker 29.10.2 and FRR 10.7.1 on x86-64. Use Python 3.12 with PyYAML and Jinja2. Activate the prepared API venv if system Python lacks them. Live profiles require native Docker Engine, Containerlab, veth, VRF, VLAN, clsact, flower and TBF support. The scoped change drill also requires Ansible Core (tested with 2.21.7). Docker and clab_admins membership grant effective root privileges. Use a dedicated lab environment. All experiment interfaces are namespace-local. There is no management bridge, external lab uplink or published container port. The operator view binds only to host loopback.
 
 ```bash
 # Check that the engine is available and no other lab is running
@@ -112,3 +130,15 @@ python3 lab/fleet.py --ships 5 --enterprise
 ```
 
 Choose one through five ships. Omitting --enterprise removes the DC. The default test deploys, checks all sites, cuts the highest-numbered ship's A link, verifies each route and probe, restores A, then tears down. On forced interruption use the same arguments with --mode down. The 26-node profile requires at least 4032 MiB available in Ubuntu and 2 GiB free on its filesystem. Check the Windows host disk separately. The enterprise test uses IT LANs, while the segmented profile exercises five tagged networks separately.
+
+## Performance view and project resources
+
+![Recorded WAN graphs in light mode](docs/screenshots/performance.png)
+
+[Design decisions](DECISIONS.md) · [Roadmap](ROADMAP.md) · [Extension guide](EXTENSION_GUIDE.md) · [Next session](NEXT_SESSION.md) · [Licensing status](LICENSE.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+
+## Resume bullets
+
+- Built a local FRRouting and Containerlab network with five simultaneously tested ships, HQ and a leaf-spine data centre. Verified 18 → 17 → 18 BGP sessions during controlled failover.
+- Automated inventory, preflight and scoped rollback with Python, Ansible and Jinja2. Verified all six router configuration hashes after rollback.
+- Integrated Prometheus, Grafana and Alertmanager with a FastAPI and React console that separates alert clearance from verified routing recovery. Validated 330 access-policy outcomes in a separate segmented lab.

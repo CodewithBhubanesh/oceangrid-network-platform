@@ -16,5 +16,7 @@ Do not advance a dependent gate on a diagram or fabricated measurement.
 4. Rehearse from a fresh checkout, verify cleanup, freeze genuine release evidence, README and demo walkthrough.
 Advance early if a gate passes. P2 waits for release acceptance. No cloud apply or publication.
 
-## Recovery progress
-Days 1 and 2 passed locally. Day 3 segmented, DC and offline checks passed. Hosted CI is deferred. Earlier enterprise and rollback results await fresh checks. Day 4 clean archive checks passed for segmented and headless monitoring workflows on the same host. Keep the live demo and offline fallback together. Persistent incident handling and historical dashboards remain P1. See PROJECT_SPEC.md for every deferred phase.
+## Release tracks
+
+- **v1.0.0 foundation** covers the reproducible local scenarios, authenticated one-shot drill, persistent history, rule-based diagnosis and operator console. Days 1–4 have local acceptance records in TEST_RESULTS.md. Preserve the offline replay and scoped automation. New hosts still require validation.
+- **v2.0 enterprise** begins with role and audit boundaries, measured multi-site telemetry and controlled automation. See [all 83 remaining and extended requirements](FUTURE_FEATURES.md). Keep the 0–16 phase goals in PROJECT_SPEC.md. Follow [extension contracts](EXTENSION_GUIDE.md). No paid infrastructure activation, remote release or identity changes without authorization.

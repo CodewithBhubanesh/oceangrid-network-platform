@@ -41,7 +41,42 @@ A host sampler may read only owned lab nodes. A separate shared loopback namespa
 lab/monitor.py samples the ship-edge FIB, BGP peer state, RX/TX bytes and ship-to-HQ ICMP. An atomic file connects the runner to monitor/exporter.py. The four monitoring containers share only loopback. Grafana queries Prometheus. Alertmanager receives local alerts. lab/dashboard.py publishes a separate read-only operator view at 127.0.0.1:8765, with no Docker controls in HTTP. dashboard.html embeds a measured offline recording.
 
 ## Local status API
-lab/collect.py owns the disposable lightweight lab and reads real probes, edge routing, Prometheus, Grafana health and Alertmanager. lab/history.py writes observations and incident transitions transactionally to SQLite. lab/backend.py serves read-only HTTP on loopback in a separate process. No endpoint can execute a command. Health is sampled at intervals. Incident times denote the collector's observation of an alert state.
+lab/collect.py owns the disposable lightweight lab and reads real probes, edge routing, Prometheus, Grafana health and Alertmanager. lab/history.py writes observations and incident transitions transactionally to SQLite. lab/backend.py serves viewer requests on loopback in a separate process. An explicitly armed operator can start one fixed collector subprocess via lab/control.py. Health is sampled at intervals. Incident times denote the collector's observation of an alert state.
 
 ## Console
-FastAPI serves the compiled React application at / and hashed assets under /assets. The browser polls /api/status every 2.2 seconds and fetches details when the run or sample changes. No remote tiles, third-party scripts or exposed Docker controls. Five-ship and ECMP recordings are independent of the local live single-ship history. The original offline viewer remains available.
+FastAPI serves the compiled React application at / and hashed assets under /assets. The browser polls /api/status every 2.2 seconds and fetches details when the run or sample changes. Local bundles require no remote tiles or externally hosted scripts. The browser cannot access the Docker socket. Five-ship and ECMP recordings are independent of the local live single-ship history. The original offline viewer remains available.
+
+## Component and control boundaries
+
+```mermaid
+flowchart LR
+  UI[Local React viewer] -->|GET| API[FastAPI]
+  UI -->|Confirmed one-shot POST| Gate[Operator gate]
+  Gate -->|Fixed drill| Runner[Collector]
+  Runner -->|Owned veth lab| FRR[FRR and endpoints]
+  Runner -->|Atomic samples| Exporter
+  Exporter --> Prometheus
+  Prometheus --> Grafana
+  Prometheus --> Alertmanager
+  Alertmanager --> Runner
+  Runner --> History[(SQLite)]
+  API --> History
+  API --> Rules[Diagnosis rules]
+  Rules --> History
+```
+
+```mermaid
+flowchart TB
+  Fleet[Ships 1 to 5] --> A[WAN A]
+  Fleet --> B[WAN B]
+  A --> HQ
+  B --> HQ
+  HQ --> L1[Leaf 1]
+  HQ --> L2[Leaf 2]
+  L1 --> S1[Spine 1]
+  L1 --> S2[Spine 2]
+  L2 --> S1
+  L2 --> S2
+```
+
+The second diagram describes enterprise mode. The independent six-node ECMP exercise omits HQ and the ships. The live sampler instruments the eight-node profile.

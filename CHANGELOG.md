@@ -21,3 +21,7 @@
 - Day 3. Added a responsive React and TypeScript console, fleet replay, topology, live and historical operations views, local incident reviews, device inspection, ECMP playback, dark and light themes and a five-minute tour.
 - Added versioned APIs, an opt-in single-use operator drill, interface telemetry, backup integrity records, schema protection and a rule-based diagnostic provider.
 - Connected diagnosis, operator controls, settings, interface state and backup integrity to the console. Added repeatable launch, stop and headless browser test commands, screenshots and clean-archive network evidence.
+
+## v1.0.0 · Local foundation
+
+Recorded same-host archive reproduction, release acceptance, operator walkthrough, licensing status and third-party notices. Preserved the original 0–16 scope plus 78 master expansion requirements and five additional extension records. No external publication.

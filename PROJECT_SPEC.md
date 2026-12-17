@@ -1,13 +1,19 @@
-# OceanGrid
+# OceanGrid – Intelligent Maritime Network Automation and Reliability Platform
 
 Intelligent Maritime Network Automation and Reliability Platform. Build a reproducible engineering portfolio for network reliability, network automation and cruise IT roles. Demonstrate packet forwarding, policy and recovery with real Linux network namespaces. The maritime scenario and addressing are fictional. Measurements come from the local lab.
+
+## Identity and release tracks
+
+v1.0 is the independently demonstrable local B.Tech and portfolio foundation. v2.0 retains advanced expansion and incomplete targets. The phase descriptions below are scope and acceptance goals. Use PROJECT_STATUS.md for delivered capability, FUTURE_FEATURES.md for gaps and EXTENSION_GUIDE.md for contracts.
+
+Target roles include Google Network Implementation Engineer, Google Network Operation Engineer, Network Automation Engineer, Network Reliability Engineer, Cloud Network Engineer, Data Centre Network Engineer, Cruise Ship IT Officer, Cruise Ship Assistant IT Manager and Cruise Ship IT Manager.
 
 ## Operating contract
 
 - Total budget zero. Windows 11 Home, 8 cores / 16 threads, 16 GB RAM, WSL2 Ubuntu 24.04, native Docker Engine, Containerlab, FRR, VS Code WSL. Prefer Linux CLI. Use the existing user virtual environment when needed. No mandatory GPU, cloud, SaaS or vendor appliance.
 - Lightweight profile starts with one ship, HQ and two independent providers. Target under 2 GiB of container working memory. Enterprise profile is opt-in with five ships, HQ, a separate data centre and two shared providers. Measure before enabling additional services. Refuse insufficient headroom.
 - Five trust zones per site (passenger, crew, administration, billing, IT). Separate management from customer traffic. No production connectivity, shared bridge, public ports or real credentials.
-- Development gate for each phase is repeatable validation, a recorded failure mode and evidence. Prioritize phases 0–7. Defer large UI, learning material and speculative modules. GitHub intentionally deferred. No purchases or live cloud deployment.
+- Development gate for each phase is repeatable validation, a recorded failure mode and evidence. Prioritize phases 0–7. The local React UI is delivered. Defer extended learning material and speculative modules. GitHub intentionally deferred. No purchases or live cloud deployment.
 
 ## Complete roadmap and exit criteria
 

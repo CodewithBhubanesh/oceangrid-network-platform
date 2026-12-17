@@ -15,5 +15,21 @@ The collector and loopback stack were implemented and verified after recovery. G
 
 The segmented recovery run matched all 330 probe outcomes. Aggregate drop counters advanced by 267 for 264 deliberate denials. Extra traffic was not attributed. Per-rule minimums held. Five-packet monitoring windows are sparse. Use incident.py for transition loss.
 
-The dashboard covers one ship and one controlled failure. Telemetry history is ephemeral outside the JSON records. A forced process kill can bypass cleanup. See HANDOVER.md for scoped recovery. Hosted CI, a second host, and persistent multi-user incident management remain unverified or unfinished.
+Live monitoring covers one ship. The console also includes recorded fleet and fabric runs. SQLite stores 2,000 samples locally and separate incident records. Prometheus data is ephemeral. A forced process kill can bypass cleanup. See HANDOVER.md for scoped recovery. Hosted CI, a second host, and persistent multi-user incident management remain unverified or unfinished.
 Day 1 isolated IPv6 ingress counters now distinguish echo requests, router solicitations, MLDv2 reports and other drops. Four extra increments in the new run were router solicitations. Earlier aggregate-only records cannot identify packet types.
+
+## Troubleshooting the release
+
+| Symptom | Check and safe response |
+|---|---|
+| Root URL returns 404 | Build frontend/dist, then restart the viewer from the same checkout. GET /healthz must return 200. |
+| Lab offline or /readyz 503 | Expected when stopped, stale or degraded. Check status, timestamps and /api/v1/telemetry. Start watch only with an empty lab. |
+| Missing diagnosis or interface value | Legacy records lack some fields. Collect new observations. Never infer recovery from absent data. |
+| Drill returns 401, 403 or 409 | Check the operator terminal, same-origin browser and existing deployments. Each arming allows one start. Keep phrases out of URLs and logs. |
+| Missing backups | Only current .run/backups manifests are inspected. Use lab/automation.py backup in a verified lab. A recorded example remains in Configurations. |
+| Docker inventory mismatch | Work in the original directory. Never prune or fabricate ownership. Follow HANDOVER.md. |
+| Failure fetching dnsmasq | Check the pinned Alpine source and expected SHA. Never bypass integrity or signature checks. |
+
+Single-user loopback lab only. Viewer clients can read fictional addressing and history. No shared sessions or external TLS endpoint. Never expose the service on a LAN. Stopping the web server cannot cancel a detached drill. Monitor the collector and confirm teardown.
+
+No independent host, hosted workflow, physical satellite or production cruise ship was tested. CI uses a different Node major than the local test. The eight-node lab, five-ship profile and standalone DC are separate. ECMP next hops do not prove equal flow distribution.
