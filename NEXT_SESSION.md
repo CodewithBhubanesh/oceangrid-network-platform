@@ -4,6 +4,6 @@ Use Ubuntu from the Git root. Read AGENTS.md and PROJECT_STATUS.md. Levels are q
 
 | Level | ID | Needs | Status | Acceptance | Next exact action |
 |---|---|---|---|---|---|
-| HEAVY | D2-API | D2-CHANGE | Ready | Read-only local status, samples and persisted incidents | Connect FastAPI to the monitoring runner |
-| STANDARD | D2-VERIFY | D2-API | Queued | WAN alerts open and resolve across real HTTP checks | Verify the backend during a controlled drill |
-| LIGHT | D2-CHANGE | Core network | Passed | Six restored hashes | See evidence/day2-automation.json |
+| HEAVY | D2-WATCH | D2-API | Ready | Standalone API and collector start and shut down cleanly | Verify lab/backend.py with lab/collect.py --watch |
+| STANDARD | D2-HTTP | D2-API | Ready | Check API inputs, freshness and method restrictions | Add API contract tests to CI |
+| LIGHT | D2-VERIFY | D2-CHANGE | Passed | One observed alert opened and resolved | See evidence/day2-api.json |

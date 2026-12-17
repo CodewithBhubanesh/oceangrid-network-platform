@@ -121,12 +121,17 @@ class Stack:
         return {"version": info["version"], "uid": dash["uid"], "panels": len(dash["panels"]),
                 "probe_via_datasource": 1}
 
+    def providers(self):
+        result = self.get(9090, "/api/v1/query?query=og_provider_in_use")
+        return [x["metric"]["provider"] for x in result["data"]["result"] if x["value"][1] == "1"]
+
+    def alerts(self):
+        alerts = self.get(9093, "/api/v2/alerts")
+        return sorted(a["labels"]["alertname"] for a in alerts if a["status"]["state"] == "active")
+
     def observe(self, failed):
         wan = "wan-b" if failed else "wan-a"
-        result = self.get(9090, "/api/v1/query?query=og_provider_in_use")
-        active = [x["metric"]["provider"] for x in result["data"]["result"] if x["value"][1] == "1"]
-        alerts = self.get(9093, "/api/v2/alerts")
-        names = [a["labels"]["alertname"] for a in alerts if a["status"]["state"] == "active"]
+        active, names = self.providers(), self.alerts()
         if active != [wan] or ("PrimaryWanLost" in names) != failed:
             return None
         return {"utc": stamp(), "provider": wan, "alerts": names}

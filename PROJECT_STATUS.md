@@ -1,6 +1,6 @@
 # OceanGrid · 17 December 2026
 
-**Day 2 automation verified.** Python-generated plans matched deployed files. Ansible, backups, drift and six hash restorations passed. Local API and incident persistence are next.
+**Day 2 live API drill passed.** Verified inventory, Ansible rollback, FastAPI health checks, Prometheus, Grafana and a persistent Alertmanager incident. Five real samples and the incident survived an API restart. Readiness returned offline after teardown. No lab containers remained.
 
 | Scope | Measured status |
 |---|---|

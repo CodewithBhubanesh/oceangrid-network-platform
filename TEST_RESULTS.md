@@ -86,3 +86,7 @@ Six Day 1 JSON files tracked across a8c1089 and f57b74f. Docker inventory includ
 ## Day 2 · automation
 
 [Network check](evidence/day2-tagged.json) verified eight owned nodes, OSPF, BGP and forwarding. Both sites passed 55 baseline policy probes each. [Initial rehearsal](evidence/day2-change.json) passed. [Extended rehearsal](evidence/day2-automation.json) verified six Ansible targets, changed only ship-edge (preference 200 → 80) and restored all six running hashes. Standalone compare reported no differences before and after. Six generated files matched the deployment byte for byte. Both deployments removed. 19 offline tests passed.
+
+## Day 2 · FastAPI drill
+
+[Measured HTTP and routing record](evidence/day2-api.json) covers a live eight-node network and four monitoring containers. Inventory matched eight address plans. Grafana 13.4.0 served eight panels and a live value of 1 through Prometheus. During a controlled cut, WAN A → B → A matched Prometheus. Readiness returned 200 → 503 → 200. A 503 indicated degraded redundancy while B forwarded. PrimaryWanLost opened on B and resolved once on A. The SQLite log retained five samples and the incident through a loopback API server restart. Status was offline and readiness 503 after collection stopped. A POST to status returned 405. Inventory confirmed zero containers after teardown. 23 local unit tests passed.
