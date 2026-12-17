@@ -36,6 +36,14 @@ python3 lab/og.py down
 
 WSL idle exit can remove veth links. Never trust container state alone. Run og.py status first. After a forced stop restore A with python3 lab/og.py restore if live, then use down and a fresh up. For DC use python3 lab/fabric.py --down. For fleet use the identical ship count/profile and --mode down. Never prune Docker. Prior failures included missing links after WSL idle, premature ping before convergence, and local IPv4 gateway leakage. Restart policy no, readiness checks and ingress ACLs addressed those. No claim of physical satellite performance or intersite IPv6.
 
+## Day 3 · React console
+
+The FastAPI root on 127.0.0.1:8766 serves frontend/dist when built before startup. Source, Vite config and lockfile live in frontend/. React 19, TypeScript 5 and Vite 7 compile local assets, including Inter, Lucide and Natural Earth geometry via world-atlas. On an empty checkout run `(cd frontend && npm ci --ignore-scripts && npm run build)`. On this machine use the existing build or `(cd frontend && npm run build)`. Start `~/.venvs/oceangrid-api/bin/python lab/backend.py` once. Check port 8766 before starting another server. See README.md for the five-minute demo. Legacy dashboard.html and port 8765 still work independently.
+
+Fleet, topology, routing and DC use measured Day 1 JSON. Ship positions and routes on the map are illustrative. Inventory, history, incidents, configuration snapshots and Performance use GET endpoints. The collector reads container states, BGP peer states and OSPF routes each window. An alert clearing is independent of healthy path restoration. Incident reviews and theme selection persist in browser storage only. No API writes. No remote access.
+
+Checkpoint f9e5da7 added routing observations and static hosting. Use `git log -1 -- frontend` for the UI checkpoint. The full trace observed in the browser is evidence/day3-console.json. All test deployments stopped. Keep .run/history.sqlite3 for local incident and run browsing.
+
 ## Day 2 · automation and read-only API
 
 Use Ubuntu at the Git root. The existing API environment is `~/.venvs/oceangrid-api` (Python 3.12, FastAPI 0.168.1, Uvicorn 0.58.0). On a fresh machine only, use `python3 -m venv ~/.venvs/oceangrid-api` and `~/.venvs/oceangrid-api/bin/python -m pip install -r requirements-api.txt`. Keep the existing Ansible environment separate.
@@ -130,4 +138,4 @@ After unexpected termination, use the checks above in the exact deployment direc
 - Three monitoring runs confirmed WAN A, PrimaryWanLost on B, then A with the alert cleared. The Windows browser followed one drill. A clean archive of 724ad71 passed 14 tests, reproduced the embedded page byte for byte and completed the headless drill. Zero project containers at handoff. See TEST_RESULTS.md for the JSON files.
 - Release gate on any new host requires the above routing, segmentation, genuine alert and dashboard behavior, offline tests and clean shutdown. A fresh archive here reused installed dependencies and pinned images. A second computer and hosted CI are unverified.
 - Day 2 passed six-router comparison and rollback, API failover, alert persistence, continuous sampling and clean shutdown. See evidence/day2-*.json. No active deployment. Next use NEXT_SESSION.md.
-- Remaining engineering includes incident acknowledgement, central logs, PostgreSQL, WebSockets and roles, multi-ship operator UI and end-to-end testing. Short-lived samples can miss convergence losses. Do not substitute them for incident.py. P2 remains deferred per ROADMAP.md. No remote CI run, push, cloud apply or GitHub login was attempted during recovery.
+- Remaining engineering includes shared incident acknowledgement, central logs, PostgreSQL, WebSockets and roles, live multi-ship collection and cross-host testing. Short-lived samples can miss convergence losses. Do not substitute them for incident.py. P2 remains deferred per ROADMAP.md. No remote CI run, push, cloud apply or GitHub login was attempted during recovery.

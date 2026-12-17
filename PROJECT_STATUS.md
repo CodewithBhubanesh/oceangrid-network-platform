@@ -1,6 +1,6 @@
 # OceanGrid · 17 December 2026
 
-**Day 2 complete locally.** Six-router Ansible rollback, FastAPI status, persisted incidents, health checks and continuous collection passed. Five samples and one resolved incident survived the HTTP server restart. The separate watch test collected two further samples. All 26 automated tests passed. No lab or server left running.
+**Day 3 console built and verified.** React + TypeScript is served by FastAPI at http://127.0.0.1:8766/. Browser verification included an actual single-ship WAN failure and recovery. Fleet and DC views use recorded lab data. All 27 automated tests passed. No lab containers remain.
 
 | Scope | Measured status |
 |---|---|
@@ -13,6 +13,4 @@
 
 Start with HANDOVER.md and NEXT_SESSION.md. Use TEST_RESULTS.md for evidence and KNOWN_ISSUES.md for limitations.
 
-Next connect the existing operator view to stored incidents without losing offline replay. Local-only API. PostgreSQL, WebSockets and multi-user permissions remain future scope. No active blocker.
-
-Day 3 in progress. Per-device BGP, OSPF and container observations passed the API drill. React console under construction.
+The local console server was left running for inspection. The five-vessel and data-centre recordings, illustrative map, real API history, local review state, failover and verified recovery are documented in README.md. Day 4 release rehearsal is next. Hosted CI, live multi-ship telemetry and multi-user features are still unverified or deferred.

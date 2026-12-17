@@ -18,3 +18,4 @@
 - Day 2. Added local read-only FastAPI, bounded SQLite samples, alert history, live health checks and an HTTP acceptance drill.
 - Verified independent watch and API processes, stopped-state reporting, retained incident history and HTTP limits. Added API tests to the offline CI workflow.
 - Day 3. Added per-device routing observations and optional static console hosting on FastAPI.
+- Day 3. Added a responsive React and TypeScript console, fleet replay, topology, live and historical operations views, local incident reviews, device inspection, ECMP playback, dark and light themes and a five-minute tour.

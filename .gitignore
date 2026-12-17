@@ -9,3 +9,5 @@ clab-*/
 *.pem
 *.tfstate*
 .terraform/
+frontend/node_modules/
+frontend/dist/

@@ -98,3 +98,11 @@ Six Day 1 JSON files tracked across a8c1089 and f57b74f. Docker inventory includ
 ## Day 3 · device routing
 
 [Live API drill](evidence/day3-api.json) checked all eight containers, four routers with BGP and four with OSPF. Verified primary → standby → primary, incident persistence, server restart and teardown.
+
+## Day 3 · production console
+
+React and TypeScript built with Vite. 23 offline and four HTTP tests passed locally including static asset isolation. CI now builds before tests. Hosted execution remains unverified.
+
+In the in-app browser checked 1366 × 820 desktop and 320 × 670 mobile layouts, both themes, vessel details, topology, provider sessions, routing, timed playback, inventory search, review toggling, incident links, configuration snapshots and ECMP controls. No browser console errors observed. Mobile tables scroll internally. Fixed provider selection, the one-path label and alert-clear versus forwarding recovery reporting.
+
+[Observed collector run 4](evidence/day3-console.json) records five windows. Browser showed healthy WAN A at 15:59:19 UTC, reachable WAN B with one of two ship-edge peers at 15:59:23, PrimaryWanLost at 15:59:27, alert clear while still on B at 15:59:33, then healthy A at 15:59:36. These are sample times. Recovery was verified only on the final healthy sample. Lab returned to offline and retained the recorded result. Zero lab and monitoring containers remained.

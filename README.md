@@ -2,7 +2,28 @@
 
 What happens to traffic between a ship and headquarters when its primary carrier fails? OceanGrid cuts a real virtual Ethernet link, observes both routing tables and counts missed packets in both directions. It runs on one laptop with FRRouting, Containerlab and Python.
 
-**[Open the recorded dashboard](dashboard.html)** locally in a browser and choose **Play incident**. It works offline. The timeline lets you inspect the selected path, BGP peers, probe loss and alerts at each checkpoint. A Git hosting preview may display the HTML source. Open the file from the checkout.
+## Operations console
+
+Open [OceanGrid](http://127.0.0.1:8766/) while the local backend is running. On the prepared machine the production build is already in frontend/dist. Start the server from the Ubuntu Git root with `~/.venvs/oceangrid-api/bin/python lab/backend.py`. Stop it with Ctrl+C. No separate frontend server is needed.
+
+On a fresh checkout use [the backend environment instructions](HANDOVER.md#day-2--automation-and-read-only-api) and a recent Node.js installation (tested on Node 26.15.0, npm 11.21.3). Build once before starting FastAPI.
+
+```bash
+(cd frontend && npm ci --ignore-scripts && npm run build)
+~/.venvs/oceangrid-api/bin/python lab/backend.py
+```
+
+### Five-minute walkthrough
+
+1. Choose **Play failover** on Fleet overview. The recorded OG-05 uplink failure leaves the other four ships on WAN A. Check 18 → 17 → 18 sessions.
+2. Open **Topology**. Select a vessel or provider. Use **Routing** to compare primary and backup next hops.
+3. Step through **Data centre** to see each leaf uplink fail and recover independently.
+4. Under **Performance** select a drill or the built-in WAN replay. **Inventory** shows each device's recorded or live state. **Incidents** links each stored alert to its telemetry. Marking a review is local to this browser.
+5. In **Configurations**, compare the preference change and six restored hashes. Expand the hash comparison to see the exact change.
+
+The map uses illustrative positions and logical routes. The fleet and DC are recorded lab measurements. For a real single-ship demo, start with no other lab deployed. Run `~/.venvs/oceangrid-api/bin/python lab/collect.py --drill` in another Ubuntu terminal and watch **Performance → Current lab**. This triggers one real laboratory link cut and automatic recovery. Use `--watch` instead for continuous observation without a deliberate fault. Stop watch with Ctrl+C. On a fresh machine a drill populates the local history. The console itself has no router controls.
+
+**[Open the original offline dashboard](dashboard.html)** locally in a browser and choose **Play incident**. It works offline. The timeline lets you inspect the selected path, BGP peers, probe loss and alerts at each checkpoint. A Git hosting preview may display the HTML source. Open the file from the checkout.
 
 ```text
  Ship IT ── OSPF ── Ship edge ──┬── WAN A · preferred ──┬── HQ edge ── OSPF ── HQ IT
@@ -20,7 +41,7 @@ Both edges prefer A by local preference. When A withdraws the route, B carries t
 | [Data centre](evidence/fabric-recovery.json) | Two equal paths, one surviving path, then two again |
 | [Earlier fleet run](evidence/fleet-5.json) | Five ships plus HQ and data centre, 26 nodes. Only ship 5 switched WAN |
 
-## Run the live demo
+## Standalone WAN viewer and lab dependencies
 
 Use the Git root in an open Ubuntu 24.04 WSL2 terminal. The tested versions are Containerlab 0.83.0, native Docker 29.10.2 and FRR 10.7.1 on x86-64. Use Ubuntu's system Python 3 with PyYAML. Docker and clab_admins membership grant effective root privileges. Use a dedicated lab environment. All experiment interfaces are namespace-local. There is no management bridge, external lab uplink or published container port. The operator view binds only to host loopback.
 

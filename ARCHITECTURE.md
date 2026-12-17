@@ -42,3 +42,6 @@ lab/monitor.py samples the ship-edge FIB, BGP peer state, RX/TX bytes and ship-t
 
 ## Local status API
 lab/collect.py owns the disposable lightweight lab and reads real probes, edge routing, Prometheus, Grafana health and Alertmanager. lab/history.py writes observations and incident transitions transactionally to SQLite. lab/backend.py serves read-only HTTP on loopback in a separate process. No endpoint can execute a command. Health is sampled at intervals. Incident times denote the collector's observation of an alert state.
+
+## Console
+FastAPI serves the compiled React application at / and hashed assets under /assets. The browser polls /api/status every 2.2 seconds and fetches details when the run or sample changes. No remote tiles, third-party scripts or exposed Docker controls. Five-ship and ECMP recordings are independent of the local live single-ship history. The original offline viewer remains available.

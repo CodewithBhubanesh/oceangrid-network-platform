@@ -6,7 +6,7 @@ from unittest import IsolatedAsyncioTestCase
 
 import httpx
 
-from backend import create_app
+from backend import CONSOLE, create_app
 from history import History, STALE_SECONDS
 
 
@@ -27,6 +27,21 @@ class APIContract(IsolatedAsyncioTestCase):
         for endpoint in ("runs", "incidents", "telemetry"):
             self.assertEqual((await get("/api/"+endpoint)).json(), [])
         self.assertEqual((await get("/api/devices")).json()["devices"], {})
+
+    async def test_console_boundary(self):
+        get = self.client.get
+        index = await get("/")
+        if (CONSOLE/"index.html").exists():
+            self.assertEqual(index.status_code, 200)
+            self.assertIn("OceanGrid", index.text)
+            for asset in (CONSOLE/"assets").iterdir():
+                response = await get("/assets/"+asset.name)
+                self.assertEqual(response.status_code, 200)
+                self.assertIn("immutable", response.headers["cache-control"])
+        else:
+            self.assertEqual(index.status_code, 404)
+        for path in ("/.run/history.sqlite3", "/lab/backend.py", "/api/unknown"):
+            self.assertEqual((await get(path)).status_code, 404)
 
     async def test_read_only_and_bounded(self):
         get = self.client.get
