@@ -2,7 +2,7 @@
 
 **Local acceptance passed.** The stable tag v1.0.0 points to 39dc1fa. [Day 4 review](RELEASE.md) covers the fresh rerun, [presentation](PRESENTATION.md) covers the interview. The delivery checkpoint adds reports and screenshots without changing the tagged application. The managed loopback viewer is available on port 8766 with operator mode disabled and no project containers. Confirm with `bash scripts/oceangrid.sh status`.
 
-**Delivery target.** Private personal repository `oceangrid-network-platform`. Owner, privacy and push permission verified. Use main for delivery and codex/v2 for local expansion. Repository Actions disabled before initial upload pending confirmation of free quota. Hosted CI remains unverified. Verify remote references and Actions as described in NEXT_SESSION.md. Do not publish publicly or incur charges.
+**Private delivery.** Verified personal ownership of `oceangrid-network-platform`, the original main upload at c3d816e and the annotated tag at 39dc1fa. All 121 files in the delivery ZIP matched GitHub. Repository Actions were enabled with approval after that upload. Check the current main SHA and its workflow conclusion using [the verification commands](NEXT_SESSION.md#hosted-checks). Use codex/v2 for expansion. Keep the repository private and avoid billable usage.
 
 ## Day 4 rerun
 

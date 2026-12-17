@@ -1,5 +1,9 @@
 # Validation ledger
 
+## Private delivery and hosted verification
+
+The original private upload at c3d816e matched local main. The remote annotated tag resolved to 39dc1fa. Every file in the 121-file delivery ZIP matched the GitHub tree by path and Git blob hash. The initial upload had zero Actions runs. The owner then authorized enabling the existing workflow. [Check the result for the exact main revision](NEXT_SESSION.md#hosted-checks). Earlier CI observations below describe the state when each lab test was recorded.
+
 ## Day 4 delivery audit
 
 Read [the release report](RELEASE.md) for the measurements, screenshots and limits. The earlier runs below retain their original values. The latest independent rerun used the exact v1.0.0 tree. Results are in [evidence/day4](evidence/day4/). The clean build and the lab used separate copies so that the browser saw an empty database. The managed viewer at 8766 was left untouched.

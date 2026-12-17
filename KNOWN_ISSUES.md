@@ -15,7 +15,7 @@ The collector and loopback stack were implemented and verified after recovery. G
 
 The segmented recovery run matched all 330 probe outcomes. Aggregate drop counters advanced by 267 for 264 deliberate denials. Extra traffic was not attributed. Per-rule minimums held. Five-packet monitoring windows are sparse. Use incident.py for transition loss.
 
-Live monitoring covers one ship. The console also includes recorded fleet and fabric runs. SQLite stores 2,000 samples locally and separate incident records. Prometheus data is ephemeral. A forced process kill can bypass cleanup. See HANDOVER.md for scoped recovery. Hosted CI, a second host, and persistent multi-user incident management remain unverified or unfinished.
+Live monitoring covers one ship. The console also includes recorded fleet and fabric runs. SQLite stores 2,000 samples locally and separate incident records. Prometheus data is ephemeral. A forced process kill can bypass cleanup. See HANDOVER.md for scoped recovery. Independent reproduction of the complete lab and persistent multi-user incident management remain outstanding.
 Day 1 isolated IPv6 ingress counters now distinguish echo requests, router solicitations, MLDv2 reports and other drops. Four extra increments in the new run were router solicitations. Earlier aggregate-only records cannot identify packet types.
 
 ## Troubleshooting the release
@@ -32,4 +32,4 @@ Day 1 isolated IPv6 ingress counters now distinguish echo requests, router solic
 
 Single-user loopback lab only. Viewer clients can read fictional addressing and history. No shared sessions or external TLS endpoint. Never expose the service on a LAN. Stopping the web server cannot cancel a detached drill. Monitor the collector and confirm teardown.
 
-No independent host, hosted workflow, physical satellite or production cruise ship was tested. CI uses a different Node major than the local test. The eight-node lab, five-ship profile and standalone DC are separate. ECMP next hops do not prove equal flow distribution.
+No independent lab host, physical satellite or production cruise ship was tested. Hosted checks use Node 24 and run without Docker networking or browser interaction. The local build used Node 26. The eight-node lab, five-ship profile and standalone DC are separate. ECMP next hops do not prove equal flow distribution.

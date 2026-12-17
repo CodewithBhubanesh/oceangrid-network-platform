@@ -12,9 +12,19 @@ For v2, inspect `git status -sb` and the lab first. Work on `git switch codex/v2
 | STANDARD | V2-63 | v1.0.0 | Future | Reproduce on a second prepared host | Follow README.md from a clean archive and compare the new evidence with TEST_RESULTS.md |
 | LIGHT | REVIEW | v1.0.0 | Ready | Five-minute walkthrough and owner licensing decision | Read DEMO.md, LICENSE.md and the release limitations before discussing publication |
 
-## Resume safely
+## Hosted checks
 
-The initial private upload uses disabled repository Actions to avoid charges while the included hosted quota is unconfirmed. The workflow remains under .github/workflows/checks.yml. Hosted validation is outstanding until a real run completes. Keep the setting unchanged without confirmation. Local build and test evidence is in RELEASE.md.
+Repository Actions are enabled. The initial upload at c3d816e predates activation. The existing workflow runs on pushes and pull requests with one five-minute Ubuntu job. Review the actual result for the latest remote main commit using an authenticated GitHub CLI in this checkout.
+
+```bash
+sha=$(git ls-remote origin refs/heads/main | cut -f1)
+test -n "$sha" && gh run list --workflow checks.yml --branch main --commit "$sha" \
+  --limit 1 --json headSha,status,conclusion,databaseId
+```
+
+Require `completed` and `success` for that SHA. Check individual steps for failures. A green workflow covers the production build and offline Python suites. Live network, rollback and browser evidence is in [the release report](RELEASE.md). Avoid unnecessary reruns and do not change billing settings.
+
+## Resume safely
 
 Day 4 work is complete locally. No new setup or link cut is needed for a review. The original viewer is managed by scripts/oceangrid.sh. At the checkpoint no lab was active. Always inspect first.
 

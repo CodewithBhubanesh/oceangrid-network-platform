@@ -1,5 +1,9 @@
 # Changelog
 
+## Private delivery verification · 18 December 2026
+
+Confirmed the original remote main and tag against the local refs, matched all 121 delivery files to GitHub and enabled the existing build and test workflow after approval. Added commit-specific verification instructions.
+
 ## Day 4 delivery · 18 December 2026
 
 Revalidated the v1.0.0 tree in clean archives. Added measured routing, isolation, automation, fabric, protected drill, fleet and resource records. Captured fresh browser screenshots, consolidated startup instructions and prepared a technical presentation, timed speaker script and interview answers. Retained the stable tag and separate v2 development path. Verified ownership of the private GitHub target.
