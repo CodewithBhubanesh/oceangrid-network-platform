@@ -1,0 +1,1334 @@
+{
+  "after": {
+    "bgp": {
+      "hq-edge": {
+        "established": [
+          "10.254.0.3",
+          "10.254.0.7"
+        ],
+        "routes": {
+          "10.1.50.0/24": [
+            {
+              "as_path": "65101 65001",
+              "best": true,
+              "preference": 200,
+              "via": "10.254.0.3"
+            },
+            {
+              "as_path": "65102 65001",
+              "best": false,
+              "preference": 100,
+              "via": "10.254.0.7"
+            }
+          ],
+          "10.100.50.0/24": [
+            {
+              "as_path": "",
+              "best": true,
+              "preference": 100,
+              "via": "0.0.0.0"
+            }
+          ]
+        }
+      },
+      "ship-edge": {
+        "established": [
+          "10.254.0.1",
+          "10.254.0.5"
+        ],
+        "routes": {
+          "10.1.50.0/24": [
+            {
+              "as_path": "",
+              "best": true,
+              "preference": 100,
+              "via": "0.0.0.0"
+            }
+          ],
+          "10.100.50.0/24": [
+            {
+              "as_path": "65101 65000",
+              "best": true,
+              "preference": 200,
+              "via": "10.254.0.1"
+            },
+            {
+              "as_path": "65102 65000",
+              "best": false,
+              "preference": 100,
+              "via": "10.254.0.5"
+            }
+          ]
+        }
+      },
+      "wan-a": {
+        "established": [
+          "10.254.0.0",
+          "10.254.0.2"
+        ],
+        "routes": {
+          "10.1.50.0/24": [
+            {
+              "as_path": "65001",
+              "best": true,
+              "preference": 100,
+              "via": "10.254.0.0"
+            }
+          ],
+          "10.100.50.0/24": [
+            {
+              "as_path": "65000",
+              "best": true,
+              "preference": 100,
+              "via": "10.254.0.2"
+            }
+          ]
+        }
+      },
+      "wan-b": {
+        "established": [
+          "10.254.0.4",
+          "10.254.0.6"
+        ],
+        "routes": {
+          "10.1.50.0/24": [
+            {
+              "as_path": "65001",
+              "best": true,
+              "preference": 100,
+              "via": "10.254.0.4"
+            }
+          ],
+          "10.100.50.0/24": [
+            {
+              "as_path": "65000",
+              "best": true,
+              "preference": 100,
+              "via": "10.254.0.6"
+            }
+          ]
+        }
+      }
+    },
+    "edge_fib": {
+      "hq": {
+        "dev": "eth2",
+        "dst": "10.1.50.0/24",
+        "gateway": "10.254.0.3",
+        "protocol": "bgp"
+      },
+      "ship": {
+        "dev": "eth2",
+        "dst": "10.100.50.0/24",
+        "gateway": "10.254.0.1",
+        "protocol": "bgp"
+      }
+    },
+    "forwarding": {
+      "burst": "25 packets transmitted, 25 packets received, 0% packet loss",
+      "rx_delta_by_provider_ship_and_hq": {
+        "wan-a": [
+          27,
+          29
+        ],
+        "wan-b": [
+          2,
+          4
+        ]
+      }
+    },
+    "icmp": {
+      "hq": [
+        "PING 10.1.50.10 (10.1.50.10): 56 data bytes",
+        "64 bytes from 10.1.50.10: seq=0 ttl=59 time=0.179 ms",
+        "64 bytes from 10.1.50.10: seq=1 ttl=59 time=0.204 ms",
+        "64 bytes from 10.1.50.10: seq=2 ttl=59 time=0.148 ms",
+        "64 bytes from 10.1.50.10: seq=3 ttl=59 time=0.151 ms",
+        "64 bytes from 10.1.50.10: seq=4 ttl=59 time=0.223 ms",
+        "",
+        "--- 10.1.50.10 ping statistics ---",
+        "5 packets transmitted, 5 packets received, 0% packet loss",
+        "round-trip min/avg/max = 0.148/0.181/0.223 ms"
+      ],
+      "ship": [
+        "PING 10.100.50.10 (10.100.50.10): 56 data bytes",
+        "64 bytes from 10.100.50.10: seq=0 ttl=59 time=0.121 ms",
+        "64 bytes from 10.100.50.10: seq=1 ttl=59 time=0.151 ms",
+        "64 bytes from 10.100.50.10: seq=2 ttl=59 time=0.144 ms",
+        "64 bytes from 10.100.50.10: seq=3 ttl=59 time=0.147 ms",
+        "64 bytes from 10.100.50.10: seq=4 ttl=59 time=0.223 ms",
+        "",
+        "--- 10.100.50.10 ping statistics ---",
+        "5 packets transmitted, 5 packets received, 0% packet loss",
+        "round-trip min/avg/max = 0.121/0.157/0.223 ms"
+      ]
+    },
+    "ospf": {
+      "hq-edge": {
+        "neighbor": "10.255.0.5",
+        "route": {
+          "dev": "eth1",
+          "dst": "10.100.50.0/24",
+          "gateway": "10.253.0.3",
+          "protocol": "ospf"
+        },
+        "state": "Full/-"
+      },
+      "hq-lan": {
+        "neighbor": "10.255.0.6",
+        "route": {
+          "dev": "eth2",
+          "dst": "10.1.50.0/24",
+          "gateway": "10.253.0.2",
+          "protocol": "ospf"
+        },
+        "state": "Full/-"
+      },
+      "ship-edge": {
+        "neighbor": "10.255.0.2",
+        "route": {
+          "dev": "eth1",
+          "dst": "10.1.50.0/24",
+          "gateway": "10.253.0.1",
+          "protocol": "ospf"
+        },
+        "state": "Full/-"
+      },
+      "ship-lan": {
+        "neighbor": "10.255.0.3",
+        "route": {
+          "dev": "eth2",
+          "dst": "10.100.50.0/24",
+          "gateway": "10.253.0.0",
+          "protocol": "ospf"
+        },
+        "state": "Full/-"
+      }
+    },
+    "segments": {
+      "hq": {
+        "dhcp_client_router_dns_seconds": [
+          "10.100.50.10",
+          "10.100.50.1",
+          "10.100.50.1",
+          "14400"
+        ],
+        "dns": [
+          "Server:\t\t10.100.50.1",
+          "Address:\t10.100.50.1:53",
+          "",
+          "Name:\tship.it.og.test",
+          "Address: 10.1.50.10"
+        ],
+        "expected_drop_counter_deltas": {
+          "ip/10": 5,
+          "ip/20": 5,
+          "ip/30": 5,
+          "ip/40": 5,
+          "ip/50": 4,
+          "ipv6/10": 4,
+          "ipv6/20": 4,
+          "ipv6/30": 4,
+          "ipv6/40": 4,
+          "ipv6/50": 4
+        },
+        "passenger_tbf": {
+          "bytes_per_second": 1250000,
+          "packet_delta": 10
+        },
+        "replies": {
+          "v4/10/10": 1,
+          "v4/10/20": 0,
+          "v4/10/30": 0,
+          "v4/10/40": 0,
+          "v4/10/50": 0,
+          "v4/10/remote": 0,
+          "v4/20/10": 0,
+          "v4/20/20": 1,
+          "v4/20/30": 0,
+          "v4/20/40": 0,
+          "v4/20/50": 0,
+          "v4/20/remote": 0,
+          "v4/30/10": 0,
+          "v4/30/20": 0,
+          "v4/30/30": 1,
+          "v4/30/40": 0,
+          "v4/30/50": 0,
+          "v4/30/remote": 0,
+          "v4/40/10": 0,
+          "v4/40/20": 0,
+          "v4/40/30": 0,
+          "v4/40/40": 1,
+          "v4/40/50": 0,
+          "v4/40/remote": 0,
+          "v4/50/10": 0,
+          "v4/50/20": 0,
+          "v4/50/30": 0,
+          "v4/50/40": 0,
+          "v4/50/50": 1,
+          "v4/50/remote": 1,
+          "v6/10/10": 1,
+          "v6/10/20": 0,
+          "v6/10/30": 0,
+          "v6/10/40": 0,
+          "v6/10/50": 0,
+          "v6/20/10": 0,
+          "v6/20/20": 1,
+          "v6/20/30": 0,
+          "v6/20/40": 0,
+          "v6/20/50": 0,
+          "v6/30/10": 0,
+          "v6/30/20": 0,
+          "v6/30/30": 1,
+          "v6/30/40": 0,
+          "v6/30/50": 0,
+          "v6/40/10": 0,
+          "v6/40/20": 0,
+          "v6/40/30": 0,
+          "v6/40/40": 1,
+          "v6/40/50": 0,
+          "v6/50/10": 0,
+          "v6/50/20": 0,
+          "v6/50/30": 0,
+          "v6/50/40": 0,
+          "v6/50/50": 1
+        },
+        "vlans": {
+          "eth1.10": 10,
+          "eth1.20": 20,
+          "eth1.30": 30,
+          "eth1.40": 40,
+          "eth1.50": 50
+        },
+        "vrf_tables": {
+          "zone10": 1010,
+          "zone20": 1020,
+          "zone30": 1030,
+          "zone40": 1040
+        }
+      },
+      "ship": {
+        "dhcp_client_router_dns_seconds": [
+          "10.1.50.10",
+          "10.1.50.1",
+          "10.1.50.1",
+          "14400"
+        ],
+        "dns": [
+          "Server:\t\t10.1.50.1",
+          "Address:\t10.1.50.1:53",
+          "",
+          "Name:\thq.it.og.test",
+          "Address: 10.100.50.10"
+        ],
+        "expected_drop_counter_deltas": {
+          "ip/10": 5,
+          "ip/20": 5,
+          "ip/30": 5,
+          "ip/40": 5,
+          "ip/50": 4,
+          "ipv6/10": 5,
+          "ipv6/20": 4,
+          "ipv6/30": 4,
+          "ipv6/40": 5,
+          "ipv6/50": 4
+        },
+        "passenger_tbf": {
+          "bytes_per_second": 1250000,
+          "packet_delta": 10
+        },
+        "replies": {
+          "v4/10/10": 1,
+          "v4/10/20": 0,
+          "v4/10/30": 0,
+          "v4/10/40": 0,
+          "v4/10/50": 0,
+          "v4/10/remote": 0,
+          "v4/20/10": 0,
+          "v4/20/20": 1,
+          "v4/20/30": 0,
+          "v4/20/40": 0,
+          "v4/20/50": 0,
+          "v4/20/remote": 0,
+          "v4/30/10": 0,
+          "v4/30/20": 0,
+          "v4/30/30": 1,
+          "v4/30/40": 0,
+          "v4/30/50": 0,
+          "v4/30/remote": 0,
+          "v4/40/10": 0,
+          "v4/40/20": 0,
+          "v4/40/30": 0,
+          "v4/40/40": 1,
+          "v4/40/50": 0,
+          "v4/40/remote": 0,
+          "v4/50/10": 0,
+          "v4/50/20": 0,
+          "v4/50/30": 0,
+          "v4/50/40": 0,
+          "v4/50/50": 1,
+          "v4/50/remote": 1,
+          "v6/10/10": 1,
+          "v6/10/20": 0,
+          "v6/10/30": 0,
+          "v6/10/40": 0,
+          "v6/10/50": 0,
+          "v6/20/10": 0,
+          "v6/20/20": 1,
+          "v6/20/30": 0,
+          "v6/20/40": 0,
+          "v6/20/50": 0,
+          "v6/30/10": 0,
+          "v6/30/20": 0,
+          "v6/30/30": 1,
+          "v6/30/40": 0,
+          "v6/30/50": 0,
+          "v6/40/10": 0,
+          "v6/40/20": 0,
+          "v6/40/30": 0,
+          "v6/40/40": 1,
+          "v6/40/50": 0,
+          "v6/50/10": 0,
+          "v6/50/20": 0,
+          "v6/50/30": 0,
+          "v6/50/40": 0,
+          "v6/50/50": 1
+        },
+        "vlans": {
+          "eth1.10": 10,
+          "eth1.20": 20,
+          "eth1.30": 30,
+          "eth1.40": 40,
+          "eth1.50": 50
+        },
+        "vrf_tables": {
+          "zone10": 1010,
+          "zone20": 1020,
+          "zone30": 1030,
+          "zone40": 1040
+        }
+      }
+    },
+    "selected": "wan-a",
+    "utc": "2026-12-17T11:02:13.866+00:00"
+  },
+  "backup": {
+    "bgp": {
+      "hq-edge": {
+        "established": [
+          "10.254.0.3",
+          "10.254.0.7"
+        ],
+        "routes": {
+          "10.1.50.0/24": [
+            {
+              "as_path": "65102 65001",
+              "best": true,
+              "preference": 100,
+              "via": "10.254.0.7"
+            }
+          ],
+          "10.100.50.0/24": [
+            {
+              "as_path": "",
+              "best": true,
+              "preference": 100,
+              "via": "0.0.0.0"
+            }
+          ]
+        }
+      },
+      "ship-edge": {
+        "established": [
+          "10.254.0.5"
+        ],
+        "routes": {
+          "10.1.50.0/24": [
+            {
+              "as_path": "",
+              "best": true,
+              "preference": 100,
+              "via": "0.0.0.0"
+            }
+          ],
+          "10.100.50.0/24": [
+            {
+              "as_path": "65102 65000",
+              "best": true,
+              "preference": 100,
+              "via": "10.254.0.5"
+            }
+          ]
+        }
+      },
+      "wan-a": {
+        "established": [
+          "10.254.0.2"
+        ],
+        "routes": {
+          "10.100.50.0/24": [
+            {
+              "as_path": "65000",
+              "best": true,
+              "preference": 100,
+              "via": "10.254.0.2"
+            }
+          ]
+        }
+      },
+      "wan-b": {
+        "established": [
+          "10.254.0.4",
+          "10.254.0.6"
+        ],
+        "routes": {
+          "10.1.50.0/24": [
+            {
+              "as_path": "65001",
+              "best": true,
+              "preference": 100,
+              "via": "10.254.0.4"
+            }
+          ],
+          "10.100.50.0/24": [
+            {
+              "as_path": "65000",
+              "best": true,
+              "preference": 100,
+              "via": "10.254.0.6"
+            }
+          ]
+        }
+      }
+    },
+    "edge_fib": {
+      "hq": {
+        "dev": "eth3",
+        "dst": "10.1.50.0/24",
+        "gateway": "10.254.0.7",
+        "protocol": "bgp"
+      },
+      "ship": {
+        "dev": "eth3",
+        "dst": "10.100.50.0/24",
+        "gateway": "10.254.0.5",
+        "protocol": "bgp"
+      }
+    },
+    "forwarding": {
+      "burst": "25 packets transmitted, 25 packets received, 0% packet loss",
+      "rx_delta_by_provider_ship_and_hq": {
+        "wan-a": [
+          0,
+          4
+        ],
+        "wan-b": [
+          27,
+          29
+        ]
+      }
+    },
+    "icmp": {
+      "hq": [
+        "PING 10.1.50.10 (10.1.50.10): 56 data bytes",
+        "64 bytes from 10.1.50.10: seq=0 ttl=59 time=0.216 ms",
+        "64 bytes from 10.1.50.10: seq=1 ttl=59 time=0.273 ms",
+        "64 bytes from 10.1.50.10: seq=2 ttl=59 time=0.221 ms",
+        "64 bytes from 10.1.50.10: seq=3 ttl=59 time=0.276 ms",
+        "64 bytes from 10.1.50.10: seq=4 ttl=59 time=0.210 ms",
+        "",
+        "--- 10.1.50.10 ping statistics ---",
+        "5 packets transmitted, 5 packets received, 0% packet loss",
+        "round-trip min/avg/max = 0.210/0.239/0.276 ms"
+      ],
+      "ship": [
+        "PING 10.100.50.10 (10.100.50.10): 56 data bytes",
+        "64 bytes from 10.100.50.10: seq=0 ttl=59 time=0.171 ms",
+        "64 bytes from 10.100.50.10: seq=1 ttl=59 time=0.243 ms",
+        "64 bytes from 10.100.50.10: seq=2 ttl=59 time=0.245 ms",
+        "64 bytes from 10.100.50.10: seq=3 ttl=59 time=0.140 ms",
+        "64 bytes from 10.100.50.10: seq=4 ttl=59 time=0.127 ms",
+        "",
+        "--- 10.100.50.10 ping statistics ---",
+        "5 packets transmitted, 5 packets received, 0% packet loss",
+        "round-trip min/avg/max = 0.127/0.185/0.245 ms"
+      ]
+    },
+    "ospf": {
+      "hq-edge": {
+        "neighbor": "10.255.0.5",
+        "route": {
+          "dev": "eth1",
+          "dst": "10.100.50.0/24",
+          "gateway": "10.253.0.3",
+          "protocol": "ospf"
+        },
+        "state": "Full/-"
+      },
+      "hq-lan": {
+        "neighbor": "10.255.0.6",
+        "route": {
+          "dev": "eth2",
+          "dst": "10.1.50.0/24",
+          "gateway": "10.253.0.2",
+          "protocol": "ospf"
+        },
+        "state": "Full/-"
+      },
+      "ship-edge": {
+        "neighbor": "10.255.0.2",
+        "route": {
+          "dev": "eth1",
+          "dst": "10.1.50.0/24",
+          "gateway": "10.253.0.1",
+          "protocol": "ospf"
+        },
+        "state": "Full/-"
+      },
+      "ship-lan": {
+        "neighbor": "10.255.0.3",
+        "route": {
+          "dev": "eth2",
+          "dst": "10.100.50.0/24",
+          "gateway": "10.253.0.0",
+          "protocol": "ospf"
+        },
+        "state": "Full/-"
+      }
+    },
+    "segments": {
+      "hq": {
+        "dhcp_client_router_dns_seconds": [
+          "10.100.50.10",
+          "10.100.50.1",
+          "10.100.50.1",
+          "14400"
+        ],
+        "dns": [
+          "Server:\t\t10.100.50.1",
+          "Address:\t10.100.50.1:53",
+          "",
+          "Name:\tship.it.og.test",
+          "Address: 10.1.50.10"
+        ],
+        "expected_drop_counter_deltas": {
+          "ip/10": 5,
+          "ip/20": 5,
+          "ip/30": 5,
+          "ip/40": 5,
+          "ip/50": 4,
+          "ipv6/10": 4,
+          "ipv6/20": 4,
+          "ipv6/30": 4,
+          "ipv6/40": 4,
+          "ipv6/50": 4
+        },
+        "passenger_tbf": {
+          "bytes_per_second": 1250000,
+          "packet_delta": 10
+        },
+        "replies": {
+          "v4/10/10": 1,
+          "v4/10/20": 0,
+          "v4/10/30": 0,
+          "v4/10/40": 0,
+          "v4/10/50": 0,
+          "v4/10/remote": 0,
+          "v4/20/10": 0,
+          "v4/20/20": 1,
+          "v4/20/30": 0,
+          "v4/20/40": 0,
+          "v4/20/50": 0,
+          "v4/20/remote": 0,
+          "v4/30/10": 0,
+          "v4/30/20": 0,
+          "v4/30/30": 1,
+          "v4/30/40": 0,
+          "v4/30/50": 0,
+          "v4/30/remote": 0,
+          "v4/40/10": 0,
+          "v4/40/20": 0,
+          "v4/40/30": 0,
+          "v4/40/40": 1,
+          "v4/40/50": 0,
+          "v4/40/remote": 0,
+          "v4/50/10": 0,
+          "v4/50/20": 0,
+          "v4/50/30": 0,
+          "v4/50/40": 0,
+          "v4/50/50": 1,
+          "v4/50/remote": 1,
+          "v6/10/10": 1,
+          "v6/10/20": 0,
+          "v6/10/30": 0,
+          "v6/10/40": 0,
+          "v6/10/50": 0,
+          "v6/20/10": 0,
+          "v6/20/20": 1,
+          "v6/20/30": 0,
+          "v6/20/40": 0,
+          "v6/20/50": 0,
+          "v6/30/10": 0,
+          "v6/30/20": 0,
+          "v6/30/30": 1,
+          "v6/30/40": 0,
+          "v6/30/50": 0,
+          "v6/40/10": 0,
+          "v6/40/20": 0,
+          "v6/40/30": 0,
+          "v6/40/40": 1,
+          "v6/40/50": 0,
+          "v6/50/10": 0,
+          "v6/50/20": 0,
+          "v6/50/30": 0,
+          "v6/50/40": 0,
+          "v6/50/50": 1
+        },
+        "vlans": {
+          "eth1.10": 10,
+          "eth1.20": 20,
+          "eth1.30": 30,
+          "eth1.40": 40,
+          "eth1.50": 50
+        },
+        "vrf_tables": {
+          "zone10": 1010,
+          "zone20": 1020,
+          "zone30": 1030,
+          "zone40": 1040
+        }
+      },
+      "ship": {
+        "dhcp_client_router_dns_seconds": [
+          "10.1.50.10",
+          "10.1.50.1",
+          "10.1.50.1",
+          "14400"
+        ],
+        "dns": [
+          "Server:\t\t10.1.50.1",
+          "Address:\t10.1.50.1:53",
+          "",
+          "Name:\thq.it.og.test",
+          "Address: 10.100.50.10"
+        ],
+        "expected_drop_counter_deltas": {
+          "ip/10": 5,
+          "ip/20": 5,
+          "ip/30": 5,
+          "ip/40": 5,
+          "ip/50": 4,
+          "ipv6/10": 4,
+          "ipv6/20": 4,
+          "ipv6/30": 4,
+          "ipv6/40": 4,
+          "ipv6/50": 4
+        },
+        "passenger_tbf": {
+          "bytes_per_second": 1250000,
+          "packet_delta": 10
+        },
+        "replies": {
+          "v4/10/10": 1,
+          "v4/10/20": 0,
+          "v4/10/30": 0,
+          "v4/10/40": 0,
+          "v4/10/50": 0,
+          "v4/10/remote": 0,
+          "v4/20/10": 0,
+          "v4/20/20": 1,
+          "v4/20/30": 0,
+          "v4/20/40": 0,
+          "v4/20/50": 0,
+          "v4/20/remote": 0,
+          "v4/30/10": 0,
+          "v4/30/20": 0,
+          "v4/30/30": 1,
+          "v4/30/40": 0,
+          "v4/30/50": 0,
+          "v4/30/remote": 0,
+          "v4/40/10": 0,
+          "v4/40/20": 0,
+          "v4/40/30": 0,
+          "v4/40/40": 1,
+          "v4/40/50": 0,
+          "v4/40/remote": 0,
+          "v4/50/10": 0,
+          "v4/50/20": 0,
+          "v4/50/30": 0,
+          "v4/50/40": 0,
+          "v4/50/50": 1,
+          "v4/50/remote": 1,
+          "v6/10/10": 1,
+          "v6/10/20": 0,
+          "v6/10/30": 0,
+          "v6/10/40": 0,
+          "v6/10/50": 0,
+          "v6/20/10": 0,
+          "v6/20/20": 1,
+          "v6/20/30": 0,
+          "v6/20/40": 0,
+          "v6/20/50": 0,
+          "v6/30/10": 0,
+          "v6/30/20": 0,
+          "v6/30/30": 1,
+          "v6/30/40": 0,
+          "v6/30/50": 0,
+          "v6/40/10": 0,
+          "v6/40/20": 0,
+          "v6/40/30": 0,
+          "v6/40/40": 1,
+          "v6/40/50": 0,
+          "v6/50/10": 0,
+          "v6/50/20": 0,
+          "v6/50/30": 0,
+          "v6/50/40": 0,
+          "v6/50/50": 1
+        },
+        "vlans": {
+          "eth1.10": 10,
+          "eth1.20": 20,
+          "eth1.30": 30,
+          "eth1.40": 40,
+          "eth1.50": 50
+        },
+        "vrf_tables": {
+          "zone10": 1010,
+          "zone20": 1020,
+          "zone30": 1030,
+          "zone40": 1040
+        }
+      }
+    },
+    "selected": "wan-b",
+    "utc": "2026-12-17T11:01:50.784+00:00"
+  },
+  "before": {
+    "bgp": {
+      "hq-edge": {
+        "established": [
+          "10.254.0.3",
+          "10.254.0.7"
+        ],
+        "routes": {
+          "10.1.50.0/24": [
+            {
+              "as_path": "65101 65001",
+              "best": true,
+              "preference": 200,
+              "via": "10.254.0.3"
+            },
+            {
+              "as_path": "65102 65001",
+              "best": false,
+              "preference": 100,
+              "via": "10.254.0.7"
+            }
+          ],
+          "10.100.50.0/24": [
+            {
+              "as_path": "",
+              "best": true,
+              "preference": 100,
+              "via": "0.0.0.0"
+            }
+          ]
+        }
+      },
+      "ship-edge": {
+        "established": [
+          "10.254.0.1",
+          "10.254.0.5"
+        ],
+        "routes": {
+          "10.1.50.0/24": [
+            {
+              "as_path": "",
+              "best": true,
+              "preference": 100,
+              "via": "0.0.0.0"
+            }
+          ],
+          "10.100.50.0/24": [
+            {
+              "as_path": "65101 65000",
+              "best": true,
+              "preference": 200,
+              "via": "10.254.0.1"
+            },
+            {
+              "as_path": "65102 65000",
+              "best": false,
+              "preference": 100,
+              "via": "10.254.0.5"
+            }
+          ]
+        }
+      },
+      "wan-a": {
+        "established": [
+          "10.254.0.0",
+          "10.254.0.2"
+        ],
+        "routes": {
+          "10.1.50.0/24": [
+            {
+              "as_path": "65001",
+              "best": true,
+              "preference": 100,
+              "via": "10.254.0.0"
+            }
+          ],
+          "10.100.50.0/24": [
+            {
+              "as_path": "65000",
+              "best": true,
+              "preference": 100,
+              "via": "10.254.0.2"
+            }
+          ]
+        }
+      },
+      "wan-b": {
+        "established": [
+          "10.254.0.4",
+          "10.254.0.6"
+        ],
+        "routes": {
+          "10.1.50.0/24": [
+            {
+              "as_path": "65001",
+              "best": true,
+              "preference": 100,
+              "via": "10.254.0.4"
+            }
+          ],
+          "10.100.50.0/24": [
+            {
+              "as_path": "65000",
+              "best": true,
+              "preference": 100,
+              "via": "10.254.0.6"
+            }
+          ]
+        }
+      }
+    },
+    "edge_fib": {
+      "hq": {
+        "dev": "eth2",
+        "dst": "10.1.50.0/24",
+        "gateway": "10.254.0.3",
+        "protocol": "bgp"
+      },
+      "ship": {
+        "dev": "eth2",
+        "dst": "10.100.50.0/24",
+        "gateway": "10.254.0.1",
+        "protocol": "bgp"
+      }
+    },
+    "forwarding": {
+      "burst": "25 packets transmitted, 25 packets received, 0% packet loss",
+      "rx_delta_by_provider_ship_and_hq": {
+        "wan-a": [
+          26,
+          27
+        ],
+        "wan-b": [
+          1,
+          2
+        ]
+      }
+    },
+    "icmp": {
+      "hq": [
+        "PING 10.1.50.10 (10.1.50.10): 56 data bytes",
+        "64 bytes from 10.1.50.10: seq=0 ttl=59 time=0.979 ms",
+        "64 bytes from 10.1.50.10: seq=1 ttl=59 time=0.228 ms",
+        "64 bytes from 10.1.50.10: seq=2 ttl=59 time=0.223 ms",
+        "64 bytes from 10.1.50.10: seq=3 ttl=59 time=0.173 ms",
+        "64 bytes from 10.1.50.10: seq=4 ttl=59 time=0.149 ms",
+        "",
+        "--- 10.1.50.10 ping statistics ---",
+        "5 packets transmitted, 5 packets received, 0% packet loss",
+        "round-trip min/avg/max = 0.149/0.350/0.979 ms"
+      ],
+      "ship": [
+        "PING 10.100.50.10 (10.100.50.10): 56 data bytes",
+        "64 bytes from 10.100.50.10: seq=0 ttl=59 time=0.234 ms",
+        "64 bytes from 10.100.50.10: seq=1 ttl=59 time=0.328 ms",
+        "64 bytes from 10.100.50.10: seq=2 ttl=59 time=0.196 ms",
+        "64 bytes from 10.100.50.10: seq=3 ttl=59 time=0.192 ms",
+        "64 bytes from 10.100.50.10: seq=4 ttl=59 time=0.138 ms",
+        "",
+        "--- 10.100.50.10 ping statistics ---",
+        "5 packets transmitted, 5 packets received, 0% packet loss",
+        "round-trip min/avg/max = 0.138/0.217/0.328 ms"
+      ]
+    },
+    "ospf": {
+      "hq-edge": {
+        "neighbor": "10.255.0.5",
+        "route": {
+          "dev": "eth1",
+          "dst": "10.100.50.0/24",
+          "gateway": "10.253.0.3",
+          "protocol": "ospf"
+        },
+        "state": "Full/-"
+      },
+      "hq-lan": {
+        "neighbor": "10.255.0.6",
+        "route": {
+          "dev": "eth2",
+          "dst": "10.1.50.0/24",
+          "gateway": "10.253.0.2",
+          "protocol": "ospf"
+        },
+        "state": "Full/-"
+      },
+      "ship-edge": {
+        "neighbor": "10.255.0.2",
+        "route": {
+          "dev": "eth1",
+          "dst": "10.1.50.0/24",
+          "gateway": "10.253.0.1",
+          "protocol": "ospf"
+        },
+        "state": "Full/-"
+      },
+      "ship-lan": {
+        "neighbor": "10.255.0.3",
+        "route": {
+          "dev": "eth2",
+          "dst": "10.100.50.0/24",
+          "gateway": "10.253.0.0",
+          "protocol": "ospf"
+        },
+        "state": "Full/-"
+      }
+    },
+    "segments": {
+      "hq": {
+        "dhcp_client_router_dns_seconds": [
+          "10.100.50.10",
+          "10.100.50.1",
+          "10.100.50.1",
+          "14400"
+        ],
+        "dns": [
+          "Server:\t\t10.100.50.1",
+          "Address:\t10.100.50.1:53",
+          "",
+          "Name:\tship.it.og.test",
+          "Address: 10.1.50.10"
+        ],
+        "expected_drop_counter_deltas": {
+          "ip/10": 5,
+          "ip/20": 5,
+          "ip/30": 5,
+          "ip/40": 5,
+          "ip/50": 4,
+          "ipv6/10": 5,
+          "ipv6/20": 4,
+          "ipv6/30": 4,
+          "ipv6/40": 4,
+          "ipv6/50": 4
+        },
+        "passenger_tbf": {
+          "bytes_per_second": 1250000,
+          "packet_delta": 10
+        },
+        "replies": {
+          "v4/10/10": 1,
+          "v4/10/20": 0,
+          "v4/10/30": 0,
+          "v4/10/40": 0,
+          "v4/10/50": 0,
+          "v4/10/remote": 0,
+          "v4/20/10": 0,
+          "v4/20/20": 1,
+          "v4/20/30": 0,
+          "v4/20/40": 0,
+          "v4/20/50": 0,
+          "v4/20/remote": 0,
+          "v4/30/10": 0,
+          "v4/30/20": 0,
+          "v4/30/30": 1,
+          "v4/30/40": 0,
+          "v4/30/50": 0,
+          "v4/30/remote": 0,
+          "v4/40/10": 0,
+          "v4/40/20": 0,
+          "v4/40/30": 0,
+          "v4/40/40": 1,
+          "v4/40/50": 0,
+          "v4/40/remote": 0,
+          "v4/50/10": 0,
+          "v4/50/20": 0,
+          "v4/50/30": 0,
+          "v4/50/40": 0,
+          "v4/50/50": 1,
+          "v4/50/remote": 1,
+          "v6/10/10": 1,
+          "v6/10/20": 0,
+          "v6/10/30": 0,
+          "v6/10/40": 0,
+          "v6/10/50": 0,
+          "v6/20/10": 0,
+          "v6/20/20": 1,
+          "v6/20/30": 0,
+          "v6/20/40": 0,
+          "v6/20/50": 0,
+          "v6/30/10": 0,
+          "v6/30/20": 0,
+          "v6/30/30": 1,
+          "v6/30/40": 0,
+          "v6/30/50": 0,
+          "v6/40/10": 0,
+          "v6/40/20": 0,
+          "v6/40/30": 0,
+          "v6/40/40": 1,
+          "v6/40/50": 0,
+          "v6/50/10": 0,
+          "v6/50/20": 0,
+          "v6/50/30": 0,
+          "v6/50/40": 0,
+          "v6/50/50": 1
+        },
+        "vlans": {
+          "eth1.10": 10,
+          "eth1.20": 20,
+          "eth1.30": 30,
+          "eth1.40": 40,
+          "eth1.50": 50
+        },
+        "vrf_tables": {
+          "zone10": 1010,
+          "zone20": 1020,
+          "zone30": 1030,
+          "zone40": 1040
+        }
+      },
+      "ship": {
+        "dhcp_client_router_dns_seconds": [
+          "10.1.50.10",
+          "10.1.50.1",
+          "10.1.50.1",
+          "14400"
+        ],
+        "dns": [
+          "Server:\t\t10.1.50.1",
+          "Address:\t10.1.50.1:53",
+          "",
+          "Name:\thq.it.og.test",
+          "Address: 10.100.50.10"
+        ],
+        "expected_drop_counter_deltas": {
+          "ip/10": 5,
+          "ip/20": 5,
+          "ip/30": 5,
+          "ip/40": 5,
+          "ip/50": 4,
+          "ipv6/10": 4,
+          "ipv6/20": 4,
+          "ipv6/30": 4,
+          "ipv6/40": 4,
+          "ipv6/50": 4
+        },
+        "passenger_tbf": {
+          "bytes_per_second": 1250000,
+          "packet_delta": 11
+        },
+        "replies": {
+          "v4/10/10": 1,
+          "v4/10/20": 0,
+          "v4/10/30": 0,
+          "v4/10/40": 0,
+          "v4/10/50": 0,
+          "v4/10/remote": 0,
+          "v4/20/10": 0,
+          "v4/20/20": 1,
+          "v4/20/30": 0,
+          "v4/20/40": 0,
+          "v4/20/50": 0,
+          "v4/20/remote": 0,
+          "v4/30/10": 0,
+          "v4/30/20": 0,
+          "v4/30/30": 1,
+          "v4/30/40": 0,
+          "v4/30/50": 0,
+          "v4/30/remote": 0,
+          "v4/40/10": 0,
+          "v4/40/20": 0,
+          "v4/40/30": 0,
+          "v4/40/40": 1,
+          "v4/40/50": 0,
+          "v4/40/remote": 0,
+          "v4/50/10": 0,
+          "v4/50/20": 0,
+          "v4/50/30": 0,
+          "v4/50/40": 0,
+          "v4/50/50": 1,
+          "v4/50/remote": 1,
+          "v6/10/10": 1,
+          "v6/10/20": 0,
+          "v6/10/30": 0,
+          "v6/10/40": 0,
+          "v6/10/50": 0,
+          "v6/20/10": 0,
+          "v6/20/20": 1,
+          "v6/20/30": 0,
+          "v6/20/40": 0,
+          "v6/20/50": 0,
+          "v6/30/10": 0,
+          "v6/30/20": 0,
+          "v6/30/30": 1,
+          "v6/30/40": 0,
+          "v6/30/50": 0,
+          "v6/40/10": 0,
+          "v6/40/20": 0,
+          "v6/40/30": 0,
+          "v6/40/40": 1,
+          "v6/40/50": 0,
+          "v6/50/10": 0,
+          "v6/50/20": 0,
+          "v6/50/30": 0,
+          "v6/50/40": 0,
+          "v6/50/50": 1
+        },
+        "vlans": {
+          "eth1.10": 10,
+          "eth1.20": 20,
+          "eth1.30": 30,
+          "eth1.40": 40,
+          "eth1.50": 50
+        },
+        "vrf_tables": {
+          "zone10": 1010,
+          "zone20": 1020,
+          "zone30": 1030,
+          "zone40": 1040
+        }
+      }
+    },
+    "selected": "wan-a",
+    "utc": "2026-12-17T11:01:26.807+00:00"
+  },
+  "completed_utc": "2026-12-17T11:02:26.304+00:00",
+  "cut": {
+    "both_fibs_observed_ms": 1076.0,
+    "edge_fib": {
+      "hq": {
+        "dev": "eth3",
+        "dst": "10.1.50.0/24",
+        "gateway": "10.254.0.7",
+        "protocol": "bgp"
+      },
+      "ship": {
+        "dev": "eth3",
+        "dst": "10.100.50.0/24",
+        "gateway": "10.254.0.5",
+        "protocol": "bgp"
+      }
+    },
+    "flows": {
+      "hq": {
+        "ended_s": 11.196,
+        "interval_requested_ms": 100.0,
+        "launched_s": 0.001,
+        "loss_pct": 1.0,
+        "lost_sequences": [
+          16
+        ],
+        "received": 99,
+        "rtt_summary": "round-trip min/avg/max = 0.076/0.163/0.261 ms",
+        "sent": 100,
+        "summary": "100 packets transmitted, 99 packets received",
+        "ttl_values": [
+          59
+        ]
+      },
+      "ship": {
+        "ended_s": 11.195,
+        "interval_requested_ms": 100.0,
+        "launched_s": 0.0,
+        "loss_pct": 1.0,
+        "lost_sequences": [
+          16
+        ],
+        "received": 99,
+        "rtt_summary": "round-trip min/avg/max = 0.110/0.170/0.370 ms",
+        "sent": 100,
+        "summary": "100 packets transmitted, 99 packets received",
+        "ttl_values": [
+          59
+        ]
+      }
+    },
+    "link": "ship-edge:eth2",
+    "link_command_ms": 394.1,
+    "operstate": "down",
+    "trigger_s": 1.402
+  },
+  "profile": "segmented",
+  "restore": {
+    "both_fibs_observed_ms": 2119.6,
+    "edge_fib": {
+      "hq": {
+        "dev": "eth2",
+        "dst": "10.1.50.0/24",
+        "gateway": "10.254.0.3",
+        "protocol": "bgp"
+      },
+      "ship": {
+        "dev": "eth2",
+        "dst": "10.100.50.0/24",
+        "gateway": "10.254.0.1",
+        "protocol": "bgp"
+      }
+    },
+    "flows": {
+      "hq": {
+        "ended_s": 10.191,
+        "interval_requested_ms": 100.0,
+        "launched_s": 0.001,
+        "loss_pct": 0.0,
+        "lost_sequences": [],
+        "received": 100,
+        "rtt_summary": "round-trip min/avg/max = 0.110/0.178/0.353 ms",
+        "sent": 100,
+        "summary": "100 packets transmitted, 100 packets received",
+        "ttl_values": [
+          59
+        ]
+      },
+      "ship": {
+        "ended_s": 10.19,
+        "interval_requested_ms": 100.0,
+        "launched_s": 0.0,
+        "loss_pct": 0.0,
+        "lost_sequences": [],
+        "received": 100,
+        "rtt_summary": "round-trip min/avg/max = 0.102/0.174/0.331 ms",
+        "sent": 100,
+        "summary": "100 packets transmitted, 100 packets received",
+        "ttl_values": [
+          59
+        ]
+      }
+    },
+    "link": "ship-edge:eth2",
+    "link_command_ms": 400.3,
+    "operstate": "up",
+    "trigger_s": 1.401
+  },
+  "runtime": {
+    "containerlab": "0.83.0",
+    "docker": "29.10.2",
+    "frr": "10.7.1_git",
+    "image": "quay.io/frrouting/frr:10.7.1@sha256:e995beaa50fdc9edb35eadcfefa29b7f062cc06f2b812613789b68fa541554d2",
+    "utc": "2026-12-17T11:01:25.939+00:00"
+  }
+}

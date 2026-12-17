@@ -10,3 +10,4 @@
 - Recovery. Audited Git, eight evidence records, stopped labs and seven phase 8 drafts. Added portable handover and a four-day delivery plan.
 - Live monitoring. Added a real FRR and probe sampler, isolated Prometheus, local Alertmanager and Grafana lifecycle, alert recovery and fresh fabric evidence.
 - Dashboard. Added a loopback live view, portable evidence replay and second monitored drill.
+- Reproduced segmented failover from a clean archive and preserved earlier evidence. Added offline monitoring tests and a read-only CI workflow. Headless reruns now write monitoring-rerun.json to protect the demo snapshot.

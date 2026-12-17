@@ -192,7 +192,7 @@ def drill(stack, publish):
     return report
 
 
-def main(publish=lambda report: None, name="monitoring"):
+def main(publish=lambda report: None, name="monitoring-rerun"):
     signal.signal(signal.SIGTERM, interrupt)
     with managed() as stack:
         report = drill(stack, publish)

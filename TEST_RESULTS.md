@@ -49,3 +49,9 @@ Rechecked the eight tracked JSON records including the six-node ECMP record. Top
 ## Browser drill
 
 [Second monitoring run](evidence/dashboard-run.json) completed with seven samples and zero remaining containers. In a Windows browser the local page followed WAN A, WAN B with PrimaryWanLost, then WAN A with no active alerts. The page showed completion after teardown. The embedded offline recording comes from monitoring.json. The browser exposed no control to cut a link.
+
+## Clean segmented rehearsal · c3d4a3c
+
+Deployed from a fresh git archive with no generated state, using the installed Docker images. `bash lab/demo.sh --segmented` passed its eight tests, [routing checks](evidence/tagged-recovery.json) and [segmented incident](evidence/segmented-recovery.json). Both FIBs observed on B after 1076.0 ms and back on A after 2119.6 ms. Each direction received 99/100 during cut and 100/100 during restoration. Across both sites and all three states, 66 allowed replies and 264 expected denials matched the matrix. Aggregate ingress counters advanced by 267 (three more than denied probes). Cause of the extra increments is unknown. Counters include all matching traffic. Each rule met the minimum. Teardown completed and no project containers remained.
+
+Added six offline checks for probe math, loss, malformed output, Grafana readiness, transitions and embedded replay fidelity. All 14 passed in Ubuntu. Workflow YAML parsed locally. Hosted CI has not run.

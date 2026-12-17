@@ -4,6 +4,6 @@ Use Ubuntu from the Git root. Read AGENTS.md and PROJECT_STATUS.md. Levels are q
 
 | Level | ID | Needs | Status | Acceptance | Next exact action |
 |---|---|---|---|---|---|
-| HEAVY | P0-CHECK | MON-8C | Ready | Clean archive passes with no leftovers | Run bash lab/demo.sh --segmented in a new git archive copy |
-| STANDARD | MON-TEST | MON-8C | Ready | Replay and probe tests pass | Add offline evidence checks in lab/test_monitor.py |
-| LIGHT | DOC-8 | P0-CHECK | Waiting | Self-contained demo | Update README.md and HANDOVER.md |
+| HEAVY | DOC-8 | P0-CHECK | Ready | Self-contained demo | Update README.md and HANDOVER.md |
+| STANDARD | P0-RELEASE | DOC-8 | Ready after docs | Offline tests and repeatable demo | Rehearse from git archive HEAD |
+| LIGHT | P1-RECHECK | P0-RELEASE | Waiting | Compare current fleet and rollback with earlier results | Read TEST_RESULTS.md and run one lab at a time |
