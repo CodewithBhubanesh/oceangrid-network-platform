@@ -65,3 +65,16 @@ In a second clean archive, all 14 tests passed and dashboard export reproduced t
 [Five ships, HQ and DC](evidence/day1-fleet-5.json) ran in 26 containers. Six site OSPF adjacencies were Full at all three checkpoints. BGP sessions went 18 → 17 → 18. Only the ship 5 path moved to B. Received 300/300 permitted replies, with 30/30 probes denied on the intership ring. Observed container memory totals ranged from 452.35 to 455.46 MiB.
 
 [Standalone ECMP](evidence/day1-fabric.json) cut leaf1 eth2 and eth3 separately, restoring each before proceeding. Each leaf had 2 → 1 → 2 → 1 → 2 equal-weight next hops with the expected BGP peers. Stable bidirectional probes passed 50/50 across five checkpoints. No claim about transient DC loss or flow distribution. Both labs reported zero nodes after teardown.
+
+## Day 1 · dual WAN and segmentation
+
+Ran the [untagged](evidence/day1-baseline.json) and [tagged](evidence/day1-tagged.json) eight-node topologies with Containerlab 0.83.0 and FRR 10.7.1_git. Checked addresses, config syntax, OSPF-learned LANs, BGP prefix filters, AS paths, preferences and next hops. At all stable checkpoints both OSPF adjacencies were Full. eBGP sessions went 4 → 3 → 4. Each profile passed 30/30 endpoint pings and 75/75 burst probes with WAN receive counters confirming A → B → A.
+
+| Drill | FIB to B | BGP to B | FIB to A | BGP to A | Cut / restore received per direction |
+|---|---:|---:|---:|---:|---|
+| [Untagged](evidence/day1-regression.json) | 697.3 ms | 1213.7 ms | 1707.1 ms | 1765.7 ms | 99/100 and 100/100 |
+| [Tagged](evidence/day1-segmented-regression.json) | 731.2 ms | 1025.8 ms | 1805.6 ms | 2096.3 ms | 99/100 and 100/100 |
+
+Times start at the ship-edge eth2 link command. Independent polls finish when both Linux forwarding tables or both FRR peer and route checks match. Polling, Docker and scheduling overhead differ. The readings cannot establish the order of internal protocol changes or exact downtime.
+
+All 66 allowed and 264 denied outcomes matched across five zones, two sites and three states. Counters advanced 268 times, including four IPv6 router solicitations identified separately from echo requests. This accounts for the current difference only. DHCP, DNS, VRF bindings and passenger queue checks passed. Both deployments removed. Final offline suite passed 16/16.

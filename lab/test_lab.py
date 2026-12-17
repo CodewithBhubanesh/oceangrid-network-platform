@@ -1,9 +1,11 @@
 """Offline invariants. No Docker daemon or privileged operations required."""
+import json
 from unittest import TestCase
 from unittest.mock import call, patch
 import fabric
 import incident
 import model
+from segments import drop_stats
 from fleet import Fleet, budget, memory_mib
 
 
@@ -75,6 +77,25 @@ class ModelTests(TestCase):
             self.assertIn("interface eth1.50\n", cfg)
             self.assertNotIn("interface eth1\n", cfg)
             self.assertEqual(cfg.count(" ip ospf area "), 2)
+
+
+class CounterTests(TestCase):
+    def test_ipv6_control_packets_count_separately_from_echo(self):
+        def rule(protocol, priority, count):
+            action = {"control_action": {"type": "drop"}, "stats": {"drops": count}}
+            return {"protocol": protocol, "pref": priority, "options": {"actions": [action]}}
+
+        rules = [rule("ip", 20, 5), rule("ipv6", 42, 4), rule("ipv6", 43, 1),
+                 rule("ipv6", 44, 0), rule("ipv6", 50, 0)]
+        it = [rule("ip", 10, 4), rule("ipv6", 20, 4)]
+        rows = [json.dumps(rules)]*4 + [json.dumps(it)]
+        totals = drop_stats("lan", rows)
+        self.assertEqual(totals["ipv6/10"], 5)
+        self.assertEqual(totals["ipv6/10/echo_request"], 4)
+        self.assertEqual(totals["ipv6/10/router_solicitation"], 1)
+        rows[0] = json.dumps(rules[:1] + rules[2:])
+        with self.assertRaisesRegex(AssertionError, "IPv6 counters"):
+            drop_stats("lan", rows)
 
 
 class IncidentTests(TestCase):

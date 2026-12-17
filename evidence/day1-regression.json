@@ -1,0 +1,835 @@
+{
+  "after": {
+    "bgp": {
+      "hq-edge": {
+        "established": [
+          "10.254.0.3",
+          "10.254.0.7"
+        ],
+        "routes": {
+          "10.1.50.0/24": [
+            {
+              "as_path": "65101 65001",
+              "best": true,
+              "preference": 200,
+              "via": "10.254.0.3"
+            },
+            {
+              "as_path": "65102 65001",
+              "best": false,
+              "preference": 100,
+              "via": "10.254.0.7"
+            }
+          ],
+          "10.100.50.0/24": [
+            {
+              "as_path": "",
+              "best": true,
+              "preference": 100,
+              "via": "0.0.0.0"
+            }
+          ]
+        }
+      },
+      "ship-edge": {
+        "established": [
+          "10.254.0.1",
+          "10.254.0.5"
+        ],
+        "routes": {
+          "10.1.50.0/24": [
+            {
+              "as_path": "",
+              "best": true,
+              "preference": 100,
+              "via": "0.0.0.0"
+            }
+          ],
+          "10.100.50.0/24": [
+            {
+              "as_path": "65101 65000",
+              "best": true,
+              "preference": 200,
+              "via": "10.254.0.1"
+            },
+            {
+              "as_path": "65102 65000",
+              "best": false,
+              "preference": 100,
+              "via": "10.254.0.5"
+            }
+          ]
+        }
+      },
+      "wan-a": {
+        "established": [
+          "10.254.0.0",
+          "10.254.0.2"
+        ],
+        "routes": {
+          "10.1.50.0/24": [
+            {
+              "as_path": "65001",
+              "best": true,
+              "preference": 100,
+              "via": "10.254.0.0"
+            }
+          ],
+          "10.100.50.0/24": [
+            {
+              "as_path": "65000",
+              "best": true,
+              "preference": 100,
+              "via": "10.254.0.2"
+            }
+          ]
+        }
+      },
+      "wan-b": {
+        "established": [
+          "10.254.0.4",
+          "10.254.0.6"
+        ],
+        "routes": {
+          "10.1.50.0/24": [
+            {
+              "as_path": "65001",
+              "best": true,
+              "preference": 100,
+              "via": "10.254.0.4"
+            }
+          ],
+          "10.100.50.0/24": [
+            {
+              "as_path": "65000",
+              "best": true,
+              "preference": 100,
+              "via": "10.254.0.6"
+            }
+          ]
+        }
+      }
+    },
+    "edge_fib": {
+      "hq": {
+        "dev": "eth2",
+        "dst": "10.1.50.0/24",
+        "gateway": "10.254.0.3",
+        "protocol": "bgp"
+      },
+      "ship": {
+        "dev": "eth2",
+        "dst": "10.100.50.0/24",
+        "gateway": "10.254.0.1",
+        "protocol": "bgp"
+      }
+    },
+    "forwarding": {
+      "burst": "25 packets transmitted, 25 packets received, 0% packet loss",
+      "rx_delta_by_provider_ship_and_hq": {
+        "wan-a": [
+          27,
+          26
+        ],
+        "wan-b": [
+          2,
+          1
+        ]
+      }
+    },
+    "icmp": {
+      "hq": [
+        "PING 10.1.50.10 (10.1.50.10): 56 data bytes",
+        "64 bytes from 10.1.50.10: seq=0 ttl=59 time=0.088 ms",
+        "64 bytes from 10.1.50.10: seq=1 ttl=59 time=0.208 ms",
+        "64 bytes from 10.1.50.10: seq=2 ttl=59 time=0.198 ms",
+        "64 bytes from 10.1.50.10: seq=3 ttl=59 time=0.156 ms",
+        "64 bytes from 10.1.50.10: seq=4 ttl=59 time=0.189 ms",
+        "",
+        "--- 10.1.50.10 ping statistics ---",
+        "5 packets transmitted, 5 packets received, 0% packet loss",
+        "round-trip min/avg/max = 0.088/0.167/0.208 ms"
+      ],
+      "ship": [
+        "PING 10.100.50.10 (10.100.50.10): 56 data bytes",
+        "64 bytes from 10.100.50.10: seq=0 ttl=59 time=0.104 ms",
+        "64 bytes from 10.100.50.10: seq=1 ttl=59 time=0.179 ms",
+        "64 bytes from 10.100.50.10: seq=2 ttl=59 time=0.109 ms",
+        "64 bytes from 10.100.50.10: seq=3 ttl=59 time=0.145 ms",
+        "64 bytes from 10.100.50.10: seq=4 ttl=59 time=0.460 ms",
+        "",
+        "--- 10.100.50.10 ping statistics ---",
+        "5 packets transmitted, 5 packets received, 0% packet loss",
+        "round-trip min/avg/max = 0.104/0.199/0.460 ms"
+      ]
+    },
+    "ospf": {
+      "hq-edge": {
+        "neighbor": "10.255.0.5",
+        "route": {
+          "dev": "eth1",
+          "dst": "10.100.50.0/24",
+          "gateway": "10.253.0.3",
+          "protocol": "ospf"
+        },
+        "state": "Full/-"
+      },
+      "hq-lan": {
+        "neighbor": "10.255.0.6",
+        "route": {
+          "dev": "eth2",
+          "dst": "10.1.50.0/24",
+          "gateway": "10.253.0.2",
+          "protocol": "ospf"
+        },
+        "state": "Full/-"
+      },
+      "ship-edge": {
+        "neighbor": "10.255.0.2",
+        "route": {
+          "dev": "eth1",
+          "dst": "10.1.50.0/24",
+          "gateway": "10.253.0.1",
+          "protocol": "ospf"
+        },
+        "state": "Full/-"
+      },
+      "ship-lan": {
+        "neighbor": "10.255.0.3",
+        "route": {
+          "dev": "eth2",
+          "dst": "10.100.50.0/24",
+          "gateway": "10.253.0.0",
+          "protocol": "ospf"
+        },
+        "state": "Full/-"
+      }
+    },
+    "selected": "wan-a",
+    "utc": "2026-12-17T11:14:09.725+00:00"
+  },
+  "backup": {
+    "bgp": {
+      "hq-edge": {
+        "established": [
+          "10.254.0.3",
+          "10.254.0.7"
+        ],
+        "routes": {
+          "10.1.50.0/24": [
+            {
+              "as_path": "65102 65001",
+              "best": true,
+              "preference": 100,
+              "via": "10.254.0.7"
+            }
+          ],
+          "10.100.50.0/24": [
+            {
+              "as_path": "",
+              "best": true,
+              "preference": 100,
+              "via": "0.0.0.0"
+            }
+          ]
+        }
+      },
+      "ship-edge": {
+        "established": [
+          "10.254.0.5"
+        ],
+        "routes": {
+          "10.1.50.0/24": [
+            {
+              "as_path": "",
+              "best": true,
+              "preference": 100,
+              "via": "0.0.0.0"
+            }
+          ],
+          "10.100.50.0/24": [
+            {
+              "as_path": "65102 65000",
+              "best": true,
+              "preference": 100,
+              "via": "10.254.0.5"
+            }
+          ]
+        }
+      },
+      "wan-a": {
+        "established": [
+          "10.254.0.2"
+        ],
+        "routes": {
+          "10.100.50.0/24": [
+            {
+              "as_path": "65000",
+              "best": true,
+              "preference": 100,
+              "via": "10.254.0.2"
+            }
+          ]
+        }
+      },
+      "wan-b": {
+        "established": [
+          "10.254.0.4",
+          "10.254.0.6"
+        ],
+        "routes": {
+          "10.1.50.0/24": [
+            {
+              "as_path": "65001",
+              "best": true,
+              "preference": 100,
+              "via": "10.254.0.4"
+            }
+          ],
+          "10.100.50.0/24": [
+            {
+              "as_path": "65000",
+              "best": true,
+              "preference": 100,
+              "via": "10.254.0.6"
+            }
+          ]
+        }
+      }
+    },
+    "edge_fib": {
+      "hq": {
+        "dev": "eth3",
+        "dst": "10.1.50.0/24",
+        "gateway": "10.254.0.7",
+        "protocol": "bgp"
+      },
+      "ship": {
+        "dev": "eth3",
+        "dst": "10.100.50.0/24",
+        "gateway": "10.254.0.5",
+        "protocol": "bgp"
+      }
+    },
+    "forwarding": {
+      "burst": "25 packets transmitted, 25 packets received, 0% packet loss",
+      "rx_delta_by_provider_ship_and_hq": {
+        "wan-a": [
+          0,
+          1
+        ],
+        "wan-b": [
+          27,
+          26
+        ]
+      }
+    },
+    "icmp": {
+      "hq": [
+        "PING 10.1.50.10 (10.1.50.10): 56 data bytes",
+        "64 bytes from 10.1.50.10: seq=0 ttl=59 time=0.094 ms",
+        "64 bytes from 10.1.50.10: seq=1 ttl=59 time=0.146 ms",
+        "64 bytes from 10.1.50.10: seq=2 ttl=59 time=0.140 ms",
+        "64 bytes from 10.1.50.10: seq=3 ttl=59 time=0.166 ms",
+        "64 bytes from 10.1.50.10: seq=4 ttl=59 time=0.191 ms",
+        "",
+        "--- 10.1.50.10 ping statistics ---",
+        "5 packets transmitted, 5 packets received, 0% packet loss",
+        "round-trip min/avg/max = 0.094/0.147/0.191 ms"
+      ],
+      "ship": [
+        "PING 10.100.50.10 (10.100.50.10): 56 data bytes",
+        "64 bytes from 10.100.50.10: seq=0 ttl=59 time=0.097 ms",
+        "64 bytes from 10.100.50.10: seq=1 ttl=59 time=0.158 ms",
+        "64 bytes from 10.100.50.10: seq=2 ttl=59 time=0.141 ms",
+        "64 bytes from 10.100.50.10: seq=3 ttl=59 time=0.162 ms",
+        "64 bytes from 10.100.50.10: seq=4 ttl=59 time=0.138 ms",
+        "",
+        "--- 10.100.50.10 ping statistics ---",
+        "5 packets transmitted, 5 packets received, 0% packet loss",
+        "round-trip min/avg/max = 0.097/0.139/0.162 ms"
+      ]
+    },
+    "ospf": {
+      "hq-edge": {
+        "neighbor": "10.255.0.5",
+        "route": {
+          "dev": "eth1",
+          "dst": "10.100.50.0/24",
+          "gateway": "10.253.0.3",
+          "protocol": "ospf"
+        },
+        "state": "Full/-"
+      },
+      "hq-lan": {
+        "neighbor": "10.255.0.6",
+        "route": {
+          "dev": "eth2",
+          "dst": "10.1.50.0/24",
+          "gateway": "10.253.0.2",
+          "protocol": "ospf"
+        },
+        "state": "Full/-"
+      },
+      "ship-edge": {
+        "neighbor": "10.255.0.2",
+        "route": {
+          "dev": "eth1",
+          "dst": "10.1.50.0/24",
+          "gateway": "10.253.0.1",
+          "protocol": "ospf"
+        },
+        "state": "Full/-"
+      },
+      "ship-lan": {
+        "neighbor": "10.255.0.3",
+        "route": {
+          "dev": "eth2",
+          "dst": "10.100.50.0/24",
+          "gateway": "10.253.0.0",
+          "protocol": "ospf"
+        },
+        "state": "Full/-"
+      }
+    },
+    "selected": "wan-b",
+    "utc": "2026-12-17T11:13:54.519+00:00"
+  },
+  "before": {
+    "bgp": {
+      "hq-edge": {
+        "established": [
+          "10.254.0.3",
+          "10.254.0.7"
+        ],
+        "routes": {
+          "10.1.50.0/24": [
+            {
+              "as_path": "65101 65001",
+              "best": true,
+              "preference": 200,
+              "via": "10.254.0.3"
+            },
+            {
+              "as_path": "65102 65001",
+              "best": false,
+              "preference": 100,
+              "via": "10.254.0.7"
+            }
+          ],
+          "10.100.50.0/24": [
+            {
+              "as_path": "",
+              "best": true,
+              "preference": 100,
+              "via": "0.0.0.0"
+            }
+          ]
+        }
+      },
+      "ship-edge": {
+        "established": [
+          "10.254.0.1",
+          "10.254.0.5"
+        ],
+        "routes": {
+          "10.1.50.0/24": [
+            {
+              "as_path": "",
+              "best": true,
+              "preference": 100,
+              "via": "0.0.0.0"
+            }
+          ],
+          "10.100.50.0/24": [
+            {
+              "as_path": "65101 65000",
+              "best": true,
+              "preference": 200,
+              "via": "10.254.0.1"
+            },
+            {
+              "as_path": "65102 65000",
+              "best": false,
+              "preference": 100,
+              "via": "10.254.0.5"
+            }
+          ]
+        }
+      },
+      "wan-a": {
+        "established": [
+          "10.254.0.0",
+          "10.254.0.2"
+        ],
+        "routes": {
+          "10.1.50.0/24": [
+            {
+              "as_path": "65001",
+              "best": true,
+              "preference": 100,
+              "via": "10.254.0.0"
+            }
+          ],
+          "10.100.50.0/24": [
+            {
+              "as_path": "65000",
+              "best": true,
+              "preference": 100,
+              "via": "10.254.0.2"
+            }
+          ]
+        }
+      },
+      "wan-b": {
+        "established": [
+          "10.254.0.4",
+          "10.254.0.6"
+        ],
+        "routes": {
+          "10.1.50.0/24": [
+            {
+              "as_path": "65001",
+              "best": true,
+              "preference": 100,
+              "via": "10.254.0.4"
+            }
+          ],
+          "10.100.50.0/24": [
+            {
+              "as_path": "65000",
+              "best": true,
+              "preference": 100,
+              "via": "10.254.0.6"
+            }
+          ]
+        }
+      }
+    },
+    "edge_fib": {
+      "hq": {
+        "dev": "eth2",
+        "dst": "10.1.50.0/24",
+        "gateway": "10.254.0.3",
+        "protocol": "bgp"
+      },
+      "ship": {
+        "dev": "eth2",
+        "dst": "10.100.50.0/24",
+        "gateway": "10.254.0.1",
+        "protocol": "bgp"
+      }
+    },
+    "forwarding": {
+      "burst": "25 packets transmitted, 25 packets received, 0% packet loss",
+      "rx_delta_by_provider_ship_and_hq": {
+        "wan-a": [
+          27,
+          26
+        ],
+        "wan-b": [
+          2,
+          1
+        ]
+      }
+    },
+    "icmp": {
+      "hq": [
+        "PING 10.1.50.10 (10.1.50.10): 56 data bytes",
+        "64 bytes from 10.1.50.10: seq=0 ttl=59 time=0.101 ms",
+        "64 bytes from 10.1.50.10: seq=1 ttl=59 time=0.181 ms",
+        "64 bytes from 10.1.50.10: seq=2 ttl=59 time=0.177 ms",
+        "64 bytes from 10.1.50.10: seq=3 ttl=59 time=0.219 ms",
+        "64 bytes from 10.1.50.10: seq=4 ttl=59 time=0.088 ms",
+        "",
+        "--- 10.1.50.10 ping statistics ---",
+        "5 packets transmitted, 5 packets received, 0% packet loss",
+        "round-trip min/avg/max = 0.088/0.153/0.219 ms"
+      ],
+      "ship": [
+        "PING 10.100.50.10 (10.100.50.10): 56 data bytes",
+        "64 bytes from 10.100.50.10: seq=0 ttl=59 time=0.124 ms",
+        "64 bytes from 10.100.50.10: seq=1 ttl=59 time=0.182 ms",
+        "64 bytes from 10.100.50.10: seq=2 ttl=59 time=0.187 ms",
+        "64 bytes from 10.100.50.10: seq=3 ttl=59 time=0.158 ms",
+        "64 bytes from 10.100.50.10: seq=4 ttl=59 time=0.100 ms",
+        "",
+        "--- 10.100.50.10 ping statistics ---",
+        "5 packets transmitted, 5 packets received, 0% packet loss",
+        "round-trip min/avg/max = 0.100/0.150/0.187 ms"
+      ]
+    },
+    "ospf": {
+      "hq-edge": {
+        "neighbor": "10.255.0.5",
+        "route": {
+          "dev": "eth1",
+          "dst": "10.100.50.0/24",
+          "gateway": "10.253.0.3",
+          "protocol": "ospf"
+        },
+        "state": "Full/-"
+      },
+      "hq-lan": {
+        "neighbor": "10.255.0.6",
+        "route": {
+          "dev": "eth2",
+          "dst": "10.1.50.0/24",
+          "gateway": "10.253.0.2",
+          "protocol": "ospf"
+        },
+        "state": "Full/-"
+      },
+      "ship-edge": {
+        "neighbor": "10.255.0.2",
+        "route": {
+          "dev": "eth1",
+          "dst": "10.1.50.0/24",
+          "gateway": "10.253.0.1",
+          "protocol": "ospf"
+        },
+        "state": "Full/-"
+      },
+      "ship-lan": {
+        "neighbor": "10.255.0.3",
+        "route": {
+          "dev": "eth2",
+          "dst": "10.100.50.0/24",
+          "gateway": "10.253.0.0",
+          "protocol": "ospf"
+        },
+        "state": "Full/-"
+      }
+    },
+    "selected": "wan-a",
+    "utc": "2026-12-17T11:13:38.708+00:00"
+  },
+  "completed_utc": "2026-12-17T11:14:14.281+00:00",
+  "cut": {
+    "both_bgp_tables_observed_ms": 1213.7,
+    "both_fibs_observed_ms": 697.3,
+    "edge_bgp": {
+      "hq": {
+        "established": [
+          "10.254.0.3",
+          "10.254.0.7"
+        ],
+        "routes": {
+          "10.1.50.0/24": [
+            {
+              "as_path": "65102 65001",
+              "best": true,
+              "preference": 100,
+              "via": "10.254.0.7"
+            }
+          ],
+          "10.100.50.0/24": [
+            {
+              "as_path": "",
+              "best": true,
+              "preference": 100,
+              "via": "0.0.0.0"
+            }
+          ]
+        }
+      },
+      "ship": {
+        "established": [
+          "10.254.0.5"
+        ],
+        "routes": {
+          "10.1.50.0/24": [
+            {
+              "as_path": "",
+              "best": true,
+              "preference": 100,
+              "via": "0.0.0.0"
+            }
+          ],
+          "10.100.50.0/24": [
+            {
+              "as_path": "65102 65000",
+              "best": true,
+              "preference": 100,
+              "via": "10.254.0.5"
+            }
+          ]
+        }
+      }
+    },
+    "edge_fib": {
+      "hq": {
+        "dev": "eth3",
+        "dst": "10.1.50.0/24",
+        "gateway": "10.254.0.7",
+        "protocol": "bgp"
+      },
+      "ship": {
+        "dev": "eth3",
+        "dst": "10.100.50.0/24",
+        "gateway": "10.254.0.5",
+        "protocol": "bgp"
+      }
+    },
+    "flows": {
+      "hq": {
+        "ended_s": 11.2,
+        "interval_requested_ms": 100.0,
+        "launched_s": 0.001,
+        "loss_pct": 1.0,
+        "lost_sequences": [
+          16
+        ],
+        "received": 99,
+        "rtt_summary": "round-trip min/avg/max = 0.089/0.152/0.440 ms",
+        "sent": 100,
+        "summary": "100 packets transmitted, 99 packets received",
+        "ttl_values": [
+          59
+        ]
+      },
+      "ship": {
+        "ended_s": 11.199,
+        "interval_requested_ms": 100.0,
+        "launched_s": 0.0,
+        "loss_pct": 1.0,
+        "lost_sequences": [
+          16
+        ],
+        "received": 99,
+        "rtt_summary": "round-trip min/avg/max = 0.079/0.145/0.283 ms",
+        "sent": 100,
+        "summary": "100 packets transmitted, 99 packets received",
+        "ttl_values": [
+          59
+        ]
+      }
+    },
+    "link": "ship-edge:eth2",
+    "link_command_ms": 395.7,
+    "operstate": "down",
+    "trigger_s": 1.402
+  },
+  "profile": "lite",
+  "restore": {
+    "both_bgp_tables_observed_ms": 1765.7,
+    "both_fibs_observed_ms": 1707.1,
+    "edge_bgp": {
+      "hq": {
+        "established": [
+          "10.254.0.3",
+          "10.254.0.7"
+        ],
+        "routes": {
+          "10.1.50.0/24": [
+            {
+              "as_path": "65101 65001",
+              "best": true,
+              "preference": 200,
+              "via": "10.254.0.3"
+            },
+            {
+              "as_path": "65102 65001",
+              "best": false,
+              "preference": 100,
+              "via": "10.254.0.7"
+            }
+          ],
+          "10.100.50.0/24": [
+            {
+              "as_path": "",
+              "best": true,
+              "preference": 100,
+              "via": "0.0.0.0"
+            }
+          ]
+        }
+      },
+      "ship": {
+        "established": [
+          "10.254.0.1",
+          "10.254.0.5"
+        ],
+        "routes": {
+          "10.1.50.0/24": [
+            {
+              "as_path": "",
+              "best": true,
+              "preference": 100,
+              "via": "0.0.0.0"
+            }
+          ],
+          "10.100.50.0/24": [
+            {
+              "as_path": "65101 65000",
+              "best": true,
+              "preference": 200,
+              "via": "10.254.0.1"
+            },
+            {
+              "as_path": "65102 65000",
+              "best": false,
+              "preference": 100,
+              "via": "10.254.0.5"
+            }
+          ]
+        }
+      }
+    },
+    "edge_fib": {
+      "hq": {
+        "dev": "eth2",
+        "dst": "10.1.50.0/24",
+        "gateway": "10.254.0.3",
+        "protocol": "bgp"
+      },
+      "ship": {
+        "dev": "eth2",
+        "dst": "10.100.50.0/24",
+        "gateway": "10.254.0.1",
+        "protocol": "bgp"
+      }
+    },
+    "flows": {
+      "hq": {
+        "ended_s": 10.206,
+        "interval_requested_ms": 100.0,
+        "launched_s": 0.001,
+        "loss_pct": 0.0,
+        "lost_sequences": [],
+        "received": 100,
+        "rtt_summary": "round-trip min/avg/max = 0.088/0.150/0.310 ms",
+        "sent": 100,
+        "summary": "100 packets transmitted, 100 packets received",
+        "ttl_values": [
+          59
+        ]
+      },
+      "ship": {
+        "ended_s": 10.208,
+        "interval_requested_ms": 100.0,
+        "launched_s": 0.0,
+        "loss_pct": 0.0,
+        "lost_sequences": [],
+        "received": 100,
+        "rtt_summary": "round-trip min/avg/max = 0.076/0.160/0.340 ms",
+        "sent": 100,
+        "summary": "100 packets transmitted, 100 packets received",
+        "ttl_values": [
+          59
+        ]
+      }
+    },
+    "link": "ship-edge:eth2",
+    "link_command_ms": 367.7,
+    "operstate": "up",
+    "trigger_s": 1.402
+  },
+  "runtime": {
+    "containerlab": "0.83.0",
+    "docker": "29.10.2",
+    "frr": "10.7.1_git",
+    "image": "quay.io/frrouting/frr:10.7.1@sha256:e995beaa50fdc9edb35eadcfefa29b7f062cc06f2b812613789b68fa541554d2",
+    "utc": "2026-12-17T11:13:37.884+00:00"
+  }
+}

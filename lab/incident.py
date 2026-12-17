@@ -5,7 +5,7 @@ import re
 import signal
 from time import monotonic, sleep
 
-from check import edges, expect, metadata, parallel, save, snapshot, stamp, wait_for
+from check import bgp, edges, expect, metadata, parallel, save, snapshot, stamp, wait_for
 from model import CLIENT, PROVIDERS, SITES, other
 from og import PREFIX, call, on, require_lab
 from segments import verify_zones
@@ -37,24 +37,34 @@ def flow(site, start):
     return dict(summarize(output), launched_s=round(t-start, 3), ended_s=round(end-start, 3))
 
 
+def timed_check(trigger, check):
+    result = wait_for(check, timeout=25)
+    return round((monotonic()-trigger)*1000, 1), result
+
+
 def transition(state, expected):
     start = monotonic()
-    with ThreadPoolExecutor(max_workers=2) as pool:
+    with ThreadPoolExecutor(max_workers=4) as pool:
         probes = {s: pool.submit(flow, s, start) for s in SITES}
         sleep(1.4)
         expect(not any(p.done() for p in probes.values()), "probes ended too early")
         trigger = monotonic()
         on(*CUT, state)
         link_returned = monotonic()
+        # Independently observe installed forwarding and FRR's valid paths on both edges.
+        fib = pool.submit(timed_check, trigger, lambda: edges(expected))
+        rib = pool.submit(timed_check, trigger, lambda: parallel(
+            SITES, lambda site: bgp(site+"-edge", state == "down")))
         flags = on("ship-edge", "cat", "/sys/class/net/eth2/operstate")
         expect(flags == state, "link state does not match requested state")
-        observed = wait_for(lambda: edges(expected), timeout=25)
-        seen = monotonic()
+        fib_ms, observed = fib.result()
+        bgp_ms, bgp_state = rib.result()
         expect(not any(p.done() for p in probes.values()), "transition exceeded probe window")
         samples = {s: p.result() for s, p in probes.items()}
     return {"link": "ship-edge:eth2", "operstate": flags, "trigger_s": round(trigger-start, 3),
             "link_command_ms": round((link_returned-trigger)*1000, 1),
-            "both_fibs_observed_ms": round((seen-trigger)*1000, 1),
+            "both_fibs_observed_ms": fib_ms, "both_bgp_tables_observed_ms": bgp_ms,
+            "edge_bgp": bgp_state,
             "edge_fib": observed, "flows": samples}
 
 
@@ -110,7 +120,8 @@ def exercise(name="incident"):
     save(name, result)
     for key in ("cut", "restore"):
         event = result[key]
-        print(key, event["both_fibs_observed_ms"], "ms to observe both FIBs, lost",
+        print(key, event["both_fibs_observed_ms"], "ms FIBs,",
+              event["both_bgp_tables_observed_ms"], "ms BGP tables, lost",
               {s: flow["lost_sequences"] for s, flow in event["flows"].items()})
 
 

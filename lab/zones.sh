@@ -35,6 +35,10 @@ for tag in $ZONES; do
             ingress protocol ipv6 pref 30 flower dst_ip "fd71:6f67:$SITE:$tag::1/128" action pass
             ingress protocol ipv6 pref 40 flower ip_proto icmpv6 type 135 action pass
             ingress protocol ipv6 pref 41 flower ip_proto icmpv6 type 136 action pass
+            # Split the same deny policy by ICMPv6 type for accurate probe accounting.
+            ingress protocol ipv6 pref 42 flower ip_proto icmpv6 type 128 action drop
+            ingress protocol ipv6 pref 43 flower ip_proto icmpv6 type 133 action drop
+            ingress protocol ipv6 pref 44 flower ip_proto icmpv6 type 143 action drop
             ingress protocol ipv6 pref 50 flower action drop
         else
             for isolated in 10 20 30 40; do

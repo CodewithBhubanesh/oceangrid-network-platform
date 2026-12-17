@@ -13,20 +13,29 @@ def tc(node, kind, dev, *extra):
     return json.loads(on(node, "tc", "-j", "-s", kind, "show", "dev", dev, *extra))
 
 
-def stats(node):
-    # One docker exec per sample, not per rule.
-    script = 'for v in 10 20 30 40 50; do tc -j -s filter show dev eth1.$v ingress || exit 1; done'
-    rows = on(node, "sh", "-c", script).splitlines()
+def drop_stats(node, rows):
     totals = {}
+    v6 = {42: "echo_request", 43: "router_solicitation", 44: "mldv2_report", 50: "other"}
     for tag, rules in zip(ZONES, rows, strict=True):
+        entries = json.loads(rules)
         for protocol in ("ip", "ipv6"):
-            counts = [action["stats"]["drops"] for rule in json.loads(rules)
+            counts = [(rule["pref"], action["stats"]["drops"]) for rule in entries
                       if rule["protocol"] == protocol
                       for action in rule.get("options", {}).get("actions", [])
                       if action["control_action"]["type"] == "drop"]
             expect(counts, f"{node} {tag} {protocol} lacks drop rule")
-            totals[f"{protocol}/{tag}"] = sum(counts)
+            totals[f"{protocol}/{tag}"] = sum(count for _, count in counts)
+            if protocol == "ipv6" and tag != 50:
+                expect(sorted(p for p, _ in counts) == sorted(v6), f"{node} {tag} IPv6 counters")
+                for pref, count in counts:
+                    totals[f"ipv6/{tag}/{v6[pref]}"] = count
     return totals
+
+
+def stats(node):
+    # One docker exec per sample, not per rule.
+    script = 'for v in 10 20 30 40 50; do tc -j -s filter show dev eth1.$v ingress || exit 1; done'
+    return drop_stats(node, on(node, "sh", "-c", script).splitlines())
 
 
 def zone_site(site):
@@ -51,7 +60,13 @@ def zone_site(site):
             expect(link.get("master") == (None if tag == 50 else f"zone{tag}"), "wrong master")
     before = stats(lan)
     results = json.loads(on(pc, "python3", "-c", PROBE.read_text(), timeout=30))
-    drops = {k: v-before[k] for k, v in stats(lan).items()}
+    deltas = {k: v-before[k] for k, v in stats(lan).items()}
+    drops = {k: v for k, v in deltas.items() if k.count("/") == 1}
+    detail = {k: v for k, v in deltas.items() if k.count("/") == 2}
+    for k, count in detail.items():
+        expect(count >= 0, f"{site} {k} counter reset")
+        if k.endswith("/echo_request"):
+            expect(count == 4, f"{site} {k}: expected four denied echo requests, got {count}")
     expected = {f"v{family}/{src}/{dst}": int(src == dst)
                 for family in (4, 6) for src in ZONES for dst in ZONES}
     expected.update({f"v4/{src}/remote": int(src == 50) for src in ZONES})
@@ -73,6 +88,7 @@ def zone_site(site):
            f"{site}: passenger queue or burst failed")
     return {"vlans": vlans, "vrf_tables": vrfs, "dhcp_client_router_dns_seconds": lease,
             "dns": dns.splitlines(), "replies": results, "expected_drop_counter_deltas": drops,
+            "isolated_ipv6_drop_breakdown": detail,
             "passenger_tbf": {"bytes_per_second": q1["options"]["rate"], "packet_delta": delta}}
 
 

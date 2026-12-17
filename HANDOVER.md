@@ -38,7 +38,7 @@ WSL idle exit can remove veth links. Never trust container state alone. Run og.p
 
 ## Recovery point
 
-Branch codex/oceangrid-core. Initial checkpoint 5925e3f, last pre-interruption fleet code 5f79d32. Use git log -1 for the latest checkpoint. At recovery the tree was clean, no project containers were active, all eight evidence files parsed and the topology sizes matched. No unfinished files were discarded. GitHub deferred.
+Branch codex/oceangrid-core. Day 1 began at 35b69c6. Fleet and two-link ECMP checkpoint a8c1089. Find the WAN checkpoint with `git log -1 --oneline -- evidence/day1-regression.json`. Initial checkpoint 5925e3f, last pre-interruption fleet code 5f79d32. Use git log -1 for the latest checkpoint. At recovery the tree was clean, no project containers were active, all eight evidence files parsed and the topology sizes matched. No unfinished files were discarded. GitHub deferred.
 
 ## Verified work
 
@@ -99,7 +99,8 @@ After unexpected termination, use the checks above in the exact deployment direc
 
 ## Acceptance and remaining work
 
-- Fresh tagged rehearsal from c3d4a3c passed OSPF, BGP, bidirectional A → B → A, 66 allowed and 264 denied probes, DHCP, DNS, queue and cleanup. One of 100 packets in each direction was lost during cut, none during restore. Counters incremented three extra times in aggregate. No causal attribution for those increments.
+- Day 1 core networking passed. Both WAN profiles independently timed FRR BGP tables and Linux FIB changes. Each lost 1/100 per direction on cut and zero on restore. All 330 policy probes matched. Four additional drops were identified as IPv6 router solicitations by the new counters. All four deployments removed, 16 offline tests passed. Use TEST_RESULTS.md and evidence/day1-*.json. No active core blocker.
+- Earlier tagged rehearsal from c3d4a3c passed OSPF, BGP, bidirectional A → B → A, 66 allowed and 264 denied probes, DHCP, DNS, queue and cleanup. One of 100 packets in each direction was lost during cut, none during restore. Counters incremented three extra times in aggregate. No causal attribution for those increments.
 - Day 1 DC tests cut each leaf1 uplink separately. Both leaves showed 2 → 1 → 2 → 1 → 2 paths and passed 50/50 stable probes. Five-ship enterprise rerun passed with 18 → 17 → 18 BGP sessions. See evidence/day1-fabric.json and evidence/day1-fleet-5.json. Scoped Ansible rollback remains an earlier result.
 - Three monitoring runs confirmed WAN A, PrimaryWanLost on B, then A with the alert cleared. The Windows browser followed one drill. A clean archive of 724ad71 passed 14 tests, reproduced the embedded page byte for byte and completed the headless drill. Zero project containers at handoff. See TEST_RESULTS.md for the JSON files.
 - Release gate on any new host requires the above routing, segmentation, genuine alert and dashboard behavior, offline tests and clean shutdown. A fresh archive here reused installed dependencies and pinned images. A second computer and hosted CI are unverified.

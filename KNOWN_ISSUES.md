@@ -16,3 +16,4 @@ The collector and loopback stack were implemented and verified after recovery. G
 The segmented recovery run matched all 330 probe outcomes. Aggregate drop counters advanced by 267 for 264 deliberate denials. Extra traffic was not attributed. Per-rule minimums held. Five-packet monitoring windows are sparse. Use incident.py for transition loss.
 
 The dashboard covers one ship and one controlled failure. Telemetry history is ephemeral outside the JSON records. A forced process kill can bypass cleanup. See HANDOVER.md for scoped recovery. Hosted CI, a second host, and persistent multi-user incident management remain unverified or unfinished.
+Day 1 isolated IPv6 ingress counters now distinguish echo requests, router solicitations, MLDv2 reports and other drops. Four extra increments in the new run were router solicitations. Earlier aggregate-only records cannot identify packet types.
