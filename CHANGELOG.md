@@ -14,3 +14,4 @@
 - Release rehearsal. Verified byte-identical offline export and a third live monitoring drill from a clean local archive. Updated the demo guide, limits, test record, recovery commands and P1 queue.
 - Day 1. Rechecked fleet routing and expanded DC testing to both leaf1 uplinks with exact peer checks and guaranteed link restoration on verification failure.
 - Day 1 WAN. Measured both FRR and kernel route transitions, separated IPv6 control drops from denied probes and verified both eight-node profiles.
+- Day 2. Added offline inventory and plan generation, standalone backup and compare commands, per-router checksums and scoped rollback evidence.

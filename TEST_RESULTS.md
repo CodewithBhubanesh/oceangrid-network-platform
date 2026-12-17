@@ -82,3 +82,7 @@ All 66 allowed and 264 denied outcomes matched across five zones, two sites and 
 ## Day 1 pause · 17 December 2026, 11:17 UTC
 
 Six Day 1 JSON files tracked across a8c1089 and f57b74f. Docker inventory including stopped containers returned zero OceanGrid entries. No tests or deployments started during checkpointing. The last offline result was 16/16. Ansible rollback and monitoring retain earlier evidence only. Hosted CI and a second machine remain unverified.
+
+## Day 2 · automation
+
+[Network check](evidence/day2-tagged.json) verified eight owned nodes, OSPF, BGP and forwarding. Both sites passed 55 baseline policy probes each. [Initial rehearsal](evidence/day2-change.json) passed. [Extended rehearsal](evidence/day2-automation.json) verified six Ansible targets, changed only ship-edge (preference 200 → 80) and restored all six running hashes. Standalone compare reported no differences before and after. Six generated files matched the deployment byte for byte. Both deployments removed. 19 offline tests passed.

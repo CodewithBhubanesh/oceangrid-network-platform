@@ -1,0 +1,78 @@
+{
+  "after": {
+    "hq": {
+      "dev": "eth2",
+      "dst": "10.1.50.0/24",
+      "gateway": "10.254.0.3",
+      "protocol": "bgp"
+    },
+    "ship": {
+      "dev": "eth2",
+      "dst": "10.100.50.0/24",
+      "gateway": "10.254.0.1",
+      "protocol": "bgp"
+    }
+  },
+  "backup_id": "2026-12-17T11-22-16.645+00-00",
+  "backup_sha256": {
+    "hq-edge": "2f0231c3ad7277c4d7ca45bc286a65d91dfbea88f56108836d9dc2252d1516c8",
+    "hq-lan": "8dec307b1bc92046684d5542b8219d23b15916f498526cd87277eb731f764e2d",
+    "ship-edge": "139d4573b08cd0f29930446cc7ed82f90a16e7017f7a9f46e02b28353f793bb1",
+    "ship-lan": "a579221b513b2f53fd9f146bb9eb45335bbf051d90814f19a53c577977b19768",
+    "wan-a": "2f5e1cb6bd9d8a3419044c146da41e607415c570147451959180a11cda58c834",
+    "wan-b": "fd0453eb14b69413dc7ed558f2c9c00041c33c55d5d2cde2648be6acb56835bb"
+  },
+  "before": {
+    "hq": {
+      "dev": "eth2",
+      "dst": "10.1.50.0/24",
+      "gateway": "10.254.0.3",
+      "protocol": "bgp"
+    },
+    "ship": {
+      "dev": "eth2",
+      "dst": "10.100.50.0/24",
+      "gateway": "10.254.0.1",
+      "protocol": "bgp"
+    }
+  },
+  "changed_devices": {
+    "ship-edge": {
+      "backup_sha256": "139d4573b08cd0f29930446cc7ed82f90a16e7017f7a9f46e02b28353f793bb1",
+      "running_sha256": "5a8c1709d346b569710f540c742a40be08625aa4b69418a4fe74171db0f89dae"
+    }
+  },
+  "completed_utc": "2026-12-17T11:22:22.680+00:00",
+  "drift": {
+    "before": 200,
+    "during": 80,
+    "map": "FROM-wan-a",
+    "node": "ship-edge",
+    "sha256": "5a8c1709d346b569710f540c742a40be08625aa4b69418a4fe74171db0f89dae"
+  },
+  "during": {
+    "dev": "eth3",
+    "dst": "10.100.50.0/24",
+    "gateway": "10.254.0.5",
+    "protocol": "bgp"
+  },
+  "preflight": [
+    "hq-edge                    : ok=4    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0",
+    "hq-lan                     : ok=4    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0",
+    "ship-edge                  : ok=4    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0",
+    "ship-lan                   : ok=4    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0",
+    "wan-a                      : ok=4    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0",
+    "wan-b                      : ok=4    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0"
+  ],
+  "profile": "segmented",
+  "remaining_drift": {},
+  "restored_sha256": {
+    "hq-edge": "2f0231c3ad7277c4d7ca45bc286a65d91dfbea88f56108836d9dc2252d1516c8",
+    "hq-lan": "8dec307b1bc92046684d5542b8219d23b15916f498526cd87277eb731f764e2d",
+    "ship-edge": "139d4573b08cd0f29930446cc7ed82f90a16e7017f7a9f46e02b28353f793bb1",
+    "ship-lan": "a579221b513b2f53fd9f146bb9eb45335bbf051d90814f19a53c577977b19768",
+    "wan-a": "2f5e1cb6bd9d8a3419044c146da41e607415c570147451959180a11cda58c834",
+    "wan-b": "fd0453eb14b69413dc7ed558f2c9c00041c33c55d5d2cde2648be6acb56835bb"
+  },
+  "utc": "2026-12-17T11:22:06.800+00:00"
+}

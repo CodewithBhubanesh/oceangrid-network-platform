@@ -1,5 +1,7 @@
 """Lab-only change rehearsal. Intentionally modify just one inbound BGP policy."""
+import argparse
 import hashlib
+import json
 import os
 import re
 import shutil
@@ -10,7 +12,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 import yaml
 
 from check import expect, kernel, parallel, save, snapshot, stamp, uplink, wait_for
-from model import CLIENT, LAN, NODES, RID, ROOT, RUN, ZONES, peers, site, validate
+from model import AS, router, LAN, NODES, RID, ROOT, RUN, ZONES, peers, validate
 from og import PREFIX, call, on, require_lab, vty
 
 ROUTERS = tuple(n for n in NODES if not n.endswith("-pc"))
@@ -19,17 +21,35 @@ TEMPLATE = Environment(loader=FileSystemLoader(ROOT/"automation"),
                        undefined=StrictUndefined, autoescape=False).get_template("preference.j2")
 
 
-def planned(segmented):
+def devices(segmented=False):
     validate()
-    hosts = {}
-    for n in ROUTERS:
+    devices = {}
+    for n in NODES:
         ports = {p.name: p.cidr for p, _ in peers(n)}
-        if segmented and n.endswith("-lan"):
-            ports.pop("eth1")
-            octet = CLIENT[site(n)].split(".")[1]
-            ports.update({f"eth1.{v}": f"10.{octet}.{v}.1/24" for v in ZONES})
-        hosts[n] = {"target": PREFIX+n, "router_id": RID[n], "ports": ports}
-    return {"routers": {"vars": {"ansible_connection": "local"}, "hosts": hosts}}
+        if segmented and n.endswith(("-lan", "-pc")):
+            base = ports.pop("eth1")
+            ports.update({f"eth1.{v}": base.replace(".50.", f".{v}.") for v in ZONES})
+        devices[n] = {"target": PREFIX+n, "router_id": RID[n] if n in ROUTERS else None,
+                      "ports": ports, "asn": AS.get(n),
+                      "role": "provider" if n.startswith("wan-") else n.split("-")[1]}
+    return devices
+
+
+def planned(segmented):
+    nodes = devices(segmented)
+    return {"routers": {"vars": {"ansible_connection": "local"},
+                        "hosts": {n: nodes[n] for n in ROUTERS}}}
+
+
+def generate(segmented):
+    # Keep generated plans separate from active bind mounts.
+    target = RUN/"plans"/("segmented" if segmented else "lite")
+    target.mkdir(parents=True, exist_ok=True)
+    (target/"devices.json").write_text(json.dumps(devices(segmented), indent=2)+"\n")
+    (target/"routers.yml").write_text(yaml.safe_dump(planned(segmented)))
+    for n in ROUTERS:
+        (target/(n+".conf")).write_text(router(n, segmented))
+    return target
 
 
 def preflight(segmented):
@@ -86,26 +106,64 @@ def validate_drift(original, changed):
     return path
 
 
-def rehearse():
+def lab_profile():
     require_lab()
     profile = call("docker", "inspect", "-f", '{{index .Config.Labels "oceangrid.profile"}}',
                    PREFIX+TARGET)
+    expect(profile in ("lite", "segmented"), "unknown topology")
+    return profile
+
+
+def checksums(configs):
+    expect(set(configs) == set(ROUTERS), "incomplete router set")
+    return {n: digest(configs[n]) for n in ROUTERS}
+
+
+def backup_live(profile):
+    configs = parallel(ROUTERS, running)
+    key = stamp().replace(":", "-")
+    folder = RUN/"backups"/key
+    folder.mkdir(parents=True, exist_ok=False, mode=0o700)
+    for n, cfg in configs.items():
+        (folder/(n+".conf")).write_text(cfg)
+    manifest = {"profile": profile, "sha256": checksums(configs)}
+    (folder/"manifest.json").write_text(json.dumps(manifest, indent=2)+"\n")
+    return key
+
+
+def load_backup(key, profile):
+    expect(re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d-\d\d-\d\d\.\d{3}\+00-00", key),
+           "invalid backup identifier")
+    folder = RUN/"backups"/key
+    manifest = json.loads((folder/"manifest.json").read_text())
+    expect(profile == manifest["profile"], "backup profile mismatch")
+    saved = {n: (folder/(n+".conf")).read_text() for n in ROUTERS}
+    expect(checksums(saved) == manifest["sha256"], "backup checksum mismatch")
+    return saved
+
+
+def comparison(saved, current):
+    before, after = checksums(saved), checksums(current)
+    return {n: {"backup_sha256": before[n], "running_sha256": after[n]}
+            for n in ROUTERS if before[n] != after[n]}
+
+
+def rehearse():
+    profile = lab_profile()
     report = {"utc": stamp(), "profile": profile, "preflight": preflight(profile == "segmented")}
     report["before"] = wait_for(snapshot)["edge_fib"]
-    configs = parallel(ROUTERS, running)
-    expect(preference(configs[TARGET]) == 200, "unexpected baseline")
-    backup = RUN / "backups" / report["utc"].replace(":", "-")
-    backup.mkdir(parents=True, exist_ok=False)
-    for n, cfg in configs.items():
-        (backup/(n+".conf")).write_text(cfg)
-    before = {n: digest(cfg) for n, cfg in configs.items()}
-    report["backup_sha256"] = before
-    original = (backup/(TARGET+".conf")).read_text()
-    expect(digest(original) == before[TARGET], "backup checksum")
+    key = backup_live(profile)
+    saved = load_backup(key, profile)
+    original = saved[TARGET]
+    expect(preference(original) == 200, "unexpected baseline")
+    report.update(backup_id=key, backup_sha256=checksums(saved))
     print("Ansible preflight passed. Six running backups saved.", flush=True)
     try:
         apply(80)
-        changed = running(TARGET)
+        current = parallel(ROUTERS, running)
+        report["changed_devices"] = comparison(saved, current)
+        expect(set(report["changed_devices"]) == {TARGET}, "unexpected configuration drift")
+        changed = current[TARGET]
         report["during"] = wait_for(lambda: validate_drift(original, changed), timeout=20)
         report["drift"] = {"node": TARGET, "map": "FROM-wan-a", "before": preference(original),
                            "during": preference(changed), "sha256": digest(changed)}
@@ -113,12 +171,30 @@ def rehearse():
     finally:
         apply(preference(original))
     report["after"] = wait_for(snapshot)["edge_fib"]
-    after = parallel(ROUTERS, lambda n: digest(running(n)))
-    expect(before == after, "one or more running configs differ after rollback")
-    report["restored_sha256"] = after
+    final = parallel(ROUTERS, running)
+    report["remaining_drift"] = comparison(saved, final)
+    expect(not report["remaining_drift"], "one or more running configs differ after rollback")
+    report["restored_sha256"] = checksums(final)
     report["completed_utc"] = stamp()
     save("change", report)
 
 
 if __name__ == "__main__":
-    rehearse()
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command")
+    commands.add_parser("generate").add_argument("--segmented", action="store_true")
+    commands.add_parser("backup")
+    commands.add_parser("compare").add_argument("backup_id")
+    commands.add_parser("rehearse")
+    args = parser.parse_args()
+    if args.command == "generate":
+        print(generate(args.segmented).relative_to(ROOT))
+    elif args.command == "backup":
+        print(backup_live(lab_profile()))
+    elif args.command == "compare":
+        saved = load_backup(args.backup_id, lab_profile())
+        delta = comparison(saved, parallel(ROUTERS, running))
+        print(json.dumps({"changed_devices": delta}, indent=2))
+        raise SystemExit(1 if delta else 0)
+    else:
+        rehearse()
