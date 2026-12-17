@@ -39,3 +39,9 @@ Last verified run is [fleet-5.json](evidence/fleet-5.json) at commit 5f79d32, wi
 
 ## Recovery at 5925e3f
 Rechecked the eight tracked JSON records including the six-node ECMP record. Topology files described 8, 6 and 26 isolated nodes. Eight unit tests passed. promtool accepted the scrape config and all three rules. amtool accepted the local receiver. Dashboard JSON parsed. Syntax checks alone do not demonstrate runtime behavior.
+
+## Recovery live runs
+
+[Fresh fabric](evidence/fabric-recovery.json) independently repeated the leaf1 uplink cut, 2 → 1 → 2 installed paths on both leaves and checked five replies each direction in all three states. Zero DC nodes remained. The original fabric.json was preserved.
+
+[Monitoring drill](evidence/monitoring.json) saved actual 5-packet samples, BGP peer status, selected route, counter values and UTC observations. Prometheus returned WAN A → B → A. Alertmanager returned no active primary alert → PrimaryWanLost → cleared. Grafana 13.4.0 returned the provisioned eight-panel dashboard and a live probe value of 1 through its datasource. Both stable ICMP checks passed. Zero lab and monitoring containers remained. These are sampled observations, not a lossless capture of convergence.

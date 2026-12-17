@@ -4,6 +4,6 @@ Use Ubuntu from the Git root. Read AGENTS.md and PROJECT_STATUS.md. Levels are q
 
 | Level | ID | Needs | Status | Acceptance | Next exact action |
 |---|---|---|---|---|---|
-| HEAVY | MON-8B | MON-8A | Ready | Real WAN loss fires and clears | Build lab/monitor.py and run a guarded cut |
-| STANDARD | MON-8C | MON-8B | Waiting | Dashboard queries real data | Exercise Grafana and a browser view |
-| LIGHT | DOC-8 | MON-8C | Waiting | Reproducible startup | Document validated commands |
+| HEAVY | MON-8C | MON-8B | Ready | Browser can replay and follow live samples | Build read-only view backed by evidence/monitoring.json |
+| STANDARD | P0-CHECK | MON-8C | Waiting | Cold repeat and browser checks pass | Rerun the monitored drill |
+| LIGHT | DOC-8 | P0-CHECK | Waiting | One-page demo commands | Finish README and handover |

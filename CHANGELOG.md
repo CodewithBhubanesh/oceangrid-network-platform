@@ -8,3 +8,4 @@
 - Phase 6. Standalone leaf-spine eBGP, kernel ECMP and a six-node cut/restore/cleanup regression.
 - Phase 7. Added one-to-five ship generation, optional attached DC, resource gates and a live 26-node regression with scoped memory accounting.
 - Recovery. Audited Git, eight evidence records, stopped labs and seven phase 8 drafts. Added portable handover and a four-day delivery plan.
+- Live monitoring. Added a real FRR and probe sampler, isolated Prometheus, local Alertmanager and Grafana lifecycle, alert recovery and fresh fabric evidence.

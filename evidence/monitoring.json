@@ -1,0 +1,198 @@
+{
+  "backup_icmp": {
+    "hq": [
+      "PING 10.1.50.10 (10.1.50.10): 56 data bytes",
+      "64 bytes from 10.1.50.10: seq=0 ttl=59 time=0.138 ms",
+      "64 bytes from 10.1.50.10: seq=1 ttl=59 time=0.219 ms",
+      "64 bytes from 10.1.50.10: seq=2 ttl=59 time=0.186 ms",
+      "64 bytes from 10.1.50.10: seq=3 ttl=59 time=0.129 ms",
+      "64 bytes from 10.1.50.10: seq=4 ttl=59 time=0.098 ms",
+      "",
+      "--- 10.1.50.10 ping statistics ---",
+      "5 packets transmitted, 5 packets received, 0% packet loss",
+      "round-trip min/avg/max = 0.098/0.154/0.219 ms"
+    ],
+    "ship": [
+      "PING 10.100.50.10 (10.100.50.10): 56 data bytes",
+      "64 bytes from 10.100.50.10: seq=0 ttl=59 time=0.107 ms",
+      "64 bytes from 10.100.50.10: seq=1 ttl=59 time=0.125 ms",
+      "64 bytes from 10.100.50.10: seq=2 ttl=59 time=0.128 ms",
+      "64 bytes from 10.100.50.10: seq=3 ttl=59 time=0.110 ms",
+      "64 bytes from 10.100.50.10: seq=4 ttl=59 time=0.092 ms",
+      "",
+      "--- 10.100.50.10 ping statistics ---",
+      "5 packets transmitted, 5 packets received, 0% packet loss",
+      "round-trip min/avg/max = 0.092/0.112/0.128 ms"
+    ]
+  },
+  "fault": {
+    "alerts": [
+      "PrimaryWanLost"
+    ],
+    "provider": "wan-b",
+    "utc": "2026-12-17T10:54:12.526+00:00"
+  },
+  "grafana": {
+    "panels": 8,
+    "probe_via_datasource": 1,
+    "uid": "og-wan",
+    "version": "13.4.0"
+  },
+  "healthy": {
+    "alerts": [],
+    "provider": "wan-a",
+    "utc": "2026-12-17T10:54:03.760+00:00"
+  },
+  "images": {
+    "alertmanager": "prom/alertmanager@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36",
+    "exporter": "quay.io/frrouting/frr:10.7.1@sha256:e995beaa50fdc9edb35eadcfefa29b7f062cc06f2b812613789b68fa541554d2",
+    "grafana": "grafana/grafana@sha256:0dcf4655bb133fe9f477dadc16c89b28d3da234b4598221ea693c391ac0d68b2",
+    "prometheus": "prom/prometheus@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c"
+  },
+  "recovery": {
+    "alerts": [],
+    "provider": "wan-a",
+    "utc": "2026-12-17T10:54:22.575+00:00"
+  },
+  "remaining_containers": 0,
+  "restored_icmp": {
+    "hq": [
+      "PING 10.1.50.10 (10.1.50.10): 56 data bytes",
+      "64 bytes from 10.1.50.10: seq=0 ttl=59 time=0.132 ms",
+      "64 bytes from 10.1.50.10: seq=1 ttl=59 time=0.160 ms",
+      "64 bytes from 10.1.50.10: seq=2 ttl=59 time=0.128 ms",
+      "64 bytes from 10.1.50.10: seq=3 ttl=59 time=0.120 ms",
+      "64 bytes from 10.1.50.10: seq=4 ttl=59 time=0.146 ms",
+      "",
+      "--- 10.1.50.10 ping statistics ---",
+      "5 packets transmitted, 5 packets received, 0% packet loss",
+      "round-trip min/avg/max = 0.120/0.137/0.160 ms"
+    ],
+    "ship": [
+      "PING 10.100.50.10 (10.100.50.10): 56 data bytes",
+      "64 bytes from 10.100.50.10: seq=0 ttl=59 time=0.160 ms",
+      "64 bytes from 10.100.50.10: seq=1 ttl=59 time=0.254 ms",
+      "64 bytes from 10.100.50.10: seq=2 ttl=59 time=0.186 ms",
+      "64 bytes from 10.100.50.10: seq=3 ttl=59 time=0.203 ms",
+      "64 bytes from 10.100.50.10: seq=4 ttl=59 time=0.169 ms",
+      "",
+      "--- 10.100.50.10 ping statistics ---",
+      "5 packets transmitted, 5 packets received, 0% packet loss",
+      "round-trip min/avg/max = 0.160/0.194/0.254 ms"
+    ]
+  },
+  "runtime": {
+    "containerlab": "0.83.0",
+    "docker": "29.10.2",
+    "frr": "10.7.1_git",
+    "image": "quay.io/frrouting/frr:10.7.1@sha256:e995beaa50fdc9edb35eadcfefa29b7f062cc06f2b812613789b68fa541554d2",
+    "utc": "2026-12-17T10:53:57.692+00:00"
+  },
+  "samples": [
+    {
+      "og_bgp_established{provider=\"wan-a\"}": 1,
+      "og_bgp_established{provider=\"wan-b\"}": 1,
+      "og_jitter_ms": 0.031,
+      "og_loss_percent": 0,
+      "og_probe_success": 1,
+      "og_provider_in_use{provider=\"wan-a\"}": 1,
+      "og_provider_in_use{provider=\"wan-b\"}": 0,
+      "og_rtt_ms": 0.1482,
+      "og_sample_timestamp_seconds": 1797504839.649,
+      "og_wan_rx_bytes_total{provider=\"wan-a\"}": 5040,
+      "og_wan_rx_bytes_total{provider=\"wan-b\"}": 3504,
+      "og_wan_tx_bytes_total{provider=\"wan-a\"}": 4474,
+      "og_wan_tx_bytes_total{provider=\"wan-b\"}": 2868
+    },
+    {
+      "og_bgp_established{provider=\"wan-a\"}": 1,
+      "og_bgp_established{provider=\"wan-b\"}": 1,
+      "og_jitter_ms": 0.0852,
+      "og_loss_percent": 0,
+      "og_probe_success": 1,
+      "og_provider_in_use{provider=\"wan-a\"}": 1,
+      "og_provider_in_use{provider=\"wan-b\"}": 0,
+      "og_rtt_ms": 0.1558,
+      "og_sample_timestamp_seconds": 1797504842.345,
+      "og_wan_rx_bytes_total{provider=\"wan-a\"}": 5983,
+      "og_wan_rx_bytes_total{provider=\"wan-b\"}": 3957,
+      "og_wan_tx_bytes_total{provider=\"wan-a\"}": 5219,
+      "og_wan_tx_bytes_total{provider=\"wan-b\"}": 3193
+    },
+    {
+      "og_bgp_established{provider=\"wan-a\"}": 0,
+      "og_bgp_established{provider=\"wan-b\"}": 1,
+      "og_jitter_ms": 0.1205,
+      "og_loss_percent": 0,
+      "og_probe_success": 1,
+      "og_provider_in_use{provider=\"wan-a\"}": 0,
+      "og_provider_in_use{provider=\"wan-b\"}": 1,
+      "og_rtt_ms": 0.201,
+      "og_sample_timestamp_seconds": 1797504848.812,
+      "og_wan_rx_bytes_total{provider=\"wan-a\"}": 7379,
+      "og_wan_rx_bytes_total{provider=\"wan-b\"}": 5112,
+      "og_wan_tx_bytes_total{provider=\"wan-a\"}": 6219,
+      "og_wan_tx_bytes_total{provider=\"wan-b\"}": 3886
+    },
+    {
+      "og_bgp_established{provider=\"wan-a\"}": 0,
+      "og_bgp_established{provider=\"wan-b\"}": 1,
+      "og_jitter_ms": 0.125,
+      "og_loss_percent": 0,
+      "og_probe_success": 1,
+      "og_provider_in_use{provider=\"wan-a\"}": 0,
+      "og_provider_in_use{provider=\"wan-b\"}": 1,
+      "og_rtt_ms": 0.1904,
+      "og_sample_timestamp_seconds": 1797504851.287,
+      "og_wan_rx_bytes_total{provider=\"wan-a\"}": 7379,
+      "og_wan_rx_bytes_total{provider=\"wan-b\"}": 5806,
+      "og_wan_tx_bytes_total{provider=\"wan-a\"}": 6219,
+      "og_wan_tx_bytes_total{provider=\"wan-b\"}": 4448
+    },
+    {
+      "og_bgp_established{provider=\"wan-a\"}": 1,
+      "og_bgp_established{provider=\"wan-b\"}": 1,
+      "og_jitter_ms": 0.0387,
+      "og_loss_percent": 0,
+      "og_probe_success": 1,
+      "og_provider_in_use{provider=\"wan-a\"}": 0,
+      "og_provider_in_use{provider=\"wan-b\"}": 1,
+      "og_rtt_ms": 0.19,
+      "og_sample_timestamp_seconds": 1797504856.554,
+      "og_wan_rx_bytes_total{provider=\"wan-a\"}": 8738,
+      "og_wan_rx_bytes_total{provider=\"wan-b\"}": 8199,
+      "og_wan_tx_bytes_total{provider=\"wan-a\"}": 7738,
+      "og_wan_tx_bytes_total{provider=\"wan-b\"}": 6441
+    },
+    {
+      "og_bgp_established{provider=\"wan-a\"}": 1,
+      "og_bgp_established{provider=\"wan-b\"}": 1,
+      "og_jitter_ms": 0.0692,
+      "og_loss_percent": 0,
+      "og_probe_success": 1,
+      "og_provider_in_use{provider=\"wan-a\"}": 1,
+      "og_provider_in_use{provider=\"wan-b\"}": 0,
+      "og_rtt_ms": 0.1752,
+      "og_sample_timestamp_seconds": 1797504859.004,
+      "og_wan_rx_bytes_total{provider=\"wan-a\"}": 9435,
+      "og_wan_rx_bytes_total{provider=\"wan-b\"}": 9044,
+      "og_wan_tx_bytes_total{provider=\"wan-a\"}": 8688,
+      "og_wan_tx_bytes_total{provider=\"wan-b\"}": 7158
+    },
+    {
+      "og_bgp_established{provider=\"wan-a\"}": 1,
+      "og_bgp_established{provider=\"wan-b\"}": 1,
+      "og_jitter_ms": 0.0515,
+      "og_loss_percent": 0,
+      "og_probe_success": 1,
+      "og_provider_in_use{provider=\"wan-a\"}": 1,
+      "og_provider_in_use{provider=\"wan-b\"}": 0,
+      "og_rtt_ms": 0.151,
+      "og_sample_timestamp_seconds": 1797504861.431,
+      "og_wan_rx_bytes_total{provider=\"wan-a\"}": 10378,
+      "og_wan_rx_bytes_total{provider=\"wan-b\"}": 9346,
+      "og_wan_tx_bytes_total{provider=\"wan-a\"}": 9503,
+      "og_wan_tx_bytes_total{provider=\"wan-b\"}": 7328
+    }
+  ]
+}

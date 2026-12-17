@@ -12,3 +12,5 @@ The change drill is scoped to one known policy and an in-memory FRR change. It d
 The enterprise test models IT-only clients. It checks every ship's full route set, plus an intership ping ring, not an all-pairs ICMP matrix. The preflight uses Linux available memory and disk, not underlying Windows free disk or a hard workload reservation.
 
 Recovery found no metrics producer or orchestration behind the monitoring drafts. Config syntax passed. Runtime and incident delivery still require a live test.
+
+The collector and loopback stack were implemented and verified after recovery. Grafana's optional Internet plugin metadata check can log a failed lookup in the isolated namespace. The provisioned dashboard and datasource still worked. No external notification channel is configured.

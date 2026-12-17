@@ -1,2 +1,3 @@
 # Recovery · day 1
-Clean checkpoint 5925e3f recovered. Eight evidence files and three generated topologies inspected. Prior tests support phases 0–7 within their documented scope. No active project containers. Eight unit tests and monitoring config checks passed. P0 blocker is the missing live sample writer and lifecycle. No service startup or alert delivery verified yet. GitHub deferred.
+
+Fresh six-node ECMP and 12-container monitoring drills passed. Eight Grafana panels loaded and its Prometheus datasource returned live reachability. Alertmanager fired on the real ship uplink cut and cleared after restoration. Both runs tore down. Next P0 step is a portable operator dashboard and clean reproduction instructions. See TEST_RESULTS.md. GitHub deferred.
