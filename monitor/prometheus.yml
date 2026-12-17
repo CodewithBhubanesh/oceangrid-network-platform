@@ -1,0 +1,13 @@
+global:
+  scrape_interval: 1s
+  scrape_timeout: 800ms
+  evaluation_interval: 1s
+scrape_configs:
+  - job_name: oceangrid
+    static_configs:
+      - targets: ['127.0.0.1:9112']
+rule_files: ['/config/rules.yml']
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ['127.0.0.1:9093']

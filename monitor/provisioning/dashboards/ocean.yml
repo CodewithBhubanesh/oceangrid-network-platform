@@ -1,0 +1,9 @@
+apiVersion: 1
+providers:
+  - name: OceanGrid
+    folder: OceanGrid
+    type: file
+    disableDeletion: true
+    allowUiUpdates: false
+    options:
+      path: /config/dashboards

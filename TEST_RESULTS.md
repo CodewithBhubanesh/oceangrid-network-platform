@@ -32,3 +32,7 @@ With tags, both FIBs were observed on B after 1075.8 ms and A after 2161.3 ms. E
 ## Fleet gate
 
 [Five ships](evidence/fleet-5.json) used 26 containers and 32 links. During the ship 5 cut the established eBGP count moved 18 → 17 → 18. HQ's ship 5 route moved 10.254.0.3 → 10.254.0.7 → 10.254.0.3. All other ships stayed on A. The three stable checkpoints yielded 300/300 intended ICMP replies, plus 30/30 unanswered intership probes in a directed ring. Every ship's full BGP and FIB prefix sets excluded every other ship. The three Docker memory samples totaled 453.40, 454.88 and 453.80 MiB respectively. These are per-checkpoint sums, not peak usage or total VM cost. Eight offline tests passed, including generation of all ten size/profile combinations, overlap detection and refusal below resource limits.
+
+## Pause checkpoint · 17 December 2026
+
+Last verified run is [fleet-5.json](evidence/fleet-5.json) at commit 5f79d32, with remaining_nodes = 0. At pause Windows reported the Ubuntu WSL2 distribution stopped. No incident was left active. The eight existing evidence files were retained. Prometheus, Alertmanager and Grafana image pulls completed. No phase 8 syntax, integration, telemetry, alert or dashboard test has been executed. The seven draft files are explicitly unverified. No new lab tests were run during the checkpoint.

@@ -1,0 +1,20 @@
+groups:
+  - name: maritime
+    rules:
+      - alert: PrimaryWanLost
+        expr: og_bgp_established{provider="wan-a"} == 0
+        for: 2s
+        labels:
+          severity: warning
+        annotations:
+          summary: Ship edge lost the preferred eBGP adjacency
+      - alert: ShipUnreachable
+        expr: og_probe_success == 0
+        for: 3s
+        labels:
+          severity: critical
+      - alert: CollectorStale
+        expr: absent(og_sample_timestamp_seconds) or time() - og_sample_timestamp_seconds > 30
+        for: 10s
+        labels:
+          severity: warning
