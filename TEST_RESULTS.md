@@ -28,3 +28,7 @@ With tags, both FIBs were observed on B after 1075.8 ms and A after 2161.3 ms. E
 ## Standalone DC
 
 [Fabric evidence](evidence/fabric.json) shows two equal weight-1 kernel next hops on each leaf, only spine2 while leaf1:eth2 was down, and two paths again on restoration. Client ping passed 5/5 in both directions at all three stable checkpoints. The test validated all 30 replies and removed all six nodes. No claim is made about packet loss during convergence or per-flow traffic distribution.
+
+## Fleet gate
+
+[Five ships](evidence/fleet-5.json) used 26 containers and 32 links. During the ship 5 cut the established eBGP count moved 18 → 17 → 18. HQ's ship 5 route moved 10.254.0.3 → 10.254.0.7 → 10.254.0.3. All other ships stayed on A. The three stable checkpoints yielded 300/300 intended ICMP replies, plus 30/30 unanswered intership probes in a directed ring. Every ship's full BGP and FIB prefix sets excluded every other ship. The three Docker memory samples totaled 453.40, 454.88 and 453.80 MiB respectively. These are per-checkpoint sums, not peak usage or total VM cost. Eight offline tests passed, including generation of all ten size/profile combinations, overlap detection and refusal below resource limits.

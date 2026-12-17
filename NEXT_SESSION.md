@@ -4,6 +4,6 @@ Use Ubuntu from the Git root. Read AGENTS.md and PROJECT_STATUS.md. Levels are q
 
 | Level | ID | Needs | Status | Acceptance | Next exact action |
 |---|---|---|---|---|---|
-| HEAVY | FLEET-7 | DC-6 | Ready | Five dual-homed ships, HQ, working DC and one isolated failure | Reuse Fabric and scoped access policies |
-| STANDARD | LIMIT-7 | DC-6 | Ready | Invalid size and inadequate memory block deployment | Add offline capacity tests |
-| LIGHT | DOC-7 | FLEET-7 | Waiting | Reproducible fleet command and assumptions | Update README and addresses |
+| HEAVY | MON-8 | FLEET-7 | Ready | Route loss fires and clears an alert | Scrape the lightweight WAN from an isolated metrics service |
+| STANDARD | API-9 | MON-8 | Waiting | Authenticated event stream with role checks | Define an incident contract from measured events |
+| LIGHT | DOC-8 | MON-8 | Waiting | Local monitoring can be reproduced | Add tested run and teardown steps |

@@ -40,3 +40,12 @@ From a live segmented lab, after check.py, run `python3 lab/automation.py`. Requ
 ### Data centre
 
 Run `python3 lab/fabric.py` for an independent six-node fabric. It tests both ECMP paths in the FIB, cuts leaf1:eth2 toward spine1, validates the surviving route on each leaf, restores the link and removes the lab. `python3 lab/fabric.py --down` recovers a stopped run. See [fabric.json](evidence/fabric.json).
+
+### Fleet
+
+```bash
+python3 lab/fleet.py --ships 5 --enterprise --mode plan
+python3 lab/fleet.py --ships 5 --enterprise
+```
+
+Choose one through five ships. Omitting --enterprise removes the DC. The default test deploys, checks all sites, cuts the highest-numbered ship's A link, verifies each route and probe, restores A, then tears down. On forced interruption use the same arguments with --mode down. The 26-node profile requires at least 4032 MiB available in Ubuntu and 2 GiB free on its filesystem. Check the Windows host disk separately. The enterprise test uses IT LANs, while the segmented profile exercises five tagged networks separately.

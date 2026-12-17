@@ -30,3 +30,7 @@ Tagged VLAN 50 uses the default routing table. Only its IPv4 /24 reaches OSPF an
 ## Standalone DC
 
 Two spines share AS 65200. Leaves 1 and 2 use AS 65201 and 65202 and originate 10.110.1.0/24 and 10.110.2.0/24. Four point-to-point /31 links start at 10.252.0.0. Each leaf allows only the other service subnet inbound and its own outbound. Equal AS paths plus maximum-paths 2 install two kernel next hops. This is a routed underlay without EVPN or VXLAN.
+
+## Fleet allocation
+
+Ship i takes offset 16 × (i−1) and HQ takes 2. Access /31s start at 10.253.0.offset. A and B point-to-point links use 10.254.0.offset and offset + 4. All sites have an OSPF access router, endpoint and a dual-connected edge. Each provider only accepts the five specific client prefixes from their respective ship sessions. HQ originates its own LAN and relays the two DC prefixes. Ships see no other ships. For the enterprise mode, HQ peers with both DC leaves on 10.252.0.8/31 and 10.252.0.10/31. Exact allowlists prevent transit between leaves via HQ. A single DC-to-HQ link per leaf remains a failure domain.

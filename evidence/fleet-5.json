@@ -1,0 +1,680 @@
+{
+  "capacity": {
+    "available_mib": 6777,
+    "free_disk_mib": 973621,
+    "nodes": 26,
+    "required_mib": 4032
+  },
+  "cut": {
+    "data_plane": {
+      "ship1": {
+        "denied_to_ship2": "2 packets transmitted, 0 packets received, 100% packet loss",
+        "hq": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.108/0.148/0.187 ms"
+        ],
+        "leaf1": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.083/0.172/0.380 ms"
+        ],
+        "leaf2": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.081/0.099/0.121 ms"
+        ],
+        "return": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.080/0.155/0.191 ms"
+        ]
+      },
+      "ship2": {
+        "denied_to_ship3": "2 packets transmitted, 0 packets received, 100% packet loss",
+        "hq": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.081/0.098/0.126 ms"
+        ],
+        "leaf1": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.157/0.182/0.204 ms"
+        ],
+        "leaf2": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.148/0.176/0.194 ms"
+        ],
+        "return": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.128/0.188/0.306 ms"
+        ]
+      },
+      "ship3": {
+        "denied_to_ship4": "2 packets transmitted, 0 packets received, 100% packet loss",
+        "hq": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.084/0.107/0.134 ms"
+        ],
+        "leaf1": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.079/0.108/0.132 ms"
+        ],
+        "leaf2": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.083/0.121/0.155 ms"
+        ],
+        "return": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.115/0.187/0.313 ms"
+        ]
+      },
+      "ship4": {
+        "denied_to_ship5": "2 packets transmitted, 0 packets received, 100% packet loss",
+        "hq": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.102/0.122/0.146 ms"
+        ],
+        "leaf1": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.089/0.112/0.170 ms"
+        ],
+        "leaf2": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.099/0.118/0.152 ms"
+        ],
+        "return": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.115/0.225/0.286 ms"
+        ]
+      },
+      "ship5": {
+        "denied_to_ship1": "2 packets transmitted, 0 packets received, 100% packet loss",
+        "hq": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.111/0.228/0.569 ms"
+        ],
+        "leaf1": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.093/0.139/0.208 ms"
+        ],
+        "leaf2": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.114/0.150/0.184 ms"
+        ],
+        "return": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.113/0.143/0.237 ms"
+        ]
+      }
+    },
+    "docker_stats_mib": 454.88,
+    "sessions": {
+      "hq": [
+        "10.252.0.11",
+        "10.252.0.9",
+        "10.254.0.3",
+        "10.254.0.7"
+      ],
+      "leaf1": [
+        "10.252.0.1",
+        "10.252.0.3",
+        "10.252.0.8"
+      ],
+      "leaf2": [
+        "10.252.0.10",
+        "10.252.0.5",
+        "10.252.0.7"
+      ],
+      "ship1": [
+        "10.254.0.1",
+        "10.254.0.5"
+      ],
+      "ship2": [
+        "10.254.0.17",
+        "10.254.0.21"
+      ],
+      "ship3": [
+        "10.254.0.33",
+        "10.254.0.37"
+      ],
+      "ship4": [
+        "10.254.0.49",
+        "10.254.0.53"
+      ],
+      "ship5": [
+        "10.254.0.69"
+      ],
+      "spine1": [
+        "10.252.0.0",
+        "10.252.0.4"
+      ],
+      "spine2": [
+        "10.252.0.2",
+        "10.252.0.6"
+      ],
+      "wan-a": [
+        "10.254.0.0",
+        "10.254.0.16",
+        "10.254.0.2",
+        "10.254.0.32",
+        "10.254.0.48"
+      ],
+      "wan-b": [
+        "10.254.0.20",
+        "10.254.0.36",
+        "10.254.0.4",
+        "10.254.0.52",
+        "10.254.0.6",
+        "10.254.0.68"
+      ]
+    },
+    "sites": {
+      "hq": {
+        "advertised_lan": "10.100.50.0/24",
+        "installed": {
+          "10.1.50.0/24": "10.254.0.3",
+          "10.110.1.0/24": "10.252.0.9",
+          "10.110.2.0/24": "10.252.0.11",
+          "10.2.50.0/24": "10.254.0.3",
+          "10.3.50.0/24": "10.254.0.3",
+          "10.4.50.0/24": "10.254.0.3",
+          "10.5.50.0/24": "10.254.0.7"
+        },
+        "ospf_full": "10.255.2.100"
+      },
+      "ship1": {
+        "advertised_lan": "10.1.50.0/24",
+        "installed": {
+          "10.100.50.0/24": "10.254.0.1",
+          "10.110.1.0/24": "10.254.0.1",
+          "10.110.2.0/24": "10.254.0.1"
+        },
+        "ospf_full": "10.255.2.1"
+      },
+      "ship2": {
+        "advertised_lan": "10.2.50.0/24",
+        "installed": {
+          "10.100.50.0/24": "10.254.0.17",
+          "10.110.1.0/24": "10.254.0.17",
+          "10.110.2.0/24": "10.254.0.17"
+        },
+        "ospf_full": "10.255.2.2"
+      },
+      "ship3": {
+        "advertised_lan": "10.3.50.0/24",
+        "installed": {
+          "10.100.50.0/24": "10.254.0.33",
+          "10.110.1.0/24": "10.254.0.33",
+          "10.110.2.0/24": "10.254.0.33"
+        },
+        "ospf_full": "10.255.2.3"
+      },
+      "ship4": {
+        "advertised_lan": "10.4.50.0/24",
+        "installed": {
+          "10.100.50.0/24": "10.254.0.49",
+          "10.110.1.0/24": "10.254.0.49",
+          "10.110.2.0/24": "10.254.0.49"
+        },
+        "ospf_full": "10.255.2.4"
+      },
+      "ship5": {
+        "advertised_lan": "10.5.50.0/24",
+        "installed": {
+          "10.100.50.0/24": "10.254.0.69",
+          "10.110.1.0/24": "10.254.0.69",
+          "10.110.2.0/24": "10.254.0.69"
+        },
+        "ospf_full": "10.255.2.5"
+      }
+    },
+    "utc": "2026-12-17T10:44:56.355+00:00"
+  },
+  "dc": true,
+  "failed_ship": "ship5",
+  "healthy": {
+    "data_plane": {
+      "ship1": {
+        "denied_to_ship2": "2 packets transmitted, 0 packets received, 100% packet loss",
+        "hq": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.086/0.167/0.450 ms"
+        ],
+        "leaf1": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.091/0.250/0.814 ms"
+        ],
+        "leaf2": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.090/0.177/0.414 ms"
+        ],
+        "return": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.152/0.200/0.266 ms"
+        ]
+      },
+      "ship2": {
+        "denied_to_ship3": "2 packets transmitted, 0 packets received, 100% packet loss",
+        "hq": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.092/0.202/0.494 ms"
+        ],
+        "leaf1": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.080/0.191/0.474 ms"
+        ],
+        "leaf2": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.107/0.155/0.296 ms"
+        ],
+        "return": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.153/0.228/0.297 ms"
+        ]
+      },
+      "ship3": {
+        "denied_to_ship4": "2 packets transmitted, 0 packets received, 100% packet loss",
+        "hq": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.078/0.172/0.532 ms"
+        ],
+        "leaf1": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.085/0.140/0.302 ms"
+        ],
+        "leaf2": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.075/0.125/0.206 ms"
+        ],
+        "return": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.133/0.231/0.303 ms"
+        ]
+      },
+      "ship4": {
+        "denied_to_ship5": "2 packets transmitted, 0 packets received, 100% packet loss",
+        "hq": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.076/0.179/0.533 ms"
+        ],
+        "leaf1": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.080/0.137/0.319 ms"
+        ],
+        "leaf2": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.104/0.137/0.182 ms"
+        ],
+        "return": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.163/0.242/0.300 ms"
+        ]
+      },
+      "ship5": {
+        "denied_to_ship1": "2 packets transmitted, 0 packets received, 100% packet loss",
+        "hq": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.104/0.182/0.303 ms"
+        ],
+        "leaf1": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.098/0.203/0.372 ms"
+        ],
+        "leaf2": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.124/0.199/0.352 ms"
+        ],
+        "return": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.091/0.146/0.194 ms"
+        ]
+      }
+    },
+    "docker_stats_mib": 453.4,
+    "sessions": {
+      "hq": [
+        "10.252.0.11",
+        "10.252.0.9",
+        "10.254.0.3",
+        "10.254.0.7"
+      ],
+      "leaf1": [
+        "10.252.0.1",
+        "10.252.0.3",
+        "10.252.0.8"
+      ],
+      "leaf2": [
+        "10.252.0.10",
+        "10.252.0.5",
+        "10.252.0.7"
+      ],
+      "ship1": [
+        "10.254.0.1",
+        "10.254.0.5"
+      ],
+      "ship2": [
+        "10.254.0.17",
+        "10.254.0.21"
+      ],
+      "ship3": [
+        "10.254.0.33",
+        "10.254.0.37"
+      ],
+      "ship4": [
+        "10.254.0.49",
+        "10.254.0.53"
+      ],
+      "ship5": [
+        "10.254.0.65",
+        "10.254.0.69"
+      ],
+      "spine1": [
+        "10.252.0.0",
+        "10.252.0.4"
+      ],
+      "spine2": [
+        "10.252.0.2",
+        "10.252.0.6"
+      ],
+      "wan-a": [
+        "10.254.0.0",
+        "10.254.0.16",
+        "10.254.0.2",
+        "10.254.0.32",
+        "10.254.0.48",
+        "10.254.0.64"
+      ],
+      "wan-b": [
+        "10.254.0.20",
+        "10.254.0.36",
+        "10.254.0.4",
+        "10.254.0.52",
+        "10.254.0.6",
+        "10.254.0.68"
+      ]
+    },
+    "sites": {
+      "hq": {
+        "advertised_lan": "10.100.50.0/24",
+        "installed": {
+          "10.1.50.0/24": "10.254.0.3",
+          "10.110.1.0/24": "10.252.0.9",
+          "10.110.2.0/24": "10.252.0.11",
+          "10.2.50.0/24": "10.254.0.3",
+          "10.3.50.0/24": "10.254.0.3",
+          "10.4.50.0/24": "10.254.0.3",
+          "10.5.50.0/24": "10.254.0.3"
+        },
+        "ospf_full": "10.255.2.100"
+      },
+      "ship1": {
+        "advertised_lan": "10.1.50.0/24",
+        "installed": {
+          "10.100.50.0/24": "10.254.0.1",
+          "10.110.1.0/24": "10.254.0.1",
+          "10.110.2.0/24": "10.254.0.1"
+        },
+        "ospf_full": "10.255.2.1"
+      },
+      "ship2": {
+        "advertised_lan": "10.2.50.0/24",
+        "installed": {
+          "10.100.50.0/24": "10.254.0.17",
+          "10.110.1.0/24": "10.254.0.17",
+          "10.110.2.0/24": "10.254.0.17"
+        },
+        "ospf_full": "10.255.2.2"
+      },
+      "ship3": {
+        "advertised_lan": "10.3.50.0/24",
+        "installed": {
+          "10.100.50.0/24": "10.254.0.33",
+          "10.110.1.0/24": "10.254.0.33",
+          "10.110.2.0/24": "10.254.0.33"
+        },
+        "ospf_full": "10.255.2.3"
+      },
+      "ship4": {
+        "advertised_lan": "10.4.50.0/24",
+        "installed": {
+          "10.100.50.0/24": "10.254.0.49",
+          "10.110.1.0/24": "10.254.0.49",
+          "10.110.2.0/24": "10.254.0.49"
+        },
+        "ospf_full": "10.255.2.4"
+      },
+      "ship5": {
+        "advertised_lan": "10.5.50.0/24",
+        "installed": {
+          "10.100.50.0/24": "10.254.0.65",
+          "10.110.1.0/24": "10.254.0.65",
+          "10.110.2.0/24": "10.254.0.65"
+        },
+        "ospf_full": "10.255.2.5"
+      }
+    },
+    "utc": "2026-12-17T10:44:37.993+00:00"
+  },
+  "image": "quay.io/frrouting/frr:10.7.1@sha256:e995beaa50fdc9edb35eadcfefa29b7f062cc06f2b812613789b68fa541554d2",
+  "recovered": {
+    "data_plane": {
+      "ship1": {
+        "denied_to_ship2": "2 packets transmitted, 0 packets received, 100% packet loss",
+        "hq": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.066/0.109/0.202 ms"
+        ],
+        "leaf1": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.130/0.158/0.184 ms"
+        ],
+        "leaf2": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.088/0.116/0.137 ms"
+        ],
+        "return": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.146/0.179/0.216 ms"
+        ]
+      },
+      "ship2": {
+        "denied_to_ship3": "2 packets transmitted, 0 packets received, 100% packet loss",
+        "hq": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.067/0.112/0.149 ms"
+        ],
+        "leaf1": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.091/0.118/0.169 ms"
+        ],
+        "leaf2": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.070/0.084/0.096 ms"
+        ],
+        "return": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.123/0.264/0.452 ms"
+        ]
+      },
+      "ship3": {
+        "denied_to_ship4": "2 packets transmitted, 0 packets received, 100% packet loss",
+        "hq": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.078/0.121/0.195 ms"
+        ],
+        "leaf1": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.146/0.171/0.226 ms"
+        ],
+        "leaf2": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.067/0.076/0.095 ms"
+        ],
+        "return": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.143/0.181/0.233 ms"
+        ]
+      },
+      "ship4": {
+        "denied_to_ship5": "2 packets transmitted, 0 packets received, 100% packet loss",
+        "hq": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.101/0.132/0.185 ms"
+        ],
+        "leaf1": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.088/0.096/0.111 ms"
+        ],
+        "leaf2": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.094/0.121/0.162 ms"
+        ],
+        "return": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.095/0.177/0.234 ms"
+        ]
+      },
+      "ship5": {
+        "denied_to_ship1": "2 packets transmitted, 0 packets received, 100% packet loss",
+        "hq": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.111/0.171/0.293 ms"
+        ],
+        "leaf1": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.115/0.155/0.226 ms"
+        ],
+        "leaf2": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.124/0.177/0.225 ms"
+        ],
+        "return": [
+          "5 packets transmitted, 5 packets received, 0% packet loss",
+          "round-trip min/avg/max = 0.177/0.297/0.481 ms"
+        ]
+      }
+    },
+    "docker_stats_mib": 453.8,
+    "sessions": {
+      "hq": [
+        "10.252.0.11",
+        "10.252.0.9",
+        "10.254.0.3",
+        "10.254.0.7"
+      ],
+      "leaf1": [
+        "10.252.0.1",
+        "10.252.0.3",
+        "10.252.0.8"
+      ],
+      "leaf2": [
+        "10.252.0.10",
+        "10.252.0.5",
+        "10.252.0.7"
+      ],
+      "ship1": [
+        "10.254.0.1",
+        "10.254.0.5"
+      ],
+      "ship2": [
+        "10.254.0.17",
+        "10.254.0.21"
+      ],
+      "ship3": [
+        "10.254.0.33",
+        "10.254.0.37"
+      ],
+      "ship4": [
+        "10.254.0.49",
+        "10.254.0.53"
+      ],
+      "ship5": [
+        "10.254.0.65",
+        "10.254.0.69"
+      ],
+      "spine1": [
+        "10.252.0.0",
+        "10.252.0.4"
+      ],
+      "spine2": [
+        "10.252.0.2",
+        "10.252.0.6"
+      ],
+      "wan-a": [
+        "10.254.0.0",
+        "10.254.0.16",
+        "10.254.0.2",
+        "10.254.0.32",
+        "10.254.0.48",
+        "10.254.0.64"
+      ],
+      "wan-b": [
+        "10.254.0.20",
+        "10.254.0.36",
+        "10.254.0.4",
+        "10.254.0.52",
+        "10.254.0.6",
+        "10.254.0.68"
+      ]
+    },
+    "sites": {
+      "hq": {
+        "advertised_lan": "10.100.50.0/24",
+        "installed": {
+          "10.1.50.0/24": "10.254.0.3",
+          "10.110.1.0/24": "10.252.0.9",
+          "10.110.2.0/24": "10.252.0.11",
+          "10.2.50.0/24": "10.254.0.3",
+          "10.3.50.0/24": "10.254.0.3",
+          "10.4.50.0/24": "10.254.0.3",
+          "10.5.50.0/24": "10.254.0.3"
+        },
+        "ospf_full": "10.255.2.100"
+      },
+      "ship1": {
+        "advertised_lan": "10.1.50.0/24",
+        "installed": {
+          "10.100.50.0/24": "10.254.0.1",
+          "10.110.1.0/24": "10.254.0.1",
+          "10.110.2.0/24": "10.254.0.1"
+        },
+        "ospf_full": "10.255.2.1"
+      },
+      "ship2": {
+        "advertised_lan": "10.2.50.0/24",
+        "installed": {
+          "10.100.50.0/24": "10.254.0.17",
+          "10.110.1.0/24": "10.254.0.17",
+          "10.110.2.0/24": "10.254.0.17"
+        },
+        "ospf_full": "10.255.2.2"
+      },
+      "ship3": {
+        "advertised_lan": "10.3.50.0/24",
+        "installed": {
+          "10.100.50.0/24": "10.254.0.33",
+          "10.110.1.0/24": "10.254.0.33",
+          "10.110.2.0/24": "10.254.0.33"
+        },
+        "ospf_full": "10.255.2.3"
+      },
+      "ship4": {
+        "advertised_lan": "10.4.50.0/24",
+        "installed": {
+          "10.100.50.0/24": "10.254.0.49",
+          "10.110.1.0/24": "10.254.0.49",
+          "10.110.2.0/24": "10.254.0.49"
+        },
+        "ospf_full": "10.255.2.4"
+      },
+      "ship5": {
+        "advertised_lan": "10.5.50.0/24",
+        "installed": {
+          "10.100.50.0/24": "10.254.0.65",
+          "10.110.1.0/24": "10.254.0.65",
+          "10.110.2.0/24": "10.254.0.65"
+        },
+        "ospf_full": "10.255.2.5"
+      }
+    },
+    "utc": "2026-12-17T10:45:14.368+00:00"
+  },
+  "remaining_nodes": 0,
+  "ships": 5
+}

@@ -11,6 +11,10 @@ SPINES = ("spine1", "spine2")
 
 def build():
     dc = Fabric("ogdc", "10.252.0.0/24")
+    return add_dc(dc)
+
+
+def add_dc(dc):
     for spine in SPINES:
         dc.router(spine, 65200)
     for i, leaf in enumerate(LEAVES, 1):

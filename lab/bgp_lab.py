@@ -20,6 +20,7 @@ class Fabric:
         self.ports = defaultdict(list)
         self.clients = {}
         self.asn = {}
+        self.roles = {}
         self.sessions = defaultdict(list)
         self.links = []
         self.origins = {}
@@ -37,6 +38,7 @@ class Fabric:
         if name in self.asn:
             raise ValueError("duplicate node")
         self.asn[name] = asn
+        self.roles[name] = "bgp"
         self.ids[name] = f"10.255.1.{len(self.asn)}"
         if lan:
             self.origins[name] = lan
@@ -44,8 +46,8 @@ class Fabric:
             self.clients[name] = str(net[10])
             self.wire(name, name+"-pc", f"{net[1]}/24", f"{net[10]}/24")
 
-    def connect(self, a, b, exports_a, exports_b, prefer_a=None):
-        subnet = next(self.subnets)
+    def connect(self, a, b, exports_a, exports_b, prefer_a=None, subnet=None):
+        subnet = next(self.subnets) if subnet is None else ip_network(subnet)
         left, right = self.wire(a, b, f"{subnet[0]}/31", f"{subnet[1]}/31")
         self.sessions[a].append((right, exports_b, exports_a, prefer_a))
         self.sessions[b].append((left, exports_a, exports_b, None))
@@ -94,15 +96,14 @@ class Fabric:
         shutil.copyfile(ROOT/"lab/boot.sh", self.work/"boot.sh")
         nodes = {}
         for n, ports in self.ports.items():
-            is_router = n in self.asn
-            env = {"PORT_COUNT": str(len(ports)), "ROLE": "bgp" if is_router else "pc"}
+            is_router = n in self.roles
+            env = {"PORT_COUNT": str(len(ports)), "ROLE": self.roles.get(n, "pc")}
             binds = ["./boot.sh:/og-boot.sh:ro"]
             if is_router:
                 (self.work/(n+".conf")).write_text(self.config(n))
                 binds += [f"./{n}.conf:/og-frr.conf:ro"]
             else:
-                parent = n.removesuffix("-pc")
-                env.update(ADDRESS=ports[0].cidr, GATEWAY=self.ports[parent][0].ip)
+                env.update(ADDRESS=ports[0].cidr, GATEWAY=str(ip_interface(ports[0].cidr).network[1]))
             nodes[n] = {"env": env, "binds": binds,
                         "labels": {"oceangrid.owner": self.owner.read_text().strip()},
                         "sysctls": {"net.ipv4.ip_forward": "1" if is_router else "0"}}

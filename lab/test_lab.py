@@ -3,6 +3,36 @@ from unittest import TestCase
 from unittest.mock import patch
 import incident
 import model
+from fleet import Fleet, budget, memory_mib
+
+
+class FleetTests(TestCase):
+    def test_all_profiles(self):
+        for count in range(1, 6):
+            for dc in (False, True):
+                with self.subTest(count=count, dc=dc):
+                    f = Fleet(count, dc)
+                    self.assertEqual(len(f.ports), 3*count+5+6*dc)
+                    self.assertEqual(len(f.links), 4*(count+1)+8*dc)
+                    self.assertEqual(len(f.ids), len(set(f.ids.values())))
+                    for s in f.ships:
+                        self.assertEqual(len(f.sessions[s]), 2)
+                        for peer, imports, exports, _ in f.sessions[s]:
+                            self.assertEqual(exports, [f.origins[s]])
+                            self.assertIn(f.origins["hq"], imports)
+                            self.assertFalse(set(imports) & {f.origins[t] for t in f.ships})
+                            self.assertIn(f"neighbor {peer.ip} route-map", f.config(s))
+
+    def test_size_and_resource_gates(self):
+        for n in (0, 6):
+            with self.assertRaises(ValueError):
+                Fleet(n)
+        for mem, disk in ((4031, 9999), (8192, 2047)):
+            with self.assertRaises(RuntimeError):
+                budget(26, mem, disk)
+        self.assertEqual(budget(26, 4032, 2048)["nodes"], 26)
+        self.assertEqual(memory_mib("512KiB / 7GiB"), 0.5)
+        self.assertEqual(memory_mib("1GiB / 7GiB"), 1024)
 
 
 class ModelTests(TestCase):
