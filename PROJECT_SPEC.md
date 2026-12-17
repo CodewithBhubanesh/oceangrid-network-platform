@@ -30,3 +30,6 @@ Intelligent Maritime Network Automation and Reliability Platform. Build a reprod
 | 14 | Integration, resource optimization, reliability, secure defaults and quality review | Repeat clean regression, measure overhead and document limitations |
 | 15 | GitHub, CI/CD, setup, diagrams, professional docs and genuine screenshots | Publish only after permission. Verify clean checkout on a local runner first |
 | 16 | 100 networking questions, 50 project questions, 25 practical exercises, 20 design questions, 10 demos and 30-day Hinglish roadmap | Check counts and reference tested project behavior |
+
+## Four-day release scope
+P0 requires reproducible start and stop, FRR/Containerlab, OSPF and BGP, verified dual WAN recovery, segmentation, Python automation, monitoring, a working dashboard, genuine evidence and professional README and local history. P1 retains ECMP, DC, generated fleet, backups, rollback, incidents, Ansible, dashboards and CI. P2 defers optional EVPN, language models, cloud expansion, extended learning, visual effects and enterprise integrations. The full roadmap above remains authoritative for long-term scope.

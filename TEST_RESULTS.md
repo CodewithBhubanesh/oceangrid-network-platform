@@ -36,3 +36,6 @@ With tags, both FIBs were observed on B after 1075.8 ms and A after 2161.3 ms. E
 ## Pause checkpoint · 17 December 2026
 
 Last verified run is [fleet-5.json](evidence/fleet-5.json) at commit 5f79d32, with remaining_nodes = 0. At pause Windows reported the Ubuntu WSL2 distribution stopped. No incident was left active. The eight existing evidence files were retained. Prometheus, Alertmanager and Grafana image pulls completed. No phase 8 syntax, integration, telemetry, alert or dashboard test has been executed. The seven draft files are explicitly unverified. No new lab tests were run during the checkpoint.
+
+## Recovery at 5925e3f
+Rechecked the eight tracked JSON records including the six-node ECMP record. Topology files described 8, 6 and 26 isolated nodes. Eight unit tests passed. promtool accepted the scrape config and all three rules. amtool accepted the local receiver. Dashboard JSON parsed. Syntax checks alone do not demonstrate runtime behavior.

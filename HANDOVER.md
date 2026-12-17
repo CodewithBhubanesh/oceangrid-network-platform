@@ -1,12 +1,44 @@
-# OceanGrid handover · 17 December 2026
+# OceanGrid · portable handover
 
-**Paused at the user's request.** Branch `codex/oceangrid-core`. Last verified implementation commit `5f79d32`. The subsequent pause commit preserves the seven unfinished files under monitor/ and the recovery notes. Nothing was published. Keep GitHub sign-in deferred.
+OceanGrid is an intelligent maritime network automation and reliability portfolio for network engineering roles at Google, automation teams and cruise IT management. The maritime setting is fictional. Evidence comes from Linux network namespaces. No prior chat, account or GitHub login is needed.
 
-## Runtime at pause
+## Delivery contract
 
-At 16:17 IST, Windows reported Ubuntu-24.04 **Stopped** on WSL2. The project's only Docker Engine is inside that distribution. **Zero OceanGrid containers running**. The last enterprise run restored the failed link, removed its lab, and recorded remaining_nodes = 0. The earlier lightweight and DC runs were also removed. No monitoring stack was launched. No live fault needs repair.
+Ship a repeatable local demo within four days of the recovery request. P0 is working routing, redundancy, isolation, Python automation, telemetry, a functional dashboard, evidence and documented lifecycle. P1 includes data centre, fleet, Ansible, rollback, incident handling and CI. Preserve the full phase 0–16 scope in PROJECT_SPEC.md. Long-term work includes telemetry history, FastAPI, PostgreSQL, WebSockets, RBAC, explainable incident correlation, React/TypeScript/Tailwind UI, support operations, disaster recovery, Windows integration, offline Google Cloud Terraform, quality gates, publication and interview materials. Defer optional EVPN, AI, effects, enterprise integration and learning content.
 
-All eight JSON records in evidence/ are tracked. Ignored .run/ remains on disk with generated topology and configs, owner records, the cached Alpine package, inventory and six local FRR backup files. Those local files are deliberately excluded from Git. Do not delete them as part of recovery.
+## Environment and layout
+
+Windows 11 Home x64, Ryzen 7 7840HS, 16 GB RAM, WSL2 Ubuntu 24.04.5 with systemd. About 7.4 GiB available to the VM in total. No GPU requirement. Use one lab at a time. Zero purchases, no public endpoints, cloud applies, credential files or remote pushes. Use local Docker Engine 29.10.2 (Compose 5.8.1), Containerlab 0.83.0 and the FRR 10.7.1 image pinned by digest in lab/model.py. Native Linux Docker, no Desktop integration for this distro. The account needs effective docker and clab_admins membership, which are root-equivalent. Never use untrusted containers. No changes to unrelated networks or files.
+
+Run from the Git root in Ubuntu. Use system Python 3.12, PyYAML 6.0.1 and Jinja2 3.1.2. The optional change drill uses Ansible Core 2.21.7 from PATH or ~/.venvs/oceangrid/bin. A new machine needs these dependencies, Linux veth, VRF, 802.1Q, clsact, flower and TBF support. Use the FRR pull command in README.md on an empty image cache. The tagged lab fetches a pinned signed Alpine dnsmasq package if needed. Do not reinstall a working environment.
+
+- lab/model.py, boot.sh and og.py generate and manage the lightweight network. check.py and incident.py collect real FIB, BGP, OSPF and ICMP observations. zones.sh and segments.py implement and test policy.
+- lab/automation.py and automation/ hold inventory generation, Jinja2 and Ansible. lab/bgp_lab.py, fabric.py and fleet.py implement the other profiles.
+- monitor/ holds the telemetry stack. evidence/ holds tracked JSON. .run/ is disposable generated state only after teardown. It contains ownership markers and ignored backups. Do not commit it.
+- Root Markdown files are the recovery record. ARCHITECTURE.md documents addressing and topology. TEST_RESULTS.md identifies evidence and limitations.
+
+## Packet path and operating commands
+
+Ship IT 10.1.50.0/24 → OSPF access and edge → eBGP WAN A (AS65101, preference 200) or B (AS65102, 100) → HQ edge and OSPF access → 10.100.50.0/24. Bidirectional allowlists restrict advertisements. Explicit veth links, no default management network. Cutting ship-edge eth2 must move both FIBs to B, then restore A. Tagged access uses four local VRFs plus IT, with IPv6 gateways, IT DHCP/DNS and passenger shaping. Enterprise connects up to five ships and a two-leaf/two-spine DC using IT LANs only.
+
+```bash
+# Choose one complete workflow, one at a time
+bash lab/demo.sh
+bash lab/demo.sh --segmented
+python3 lab/fabric.py
+python3 lab/fleet.py --ships 5 --enterprise
+# Manual inspection and change rehearsal in a persistent Ubuntu shell
+python3 lab/og.py up --segmented
+python3 lab/check.py
+python3 lab/automation.py
+python3 lab/og.py down
+```
+
+WSL idle exit can remove veth links. Never trust container state alone. Run og.py status first. After a forced stop restore A with python3 lab/og.py restore if live, then use down and a fresh up. For DC use python3 lab/fabric.py --down. For fleet use the identical ship count/profile and --mode down. Never prune Docker. Prior failures included missing links after WSL idle, premature ping before convergence, and local IPv4 gateway leakage. Restart policy no, readiness checks and ingress ACLs addressed those. No claim of physical satellite performance or intersite IPv6.
+
+## Recovery point
+
+Branch codex/oceangrid-core. Initial checkpoint 5925e3f, last pre-interruption fleet code 5f79d32. Use git log -1 for the latest checkpoint. At recovery the tree was clean, no project containers were active, all eight evidence files parsed and the topology sizes matched. No unfinished files were discarded. GitHub deferred.
 
 ## Verified work
 
@@ -24,7 +56,7 @@ See TEST_RESULTS.md for measured values and known test limitations. Enterprise c
 
 ## Phase 8 work in progress
 
-The following images were pulled into local Docker storage. No monitoring service has been tested.
+The following images were pulled into local Docker storage. The three monitoring images are present locally.
 
 | Image | Observed repository digest |
 |---|---|
@@ -32,13 +64,11 @@ The following images were pulled into local Docker storage. No monitoring servic
 | prom/alertmanager:v0.35.1 | sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36 |
 | grafana/grafana:13.4.0 | sha256:0dcf4655bb133fe9f477dadc16c89b28d3da234b4598221ea693c391ac0d68b2 |
 
-Unverified files are monitor/prometheus.yml, monitor/rules.yml, monitor/alertmanager.yml, monitor/exporter.py, monitor/dashboards/ship.json, monitor/provisioning/dashboards/ocean.yml and monitor/provisioning/datasources/ocean.yml.
+Recovery checks passed for all eight unit tests, Prometheus config and three rules, Alertmanager config and dashboard JSON syntax. Live sampling, stack startup and dashboard verification remain pending. monitor/exporter.py currently reads /samples/metrics only.
 
-**Blocker for live metrics:** the exporter only serves /samples/metrics on loopback port 9112. No collector writes that file and no lifecycle runner starts the services. Prometheus, Grafana and Alertmanager are configured to use loopback. They need a shared isolated network namespace. No credentials, public ports, external alert delivery, host networking or Docker socket mounts are required. No unresolved routing failure. Phases 9–16 have not started.
+## Exact next commands for recovery
 
-## Exact next commands after authorization to resume
-
-Use the Ubuntu WSL terminal in the Git root. Keep it open through any live run. These are pending checks, not results.
+Use the Ubuntu WSL terminal in the Git root. Keep it open through any live run. Use these checks to confirm current state.
 
 ```bash
 git status --short --branch

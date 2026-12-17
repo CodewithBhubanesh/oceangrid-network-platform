@@ -7,3 +7,4 @@
 - Phase 5. Python-generated address inventory, local Ansible preflight, running backups, Jinja2 policy change, live drift verification and scoped rollback.
 - Phase 6. Standalone leaf-spine eBGP, kernel ECMP and a six-node cut/restore/cleanup regression.
 - Phase 7. Added one-to-five ship generation, optional attached DC, resource gates and a live 26-node regression with scoped memory accounting.
+- Recovery. Audited Git, eight evidence records, stopped labs and seven phase 8 drafts. Added portable handover and a four-day delivery plan.

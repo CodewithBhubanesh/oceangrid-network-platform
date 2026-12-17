@@ -34,3 +34,6 @@ Two spines share AS 65200. Leaves 1 and 2 use AS 65201 and 65202 and originate 1
 ## Fleet allocation
 
 Ship i takes offset 16 × (i−1) and HQ takes 2. Access /31s start at 10.253.0.offset. A and B point-to-point links use 10.254.0.offset and offset + 4. All sites have an OSPF access router, endpoint and a dual-connected edge. Each provider only accepts the five specific client prefixes from their respective ship sessions. HQ originates its own LAN and relays the two DC prefixes. Ships see no other ships. For the enterprise mode, HQ peers with both DC leaves on 10.252.0.8/31 and 10.252.0.10/31. Exact allowlists prevent transit between leaves via HQ. A single DC-to-HQ link per leaf remains a failure domain.
+
+## Monitoring boundary
+A host sampler may read only owned lab nodes. A separate shared loopback namespace carries the exporter, Prometheus, Grafana and Alertmanager. No Docker socket in monitoring containers. Expose only read-only results to the operator.

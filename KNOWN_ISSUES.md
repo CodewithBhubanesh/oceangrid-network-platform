@@ -10,3 +10,5 @@ IPv6 is local to each test VLAN. The intersite dynamic path and IT lease service
 The change drill is scoped to one known policy and an in-memory FRR change. It does not automatically replay arbitrary backups or repair arbitrary drift. Unrelated changes cause the final digest check to fail.
 
 The enterprise test models IT-only clients. It checks every ship's full route set, plus an intership ping ring, not an all-pairs ICMP matrix. The preflight uses Linux available memory and disk, not underlying Windows free disk or a hard workload reservation.
+
+Recovery found no metrics producer or orchestration behind the monitoring drafts. Config syntax passed. Runtime and incident delivery still require a live test.
