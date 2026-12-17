@@ -14,3 +14,5 @@
 Start with HANDOVER.md and NEXT_SESSION.md. Use TEST_RESULTS.md for evidence and KNOWN_ISSUES.md for limitations.
 
 Next connect the existing operator view to stored incidents without losing offline replay. Local-only API. PostgreSQL, WebSockets and multi-user permissions remain future scope. No active blocker.
+
+Day 3 in progress. Per-device BGP, OSPF and container observations passed the API drill. React console under construction.

@@ -1,0 +1,477 @@
+{
+  "after_shutdown": "offline",
+  "completed": "2026-12-17T15:45:59.479+00:00",
+  "fastapi": "0.168.1",
+  "fault": {
+    "http_ready": 503,
+    "primary_incidents": [
+      {
+        "id": 2,
+        "name": "PrimaryWanLost",
+        "opened": 1797522335.8338716,
+        "opened_provider": "wan-b",
+        "resolved": null,
+        "resolved_provider": null,
+        "run_id": 3,
+        "state": "open"
+      }
+    ],
+    "sample": {
+      "alerts": [
+        "PrimaryWanLost"
+      ],
+      "bgp": {
+        "hq-edge": {
+          "10.254.0.3": "Established",
+          "10.254.0.7": "Established"
+        },
+        "ship-edge": {
+          "10.254.0.1": "Active",
+          "10.254.0.5": "Established"
+        },
+        "wan-a": {
+          "10.254.0.0": "Active",
+          "10.254.0.2": "Established"
+        },
+        "wan-b": {
+          "10.254.0.4": "Established",
+          "10.254.0.6": "Established"
+        }
+      },
+      "checks": {
+        "access_ospf": true,
+        "alertmanager": true,
+        "all_bgp": false,
+        "grafana": true,
+        "hq_ospf": true,
+        "prometheus_matches_fib": true,
+        "ship_ospf": true,
+        "wan-a_bgp": false,
+        "wan-b_bgp": true
+      },
+      "containers": {
+        "hq-edge": "running",
+        "hq-lan": "running",
+        "hq-pc": "running",
+        "ship-edge": "running",
+        "ship-lan": "running",
+        "ship-pc": "running",
+        "wan-a": "running",
+        "wan-b": "running"
+      },
+      "health": "degraded",
+      "measured": 1797522334.295,
+      "metrics": {
+        "og_bgp_established{provider=\"wan-a\"}": 0,
+        "og_bgp_established{provider=\"wan-b\"}": 1,
+        "og_jitter_ms": 0.033,
+        "og_loss_percent": 0,
+        "og_probe_success": 1,
+        "og_provider_in_use{provider=\"wan-a\"}": 0,
+        "og_provider_in_use{provider=\"wan-b\"}": 1,
+        "og_rtt_ms": 0.2008,
+        "og_sample_timestamp_seconds": 1797522334.295,
+        "og_wan_rx_bytes_total{provider=\"wan-a\"}": 6074,
+        "og_wan_rx_bytes_total{provider=\"wan-b\"}": 5053,
+        "og_wan_tx_bytes_total{provider=\"wan-a\"}": 7456,
+        "og_wan_tx_bytes_total{provider=\"wan-b\"}": 6890
+      },
+      "observed": 1797522335.8338716,
+      "ospf": {
+        "hq-edge": {
+          "neighbor": "10.255.0.5",
+          "route": {
+            "dev": "eth1",
+            "dst": "10.100.50.0/24",
+            "gateway": "10.253.0.3",
+            "protocol": "ospf"
+          },
+          "state": "Full/-"
+        },
+        "hq-lan": {
+          "neighbor": "10.255.0.6",
+          "route": {
+            "dev": "eth2",
+            "dst": "10.1.50.0/24",
+            "gateway": "10.253.0.2",
+            "protocol": "ospf"
+          },
+          "state": "Full/-"
+        },
+        "ship-edge": {
+          "neighbor": "10.255.0.2",
+          "route": {
+            "dev": "eth1",
+            "dst": "10.1.50.0/24",
+            "gateway": "10.253.0.1",
+            "protocol": "ospf"
+          },
+          "state": "Full/-"
+        },
+        "ship-lan": {
+          "neighbor": "10.255.0.3",
+          "route": {
+            "dev": "eth2",
+            "dst": "10.100.50.0/24",
+            "gateway": "10.253.0.0",
+            "protocol": "ospf"
+          },
+          "state": "Full/-"
+        }
+      },
+      "prometheus_providers": [
+        "wan-b"
+      ],
+      "provider": "wan-b"
+    }
+  },
+  "healthy": {
+    "http_ready": 200,
+    "primary_incidents": [],
+    "sample": {
+      "alerts": [],
+      "bgp": {
+        "hq-edge": {
+          "10.254.0.3": "Established",
+          "10.254.0.7": "Established"
+        },
+        "ship-edge": {
+          "10.254.0.1": "Established",
+          "10.254.0.5": "Established"
+        },
+        "wan-a": {
+          "10.254.0.0": "Established",
+          "10.254.0.2": "Established"
+        },
+        "wan-b": {
+          "10.254.0.4": "Established",
+          "10.254.0.6": "Established"
+        }
+      },
+      "checks": {
+        "access_ospf": true,
+        "alertmanager": true,
+        "all_bgp": true,
+        "grafana": true,
+        "hq_ospf": true,
+        "prometheus_matches_fib": true,
+        "ship_ospf": true,
+        "wan-a_bgp": true,
+        "wan-b_bgp": true
+      },
+      "containers": {
+        "hq-edge": "running",
+        "hq-lan": "running",
+        "hq-pc": "running",
+        "ship-edge": "running",
+        "ship-lan": "running",
+        "ship-pc": "running",
+        "wan-a": "running",
+        "wan-b": "running"
+      },
+      "health": "healthy",
+      "measured": 1797522326.134,
+      "metrics": {
+        "og_bgp_established{provider=\"wan-a\"}": 1,
+        "og_bgp_established{provider=\"wan-b\"}": 1,
+        "og_jitter_ms": 0.183,
+        "og_loss_percent": 0,
+        "og_probe_success": 1,
+        "og_provider_in_use{provider=\"wan-a\"}": 1,
+        "og_provider_in_use{provider=\"wan-b\"}": 0,
+        "og_rtt_ms": 0.304,
+        "og_sample_timestamp_seconds": 1797522326.134,
+        "og_wan_rx_bytes_total{provider=\"wan-a\"}": 5342,
+        "og_wan_rx_bytes_total{provider=\"wan-b\"}": 3630,
+        "og_wan_tx_bytes_total{provider=\"wan-a\"}": 6460,
+        "og_wan_tx_bytes_total{provider=\"wan-b\"}": 4943
+      },
+      "observed": 1797522327.61517,
+      "ospf": {
+        "hq-edge": {
+          "neighbor": "10.255.0.5",
+          "route": {
+            "dev": "eth1",
+            "dst": "10.100.50.0/24",
+            "gateway": "10.253.0.3",
+            "protocol": "ospf"
+          },
+          "state": "Full/-"
+        },
+        "hq-lan": {
+          "neighbor": "10.255.0.6",
+          "route": {
+            "dev": "eth2",
+            "dst": "10.1.50.0/24",
+            "gateway": "10.253.0.2",
+            "protocol": "ospf"
+          },
+          "state": "Full/-"
+        },
+        "ship-edge": {
+          "neighbor": "10.255.0.2",
+          "route": {
+            "dev": "eth1",
+            "dst": "10.1.50.0/24",
+            "gateway": "10.253.0.1",
+            "protocol": "ospf"
+          },
+          "state": "Full/-"
+        },
+        "ship-lan": {
+          "neighbor": "10.255.0.3",
+          "route": {
+            "dev": "eth2",
+            "dst": "10.100.50.0/24",
+            "gateway": "10.253.0.0",
+            "protocol": "ospf"
+          },
+          "state": "Full/-"
+        }
+      },
+      "prometheus_providers": [
+        "wan-a"
+      ],
+      "provider": "wan-a"
+    }
+  },
+  "recovery": {
+    "http_ready": 200,
+    "primary_incidents": [
+      {
+        "id": 2,
+        "name": "PrimaryWanLost",
+        "opened": 1797522335.8338716,
+        "opened_provider": "wan-b",
+        "resolved": 1797522341.8395147,
+        "resolved_provider": "wan-b",
+        "run_id": 3,
+        "state": "resolved"
+      }
+    ],
+    "sample": {
+      "alerts": [],
+      "bgp": {
+        "hq-edge": {
+          "10.254.0.3": "Established",
+          "10.254.0.7": "Established"
+        },
+        "ship-edge": {
+          "10.254.0.1": "Established",
+          "10.254.0.5": "Established"
+        },
+        "wan-a": {
+          "10.254.0.0": "Established",
+          "10.254.0.2": "Established"
+        },
+        "wan-b": {
+          "10.254.0.4": "Established",
+          "10.254.0.6": "Established"
+        }
+      },
+      "checks": {
+        "access_ospf": true,
+        "alertmanager": true,
+        "all_bgp": true,
+        "grafana": true,
+        "hq_ospf": true,
+        "prometheus_matches_fib": true,
+        "ship_ospf": true,
+        "wan-a_bgp": true,
+        "wan-b_bgp": true
+      },
+      "containers": {
+        "hq-edge": "running",
+        "hq-lan": "running",
+        "hq-pc": "running",
+        "ship-edge": "running",
+        "ship-lan": "running",
+        "ship-pc": "running",
+        "wan-a": "running",
+        "wan-b": "running"
+      },
+      "health": "healthy",
+      "measured": 1797522347.685,
+      "metrics": {
+        "og_bgp_established{provider=\"wan-a\"}": 1,
+        "og_bgp_established{provider=\"wan-b\"}": 1,
+        "og_jitter_ms": 0.0695,
+        "og_loss_percent": 0,
+        "og_probe_success": 1,
+        "og_provider_in_use{provider=\"wan-a\"}": 1,
+        "og_provider_in_use{provider=\"wan-b\"}": 0,
+        "og_rtt_ms": 0.163,
+        "og_sample_timestamp_seconds": 1797522347.685,
+        "og_wan_rx_bytes_total{provider=\"wan-a\"}": 9820,
+        "og_wan_rx_bytes_total{provider=\"wan-b\"}": 7726,
+        "og_wan_tx_bytes_total{provider=\"wan-a\"}": 11355,
+        "og_wan_tx_bytes_total{provider=\"wan-b\"}": 10491
+      },
+      "observed": 1797522349.0731857,
+      "ospf": {
+        "hq-edge": {
+          "neighbor": "10.255.0.5",
+          "route": {
+            "dev": "eth1",
+            "dst": "10.100.50.0/24",
+            "gateway": "10.253.0.3",
+            "protocol": "ospf"
+          },
+          "state": "Full/-"
+        },
+        "hq-lan": {
+          "neighbor": "10.255.0.6",
+          "route": {
+            "dev": "eth2",
+            "dst": "10.1.50.0/24",
+            "gateway": "10.253.0.2",
+            "protocol": "ospf"
+          },
+          "state": "Full/-"
+        },
+        "ship-edge": {
+          "neighbor": "10.255.0.2",
+          "route": {
+            "dev": "eth1",
+            "dst": "10.1.50.0/24",
+            "gateway": "10.253.0.1",
+            "protocol": "ospf"
+          },
+          "state": "Full/-"
+        },
+        "ship-lan": {
+          "neighbor": "10.255.0.3",
+          "route": {
+            "dev": "eth2",
+            "dst": "10.100.50.0/24",
+            "gateway": "10.253.0.0",
+            "protocol": "ospf"
+          },
+          "state": "Full/-"
+        }
+      },
+      "prometheus_providers": [
+        "wan-a"
+      ],
+      "provider": "wan-a"
+    }
+  },
+  "remaining_containers": 0,
+  "restart_history_verified": true,
+  "run": {
+    "ended": 1797522357.8355212,
+    "id": 3,
+    "metadata": {
+      "config_sha256": {
+        "hq-edge": "2f0231c3ad7277c4d7ca45bc286a65d91dfbea88f56108836d9dc2252d1516c8",
+        "hq-lan": "1a5e41bce2eaa48e572d6df1bb9d56f656897a3e7eea2b56fa77353ce074924b",
+        "ship-edge": "139d4573b08cd0f29930446cc7ed82f90a16e7017f7a9f46e02b28353f793bb1",
+        "ship-lan": "a1c0f84018a973e17f3bbd32c34c1463e17e1e767e52be3c4947d8080265c636",
+        "wan-a": "2f5e1cb6bd9d8a3419044c146da41e607415c570147451959180a11cda58c834",
+        "wan-b": "fd0453eb14b69413dc7ed558f2c9c00041c33c55d5d2cde2648be6acb56835bb"
+      },
+      "devices": {
+        "hq-edge": {
+          "asn": 65000,
+          "ports": {
+            "eth1": "10.253.0.2/31",
+            "eth2": "10.254.0.2/31",
+            "eth3": "10.254.0.6/31"
+          },
+          "role": "edge",
+          "router_id": "10.255.0.6",
+          "target": "clab-oglite-hq-edge"
+        },
+        "hq-lan": {
+          "asn": null,
+          "ports": {
+            "eth1": "10.100.50.1/24",
+            "eth2": "10.253.0.3/31"
+          },
+          "role": "lan",
+          "router_id": "10.255.0.5",
+          "target": "clab-oglite-hq-lan"
+        },
+        "hq-pc": {
+          "asn": null,
+          "ports": {
+            "eth1": "10.100.50.10/24"
+          },
+          "role": "pc",
+          "router_id": null,
+          "target": "clab-oglite-hq-pc"
+        },
+        "ship-edge": {
+          "asn": 65001,
+          "ports": {
+            "eth1": "10.253.0.0/31",
+            "eth2": "10.254.0.0/31",
+            "eth3": "10.254.0.4/31"
+          },
+          "role": "edge",
+          "router_id": "10.255.0.3",
+          "target": "clab-oglite-ship-edge"
+        },
+        "ship-lan": {
+          "asn": null,
+          "ports": {
+            "eth1": "10.1.50.1/24",
+            "eth2": "10.253.0.1/31"
+          },
+          "role": "lan",
+          "router_id": "10.255.0.2",
+          "target": "clab-oglite-ship-lan"
+        },
+        "ship-pc": {
+          "asn": null,
+          "ports": {
+            "eth1": "10.1.50.10/24"
+          },
+          "role": "pc",
+          "router_id": null,
+          "target": "clab-oglite-ship-pc"
+        },
+        "wan-a": {
+          "asn": 65101,
+          "ports": {
+            "eth1": "10.254.0.1/31",
+            "eth2": "10.254.0.3/31"
+          },
+          "role": "provider",
+          "router_id": "10.255.0.7",
+          "target": "clab-oglite-wan-a"
+        },
+        "wan-b": {
+          "asn": 65102,
+          "ports": {
+            "eth1": "10.254.0.5/31",
+            "eth2": "10.254.0.7/31"
+          },
+          "role": "provider",
+          "router_id": "10.255.0.8",
+          "target": "clab-oglite-wan-b"
+        }
+      },
+      "grafana": {
+        "panels": 8,
+        "probe_via_datasource": 1,
+        "uid": "og-wan",
+        "version": "13.4.0"
+      },
+      "profile": "lite",
+      "runtime": {
+        "containerlab": "0.83.0",
+        "docker": "29.10.2",
+        "frr": "10.7.1_git",
+        "image": "quay.io/frrouting/frr:10.7.1@sha256:e995beaa50fdc9edb35eadcfefa29b7f062cc06f2b812613789b68fa541554d2",
+        "utc": "2026-12-17T15:45:16.907+00:00"
+      }
+    },
+    "mode": "drill",
+    "started": 1797522324.391113,
+    "state": "complete"
+  },
+  "samples_recorded": 6,
+  "started": "2026-12-17T15:44:55.970+00:00",
+  "uvicorn": "0.58.0"
+}

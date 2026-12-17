@@ -94,3 +94,7 @@ Six Day 1 JSON files tracked across a8c1089 and f57b74f. Docker inventory includ
 ## Day 2 · separate service processes
 
 [Watch run](evidence/day2-watch.json) used the actual 127.0.0.1:8766 backend and a separate collector. With no live run, readiness returned 503. Two healthy WAN A samples were available across HTTP, with readiness 200. SIGINT stopped collection, removed all lab containers, preserved the earlier incident and returned readiness to 503. The API then stopped. Three HTTP contract tests covered empty history, method and Host restrictions, limits, run selection, stale and stopped samples. Together with 23 lab tests, 26 passed locally. Hosted CI has not run.
+
+## Day 3 · device routing
+
+[Live API drill](evidence/day3-api.json) checked all eight containers, four routers with BGP and four with OSPF. Verified primary → standby → primary, incident persistence, server restart and teardown.

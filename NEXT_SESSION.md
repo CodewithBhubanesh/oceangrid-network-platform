@@ -22,3 +22,5 @@ PYTHONPATH=lab "$api" -m unittest discover -s tests -p 'test_*.py'
 ```
 
 Start with http://127.0.0.1:8766/api/incidents to inspect stored history. Use HANDOVER.md for a live run. Do not replay a link cut merely to read history.
+
+Day 3 update. Device-level collector checks verified. Continue with the React console and browser acceptance.

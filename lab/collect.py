@@ -1,5 +1,6 @@
 """Run a disposable monitored network. Only --drill deliberately cuts a link."""
 import argparse
+import json
 import signal
 import subprocess
 import time
@@ -8,9 +9,9 @@ from automation import checksums, devices, ROUTERS, running
 from check import expect, metadata, ospf, parallel, snapshot, wait_for, wiring
 from history import History
 from incident import CUT, interrupt
-from model import NODES, PROVIDERS
+from model import AS, NODES, PROVIDERS
 from monitor import managed, monitors, sample
-from og import inventory, on, require_lab
+from og import inventory, on, require_lab, vty
 
 
 def describe(stack):
@@ -38,8 +39,14 @@ def classify(metrics, provider, checks, alerts):
     return "healthy"
 
 
+def routing(node):
+    peers = json.loads(vty(node, "show bgp ipv4 unicast summary json"))["peers"]
+    return {ip: entry["state"] for ip, entry in peers.items()}
+
+
 def collect(stack):
-    require_lab()
+    nodes = inventory()
+    expect(nodes == dict.fromkeys(NODES, "running"), "expected all eight owned nodes")
     metrics = sample()
     selected = [w for w in PROVIDERS if metrics['og_provider_in_use{provider="'+w+'"}']]
     provider = selected[0] if len(selected) == 1 else None
@@ -49,6 +56,8 @@ def collect(stack):
         "prometheus": stack.providers,
         "grafana": lambda: stack.get(3000, "/api/health")["database"],
         "alerts": stack.alerts,
+        **{n: (lambda n=n: ospf(n)) for n in ("ship-lan", "hq-lan")},
+        **{n+"-bgp": (lambda n=n: routing(n)) for n in AS},
     }
     results = parallel(queries, lambda key: read_optional(queries[key]))
     alerts = results["alerts"]
@@ -57,7 +66,14 @@ def collect(stack):
               "ship_ospf": bool(results["ship-edge"]), "hq_ospf": bool(results["hq-edge"])}
     for w in PROVIDERS:
         checks[w+"_bgp"] = bool(metrics['og_bgp_established{provider="'+w+'"}'])
+    bgp = {n: results[n+"-bgp"] for n in AS}
+    adj = {n: results[n] for n in NODES if n.endswith(("-edge", "-lan"))}
+    checks["all_bgp"] = all(peers and len(peers) == 2 and
+                            all(state == "Established" for state in peers.values())
+                            for peers in bgp.values())
+    checks["access_ospf"] = all(adj.values())
     return {"measured": metrics["og_sample_timestamp_seconds"], "observed": time.time(),
+            "containers": nodes, "bgp": bgp, "ospf": adj,
             "metrics": metrics, "provider": provider, "alerts": alerts, "checks": checks,
             "prometheus_providers": results["prometheus"],
             "health": classify(metrics, provider, checks, alerts)}

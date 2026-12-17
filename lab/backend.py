@@ -1,22 +1,34 @@
 """Read-only loopback API. All Docker operations stay in a separate collector."""
 import argparse
+from pathlib import Path
 
 from fastapi import FastAPI, Query
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 import uvicorn
 
 from history import History
 
+CONSOLE = Path(__file__).resolve().parents[1]/"frontend"/"dist"
+
 
 def create_app(history):
     api = FastAPI(title="OceanGrid network status", version="1.0", docs_url=None, redoc_url=None)
     api.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
+    if (CONSOLE/"index.html").is_file() and (CONSOLE/"assets").is_dir():
+        api.mount("/assets", StaticFiles(directory=CONSOLE/"assets"), name="assets")
+
+        @api.get("/", include_in_schema=False)
+        def console():
+            return FileResponse(CONSOLE/"index.html")
 
     @api.middleware("http")
     async def no_cache(request, call_next):
         response = await call_next(request)
-        response.headers["Cache-Control"] = "no-store"
+        response.headers["Cache-Control"] = ("public, max-age=31536000, immutable"
+                                             if request.url.path.startswith("/assets/")
+                                             and response.status_code == 200 else "no-store")
         return response
 
     @api.get("/healthz")
