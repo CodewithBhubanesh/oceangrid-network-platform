@@ -10,7 +10,7 @@ Ship a repeatable local demo within four days of the recovery request. P0 is wor
 
 Windows 11 Home x64, Ryzen 7 7840HS, 16 GB RAM, WSL2 Ubuntu 24.04.5 with systemd. About 7.4 GiB available to the VM in total. No GPU requirement. Use one lab at a time. Zero purchases, no public endpoints, cloud applies, credential files or remote pushes. Use local Docker Engine 29.10.2 (Compose 5.8.1), Containerlab 0.83.0 and the FRR 10.7.1 image pinned by digest in lab/model.py. Native Linux Docker, no Desktop integration for this distro. The account needs effective docker and clab_admins membership, which are root-equivalent. Never use untrusted containers. No changes to unrelated networks or files.
 
-Run from the Git root in Ubuntu. Use system Python 3.12, PyYAML 6.0.1 and Jinja2 3.1.2. The optional change drill uses Ansible Core 2.21.7 from PATH or ~/.venvs/oceangrid/bin. A new machine needs these dependencies, Linux veth, VRF, 802.1Q, clsact, flower and TBF support. Use the FRR pull command in README.md on an empty image cache. The tagged lab fetches a pinned signed Alpine dnsmasq package if needed. Do not reinstall a working environment.
+Run from the Git root in Ubuntu. Use system Python 3.12, PyYAML 6.0.1 and Jinja2 3.1.2. The optional change drill uses Ansible Core 2.21.7 from PATH or ~/.venvs/oceangrid/bin. A new machine needs these dependencies, Linux veth, VRF, 802.1Q, clsact, flower and TBF support. Use the pinned image loop in README.md on an empty image cache. The tagged lab fetches a pinned signed Alpine dnsmasq package if needed. Do not reinstall a working environment.
 
 - lab/model.py, boot.sh and og.py generate and manage the lightweight network. check.py and incident.py collect real FIB, BGP, OSPF and ICMP observations. zones.sh and segments.py implement and test policy.
 - lab/automation.py and automation/ hold inventory generation, Jinja2 and Ansible. lab/bgp_lab.py, fabric.py and fleet.py implement the other profiles.
@@ -51,12 +51,16 @@ Branch codex/oceangrid-core. Initial checkpoint 5925e3f, last pre-interruption f
 | 3d97c0f | Ansible preflight, six backups, controlled Jinja2 preference drift and matching post-rollback hashes |
 | 55ccbfc | Independent six-node eBGP fabric, ECMP 2 → 1 → 2 and teardown |
 | 5f79d32 | One-to-five ship generator, memory/disk gates, five ships plus HQ and DC tested in 26 containers. Ship 5 alone changed WAN. All 300 positive and 30 negative probes matched expectations |
+| 0468ba7 | Recovery audit and account-independent release plan |
+| 54504e6 | New DC run, real WAN sampler, private metrics stack and alert verification |
+| c3d4a3c | Browser drill and portable dashboard |
+| 724ad71 | Tagged recovery evidence, 14 offline checks and local CI definition |
 
 See TEST_RESULTS.md for measured values and known test limitations. Enterprise clients currently use IT LANs only. The tagged access regression is separate.
 
-## Phase 8 work in progress
+## Monitoring and operator view
 
-The following images were pulled into local Docker storage. The three monitoring images are present locally.
+Pinned image references are in lab/monitor.py. The exporter reuses the FRR image.
 
 | Image | Observed repository digest |
 |---|---|
@@ -64,20 +68,40 @@ The following images were pulled into local Docker storage. The three monitoring
 | prom/alertmanager:v0.35.1 | sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36 |
 | grafana/grafana:13.4.0 | sha256:0dcf4655bb133fe9f477dadc16c89b28d3da234b4598221ea693c391ac0d68b2 |
 
-Recovery checks passed for all eight unit tests, Prometheus config and three rules, Alertmanager config and dashboard JSON syntax. Live sampling, stack startup and dashboard verification remain pending. monitor/exporter.py currently reads /samples/metrics only.
+The Ubuntu runner reads FRR, the kernel forwarding table, interface byte counters and five-packet probe windows. It atomically replaces .run/samples/metrics. The exporter serves that file inside an isolated network namespace shared with Prometheus, Alertmanager and Grafana. No external receiver. The host's read-only HTTP view exposes only the page and /api/state on loopback. Grafana is checked by API and a datasource query from inside the namespace. The live browser is a separate Python and HTML implementation.
 
-## Exact next commands for recovery
+## Resume from this checkout
 
-Use the Ubuntu WSL terminal in the Git root. Keep it open through any live run. Use these checks to confirm current state.
+Use the Ubuntu WSL terminal at the Git root. Keep it open. Inspect local changes before rerunning commands that replace evidence. Stop if a lab is in use or ownership is unclear.
 
 ```bash
 git status --short --branch
-git log -1 --oneline
+git log -5 --oneline
+docker info --format '{{.ServerVersion}}'
 docker ps -a --filter 'name=^/clab-og' --format '{{.Names}} {{.State}}'
+docker ps -a --filter 'label=org.oceangrid.component=wan-monitor' --format '{{.Names}} {{.State}}'
+python3 lab/og.py status
 python3 -m unittest discover -s lab -p 'test_*.py'
-docker run --rm --network none -v "$PWD/monitor:/config:ro" --entrypoint /bin/promtool prom/prometheus:v3.17.0 check config /config/prometheus.yml
-docker run --rm --network none -v "$PWD/monitor:/config:ro" --entrypoint /bin/amtool prom/alertmanager:v0.35.1 check-config /config/alertmanager.yml
-python3 -m json.tool monitor/dashboards/ship.json >/dev/null
 ```
 
-Next implement a host-side sampler in lab/monitor.py using existing ownership checks, real ping, FRR state, FIB selections and interface byte counters. Publish atomic samples to a dedicated runtime directory. Start the monitoring namespace with network mode none, join sidecars to that namespace only, and keep data ephemeral. Verify real Prometheus queries, Grafana datasource and dashboard, and a PrimaryWanLost alert firing and resolving in Alertmanager during a guarded cut. Record genuine evidence. Reuse lab/incident.py and tear down owned resources in finally. Until the runner exists, do not claim monitoring results.
+If images are missing on a prepared Linux host, use the following once. An installed and running Docker Engine and Containerlab with trusted local permissions are prerequisites.
+
+```bash
+PYTHONPATH=lab python3 -c 'from monitor import IMAGES; print(*IMAGES.values(), sep="\n")' |
+while read -r image; do
+  docker image inspect "$image" >/dev/null 2>&1 || docker pull "$image" || exit 1
+done
+```
+
+Open dashboard.html locally for an immediate recorded demo. For the live demo run `python3 lab/dashboard.py --live` and open http://127.0.0.1:8765/ while it starts. The drill automatically cuts and restores A. Wait for completion and container removal, then Ctrl+C stops the viewer. The latest browser run writes evidence/dashboard-run.json. Headless `python3 lab/monitor.py` writes evidence/monitoring-rerun.json. The offline page embeds evidence/monitoring.json. Use `python3 lab/dashboard.py --export` only to refresh that embedded record.
+
+After unexpected termination, use the checks above in the exact deployment directory. Never transfer ownership markers, prune Docker or destroy unknown containers. If the lab is running, restore the link before teardown. If the runner is gone and orphaned monitors remain, confirm IDs, label and expected ogmon- names. Remove only confirmed orphan IDs using `docker rm -f <confirmed-id>` in order grafana, prometheus, alertmanager, exporter. Use `python3 lab/og.py down` for the owned lightweight topology. Confirm empty inventories. Git history preserves earlier sources and evidence. Compare with `git diff 5925e3f..HEAD --stat`. Save work before any recovery. Use a new archive of HEAD for clean verification instead of resetting the checkout.
+
+## Acceptance and remaining work
+
+- Fresh tagged rehearsal from c3d4a3c passed OSPF, BGP, bidirectional A → B → A, 66 allowed and 264 denied probes, DHCP, DNS, queue and cleanup. One of 100 packets in each direction was lost during cut, none during restore. Counters incremented three extra times in aggregate. No causal attribution for those increments.
+- Fresh DC run proved 2 → 1 → 2 next hops on both leaves. Five-ship and scoped rollback records are earlier results. Recheck before presenting those as current.
+- Three monitoring runs confirmed WAN A, PrimaryWanLost on B, then A with the alert cleared. The Windows browser followed one drill. A clean archive of 724ad71 passed 14 tests, reproduced the embedded page byte for byte and completed the headless drill. Zero project containers at handoff. See TEST_RESULTS.md for the JSON files.
+- Release gate on any new host requires the above routing, segmentation, genuine alert and dashboard behavior, offline tests and clean shutdown. A fresh archive here reused installed dependencies and pinned images. A second computer and hosted CI are unverified.
+- P1 next in a clean archive, run `python3 lab/fleet.py --ships 5 --enterprise --mode plan`, check headroom, then the five-ship workflow above. In a separate segmented deployment repeat automation.py and compare all six rollback hashes. See NEXT_SESSION.md. Stop on failed checks and preserve evidence.
+- Remaining engineering includes a persistent incident lifecycle, central logs and durable history, API and roles, multi-ship operator UI and end-to-end testing. Short-lived samples can miss convergence losses. Do not substitute them for incident.py. P2 remains deferred per ROADMAP.md. No remote CI run, push, cloud apply or GitHub login was attempted during recovery.

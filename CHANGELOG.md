@@ -11,3 +11,4 @@
 - Live monitoring. Added a real FRR and probe sampler, isolated Prometheus, local Alertmanager and Grafana lifecycle, alert recovery and fresh fabric evidence.
 - Dashboard. Added a loopback live view, portable evidence replay and second monitored drill.
 - Reproduced segmented failover from a clean archive and preserved earlier evidence. Added offline monitoring tests and a read-only CI workflow. Headless reruns now write monitoring-rerun.json to protect the demo snapshot.
+- Release rehearsal. Verified byte-identical offline export and a third live monitoring drill from a clean local archive. Updated the demo guide, limits, test record, recovery commands and P1 queue.

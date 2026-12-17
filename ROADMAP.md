@@ -15,3 +15,6 @@ Do not advance a dependent gate on a diagram or fabricated measurement.
 3. Repeat segmented failover and P1 fabric/fleet/change checks, add local CI tests and capture limits.
 4. Rehearse from a fresh checkout, verify cleanup, freeze genuine release evidence, README and demo walkthrough.
 Advance early if a gate passes. P2 waits for release acceptance. No cloud apply or publication.
+
+## Recovery progress
+Days 1 and 2 passed locally. Day 3 segmented, DC and offline checks passed. Hosted CI is deferred. Earlier enterprise and rollback results await fresh checks. Day 4 clean archive checks passed for segmented and headless monitoring workflows on the same host. Keep the live demo and offline fallback together. Persistent incident handling and historical dashboards remain P1. See PROJECT_SPEC.md for every deferred phase.

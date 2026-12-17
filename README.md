@@ -1,16 +1,54 @@
-# OceanGrid
+# OceanGrid · Maritime network reliability lab
 
-A small, real maritime routing lab for a ship and headquarters. Two simulated providers carry an IT subnet in each direction. Local preference chooses A. Cutting its ship-facing link forces BGP to withdraw the primary path. An independent probe stream records what the endpoints experience. No route is injected by the test.
+What happens to traffic between a ship and headquarters when its primary carrier fails? OceanGrid cuts a real virtual Ethernet link, observes both routing tables and counts missed packets in both directions. It runs on one laptop with FRRouting, Containerlab and Python.
 
-## Reproduce from Ubuntu
+**[Open the recorded dashboard](dashboard.html)** locally in a browser and choose **Play incident**. It works offline. The timeline lets you inspect the selected path, BGP peers, probe loss and alerts at each checkpoint. A Git hosting preview may display the HTML source. Open the file from the checkout.
 
-Use the Git root in an open Ubuntu 24.04 WSL2 terminal. The tested versions are Containerlab 0.83.0, native Docker 29.10.2 and FRR 10.7.1 on x86-64. Use Ubuntu's system Python 3 with PyYAML. Docker and clab_admins membership grant effective root privileges. Use a dedicated lab environment. All experiment interfaces are namespace-local. There is no management bridge, external uplink, host port or cloud resource.
+```text
+ Ship IT ── OSPF ── Ship edge ──┬── WAN A · preferred ──┬── HQ edge ── OSPF ── HQ IT
+                                └── WAN B · standby ────┘
+                            eBGP                       eBGP
+```
+
+Both edges prefer A by local preference. When A withdraws the route, B carries traffic without a test-injected route. Both carriers share the same physical host. These timings include polling, Docker and local scheduling.
+
+| Check | Observed result |
+|---|---|
+| [Tagged failover](evidence/segmented-recovery.json) | Both FIBs on B after 1076 ms, back on A after 2119.6 ms. 99/100 replies each way during cut and 100/100 during restoration |
+| [Access policy](TEST_RESULTS.md) | Five zones at both sites. 66 allowed probes and 264 denials as expected across A → B → A. Three extra aggregate drop increments remain unexplained |
+| [Live monitoring](evidence/dashboard-run.json) | Grafana returned eight panels and a probe value of 1. Alertmanager fired PrimaryWanLost and cleared it |
+| [Data centre](evidence/fabric-recovery.json) | Two equal paths, one surviving path, then two again |
+| [Earlier fleet run](evidence/fleet-5.json) | Five ships plus HQ and data centre, 26 nodes. Only ship 5 switched WAN |
+
+## Run the live demo
+
+Use the Git root in an open Ubuntu 24.04 WSL2 terminal. The tested versions are Containerlab 0.83.0, native Docker 29.10.2 and FRR 10.7.1 on x86-64. Use Ubuntu's system Python 3 with PyYAML. Docker and clab_admins membership grant effective root privileges. Use a dedicated lab environment. All experiment interfaces are namespace-local. There is no management bridge, external lab uplink or published container port. The operator view binds only to host loopback.
 
 ```bash
-# Fetch once if absent. The installed image is reused by digest.
-docker image inspect quay.io/frrouting/frr:10.7.1@sha256:e995beaa50fdc9edb35eadcfefa29b7f062cc06f2b812613789b68fa541554d2 >/dev/null 2>&1 ||
-  docker pull quay.io/frrouting/frr:10.7.1@sha256:e995beaa50fdc9edb35eadcfefa29b7f062cc06f2b812613789b68fa541554d2
+# Check that the engine is available and no other lab is running
+docker info --format '{{.ServerVersion}}'
+python3 lab/og.py status
+python3 -m unittest discover -s lab -p 'test_*.py'
 
+# Only on an empty or incomplete image cache, fetch missing pinned images
+PYTHONPATH=lab python3 -c 'from monitor import IMAGES; print(*IMAGES.values(), sep="\n")' |
+while read -r image; do
+  docker image inspect "$image" >/dev/null 2>&1 || docker pull "$image" || exit 1
+done
+
+python3 lab/dashboard.py --live
+```
+
+Open **http://127.0.0.1:8765/** promptly. The page labels the archive while starting, follows the live drill, then keeps the completed timeline for review. Watch A → B → A and check that the alert clears. The runner removes the eight network nodes and four monitoring containers after the drill. Press **Ctrl+C** to stop the viewer. Grafana stays inside the isolated monitoring namespace. The browser view is served by Python.
+
+- `python3 lab/dashboard.py` serves the embedded recording without Docker.
+- `python3 lab/monitor.py` runs the same live drill headlessly and writes `evidence/monitoring-rerun.json`.
+- Live browser runs replace `evidence/dashboard-run.json`. The embedded baseline remains [monitoring.json](evidence/monitoring.json). After intentionally replacing that baseline, use `python3 lab/dashboard.py --export` and rerun tests.
+- Use one lab at a time. Check [recovery and dependencies](HANDOVER.md) before restarting an interrupted run.
+
+## Verify forwarding and isolation
+
+```bash
 bash lab/demo.sh
 bash lab/demo.sh --segmented
 ```
@@ -31,7 +69,7 @@ python3 lab/og.py down
 
 Keep Ubuntu open during a manual lab. Use `python3 lab/og.py status` to check ownership and state. A forced interrupt may leave A down. Use `python3 lab/og.py restore` to bring it up. For stale nodes after WSL shutdown or a partial deployment, run `python3 lab/og.py down` and deploy again. Preserve the ignored .run directory while deployed. The owner marker prevents adopting another deployment.
 
-Read [the packet path](ARCHITECTURE.md), [recorded tests](TEST_RESULTS.md), [limitations](KNOWN_ISSUES.md) and [the roadmap](PROJECT_SPEC.md). The environment is local and the company is fictional.
+Read [the packet path](ARCHITECTURE.md), [recorded tests](TEST_RESULTS.md), [limitations](KNOWN_ISSUES.md), [the four-day plan](ROADMAP.md) and [full scope](PROJECT_SPEC.md). The environment is local and the company is fictional.
 
 ### Scoped change rehearsal
 
