@@ -1,5 +1,9 @@
 # Changelog
 
+## Day 4 delivery · 18 December 2026
+
+Revalidated the v1.0.0 tree in clean archives. Added measured routing, isolation, automation, fabric, protected drill, fleet and resource records. Captured fresh browser screenshots, consolidated startup instructions and prepared a technical presentation, timed speaker script and interview answers. Retained the stable tag and separate v2 development path. Verified ownership of the private GitHub target.
+
 - Phase 0. Defined delivery gates, boundary, address plan, routing policies and recovery workflow.
 - Phases 1–2. Generated isolated Containerlab links, FRR and endpoint startup, OSPF and filtered eBGP. Added ownership checks and verified a fresh baseline.
 - Phase 3. Added guarded link cut, bidirectional loss measurement, FIB and provider counter validation, automatic recovery, offline tests and cold regression.

@@ -1,5 +1,39 @@
 # Validation ledger
 
+## Day 4 delivery audit
+
+Read [the release report](RELEASE.md) for the measurements, screenshots and limits. The earlier runs below retain their original values. The latest independent rerun used the exact v1.0.0 tree. Results are in [evidence/day4](evidence/day4/). The clean build and the lab used separate copies so that the browser saw an empty database. The managed viewer at 8766 was left untouched.
+
+To reproduce the engineering checks from the repository root in Ubuntu, start with no OceanGrid nodes or collectors. The following creates an isolated, disposable copy and keeps its outputs for review. Do not run two labs at once. The tagged lab may fetch the pinned dnsmasq APK if absent. Day 4 reused its cache.
+
+```bash
+(
+  set -euo pipefail
+  mkdir -p .run
+  work=$(mktemp -d .run/audit.XXXXXX)
+  echo "$work"
+  git archive v1.0.0 | tar -x -C "$work"
+  cd "$work"
+  bash scripts/oceangrid.sh test
+  python3 lab/automation.py generate --segmented
+  python3 lab/og.py up --segmented
+  trap 'python3 lab/og.py down' EXIT
+  python3 lab/check.py
+  python3 lab/incident.py --name regression
+  python3 lab/automation.py rehearse
+  python3 lab/og.py down
+  trap - EXIT
+  python3 lab/fabric.py
+  ~/.venvs/oceangrid-api/bin/python lab/verify_release.py
+  python3 lab/fleet.py --ships 5 --enterprise
+  bash scripts/oceangrid.sh status
+)
+```
+
+The recorded drill used an isolated HTTP server and a temporary operator capability. Both plan variants were generated twice with identical outputs per profile. The final monitoring deployment used the untagged profile. Its six rendered files matched that plan. The tagged plan intentionally uses eth1.50 on access routers. See [browser steps](DEMO.md#automated-browser-check). Use a second clean archive for the empty-history check and the same OCEANGRID_PORT for the server, browser test and shutdown.
+
+## Earlier measurements
+
 Phase 0 preflight confirmed Containerlab 0.83.0, Docker 29.10.2, Ubuntu's Python YAML module and the local FRR 10.7.1 image. Its isolated tool check found iproute2, ping, traceroute and vtysh. No network result yet.
 
 ## Lightweight routing

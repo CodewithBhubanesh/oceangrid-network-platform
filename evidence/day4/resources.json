@@ -1,0 +1,44 @@
+{
+  "source_commit": "39dc1fa25ec9a67388dac711f0f3925945333c94",
+  "utc_date": "2026-12-17",
+  "network_run_utc": [
+    "16:35:37",
+    "16:40:01"
+  ],
+  "segmented_after_routing_check": {
+    "clab-oglite-hq-edge": {
+      "memory_mib": 28.66,
+      "cpu_percent": 0.27
+    },
+    "clab-oglite-ship-pc": {
+      "memory_mib": 2.773,
+      "cpu_percent": 0.0
+    },
+    "clab-oglite-wan-a": {
+      "memory_mib": 24.96,
+      "cpu_percent": 0.28
+    },
+    "clab-oglite-hq-lan": {
+      "memory_mib": 23.05,
+      "cpu_percent": 0.04
+    },
+    "clab-oglite-hq-pc": {
+      "memory_mib": 2.125,
+      "cpu_percent": 0.0
+    },
+    "clab-oglite-wan-b": {
+      "memory_mib": 34.46,
+      "cpu_percent": 0.61
+    },
+    "clab-oglite-ship-edge": {
+      "memory_mib": 30.11,
+      "cpu_percent": 0.33
+    },
+    "clab-oglite-ship-lan": {
+      "memory_mib": 20.87,
+      "cpu_percent": 0.08
+    }
+  },
+  "viewer_rss_kib_after_browser_test": 53944,
+  "remaining_project_containers": 0
+}

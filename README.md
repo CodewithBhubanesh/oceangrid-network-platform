@@ -1,6 +1,6 @@
 # OceanGrid – Intelligent Maritime Network Automation and Reliability Platform
 
-**v1.0 · Local portfolio foundation** · [Five-minute demo](DEMO.md) · [Architecture and IP plan](ARCHITECTURE.md) · [Test results](TEST_RESULTS.md) · [V2 backlog](FUTURE_FEATURES.md)
+**v1.0 · Local portfolio foundation** · [Release report](RELEASE.md) · [Five-minute demo](DEMO.md) · [Technical presentation](PRESENTATION.md) · [Architecture and IP plan](ARCHITECTURE.md) · [Test results](TEST_RESULTS.md) · [V2 backlog](FUTURE_FEATURES.md)
 
 ![Five-vessel replay with dual WAN status](docs/screenshots/fleet.png)
 
@@ -18,18 +18,13 @@ bash scripts/oceangrid.sh test
 bash scripts/oceangrid.sh start
 ```
 
-Use another terminal for `bash scripts/oceangrid.sh status` and `bash scripts/oceangrid.sh stop`. OCEANGRID_PORT and OCEANGRID_PYTHON override the default port and Python path. The release was rehearsed from clean archives on a 16 GB Windows 11 WSL2 laptop. See [limits and troubleshooting](KNOWN_ISSUES.md) and [recovery instructions](HANDOVER.md).
+Open [the console](http://127.0.0.1:8766/) and choose **Play failover** for the recorded walkthrough. Stop the managed server from a second terminal with `bash scripts/oceangrid.sh stop`. Use `curl -fsS http://127.0.0.1:8766/healthz` for viewer health. On a Docker-equipped host, `bash scripts/oceangrid.sh status` also checks the lab. OCEANGRID_PORT and OCEANGRID_PYTHON override the default port and Python path.
+
+The release was rehearsed from clean archives on a 16 GB Windows 11 WSL2 laptop. See [limits and troubleshooting](KNOWN_ISSUES.md) and [recovery instructions](HANDOVER.md).
 
 ## Operations console
 
-Open [OceanGrid](http://127.0.0.1:8766/) while the local backend is running. On the prepared machine the production build is already in frontend/dist. Start the server from the Ubuntu Git root with `~/.venvs/oceangrid-api/bin/python lab/backend.py`. Stop it with Ctrl+C. No separate frontend server is needed.
-
-On a fresh checkout use [the backend environment instructions](HANDOVER.md#day-2--automation-and-read-only-api) and a recent Node.js installation (tested on Node 26.15.0, npm 11.21.3). Build once before starting FastAPI.
-
-```bash
-(cd frontend && npm ci --ignore-scripts && npm run build)
-~/.venvs/oceangrid-api/bin/python lab/backend.py
-```
+FastAPI serves the production build in frontend/dist. No separate frontend server is needed. On the prepared machine use `bash scripts/oceangrid.sh start` from the Ubuntu Git root if the viewer is offline. The local build used Node 26.15.0 and npm 11.21.3. See [backend environment instructions](HANDOVER.md#day-2--automation-and-read-only-api).
 
 ### Five-minute walkthrough
 
@@ -120,7 +115,7 @@ From a live segmented lab, after check.py, run `python3 lab/automation.py`. Requ
 
 ### Data centre
 
-Run `python3 lab/fabric.py` for an independent six-node fabric. It tests both ECMP paths in the FIB, cuts leaf1:eth2 toward spine1, validates the surviving route on each leaf, restores the link and removes the lab. `python3 lab/fabric.py --down` recovers a stopped run. See [fabric.json](evidence/fabric.json).
+Run `python3 lab/fabric.py` for an independent six-node fabric. It tests both ECMP paths in the FIB, cuts one leaf uplink at a time toward each spine, validates the surviving route on each leaf, restores each link and removes the lab. `python3 lab/fabric.py --down` recovers a stopped run. See [the two-link test](evidence/day4/fabric.json).
 
 ### Fleet
 

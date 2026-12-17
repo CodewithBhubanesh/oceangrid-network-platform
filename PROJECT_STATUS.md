@@ -1,6 +1,14 @@
-# OceanGrid · v1.0.0 foundation · 17 December 2026
+# OceanGrid · v1.0.0 foundation · 18 December 2026
 
-**Local acceptance passed.** Branch codex/oceangrid-core. Use `git show --no-patch v1.0.0` for the release commit. At handoff, the managed loopback viewer is available on port 8766, operator mode is disabled and no project containers remain. Check current state with `bash scripts/oceangrid.sh status`. No GitHub authentication, push or public release.
+**Local acceptance passed.** The stable tag v1.0.0 points to 39dc1fa. [Day 4 review](RELEASE.md) covers the fresh rerun, [presentation](PRESENTATION.md) covers the interview. The delivery checkpoint adds reports and screenshots without changing the tagged application. The managed loopback viewer is available on port 8766 with operator mode disabled and no project containers. Confirm with `bash scripts/oceangrid.sh status`.
+
+**Delivery target.** Private personal repository `oceangrid-network-platform`. Owner, privacy and push permission verified. Use main for delivery and codex/v2 for local expansion. Repository Actions disabled before initial upload pending confirmation of free quota. Hosted CI remains unverified. Verify remote references and Actions as described in NEXT_SESSION.md. Do not publish publicly or incur charges.
+
+## Day 4 rerun
+
+The tagged tree passed 30 automated tests, a production build, Edge integration, empty-history startup and shutdown, routing and segmentation, failover, six-router rollback, both fabric uplink failures, the protected HTTP drill and a 26-node fleet deployment. The latest WAN observations were 765.8 ms to B and 2073.7 ms back to A. Each direction lost one of 100 probes on cut and zero on restore. All test deployments were removed. [Records](evidence/day4/) include resource samples.
+
+## Original tag acceptance
 
 | Gate | Evidence |
 |---|---|

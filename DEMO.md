@@ -1,5 +1,7 @@
 # Five minutes with OceanGrid
 
+Use the [speaker script and interview answers](PRESENTATION.md) alongside this walkthrough. The [Day 4 report](RELEASE.md) identifies the exact source and test runs. The built-in trace is an earlier measurement and its timestamps can differ.
+
 **Question:** Can the ship still reach headquarters when its preferred provider disappears, and how do we prove recovery?
 
 ## Before the interview

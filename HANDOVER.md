@@ -4,6 +4,10 @@ OceanGrid is an intelligent maritime network automation and reliability portfoli
 
 ## Start here · v1.0.0 local foundation
 
+**Day 4 delivery.** The immutable v1.0.0 tag at 39dc1fa contains the tested runtime. The delivery branch main adds [the release review](RELEASE.md), [presentation](PRESENTATION.md), new screenshots and [audit evidence](evidence/day4/). Use main for the full submission. The local codex/v2 branch begins from delivery, with the [future register](FUTURE_FEATURES.md) intact. Use `git switch codex/v2` only from a clean tree with no active deployment. In a new clone, create the branch from main if absent. Never move the stable tag or force-push a release.
+
+The private GitHub target is `oceangrid-network-platform` on the verified owner's personal account. Authentication is per developer. Do not include account names, credential material, ignored runtime folders or generated backups in project memory. Check NEXT_SESSION.md for remote verification and workflow limits. Earlier notes about deferring GitHub describe prior milestones.
+
 Use the repository itself as memory. Start with AGENTS.md, PROJECT_STATUS.md and NEXT_SESSION.md. Read [DEMO.md](DEMO.md) for the walkthrough and TEST_RESULTS.md for measurements. For a clean copy extract `git archive v1.0.0` into a new empty directory. Never overwrite an active deployment. Use `git show --no-patch v1.0.0` to identify the frozen commit.
 
 Check `bash scripts/oceangrid.sh status` before starting anything. Follow README.md for a fresh setup. Use `bash scripts/oceangrid.sh start` for the viewer and `bash scripts/oceangrid.sh stop` in another terminal. Only the optional operator entrypoint accepts a temporary passphrase and enables POST /api/v1/drills for one fixed drill. Never run the CLI drill and the web drill concurrently. After a hard stop inspect the original .run markers and Docker inventory before attempting cleanup.
