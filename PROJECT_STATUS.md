@@ -1,6 +1,6 @@
 # OceanGrid · 17 December 2026
 
-**Day 2 live API drill passed.** Verified inventory, Ansible rollback, FastAPI health checks, Prometheus, Grafana and a persistent Alertmanager incident. Five real samples and the incident survived an API restart. Readiness returned offline after teardown. No lab containers remained.
+**Day 2 complete locally.** Six-router Ansible rollback, FastAPI status, persisted incidents, health checks and continuous collection passed. Five samples and one resolved incident survived the HTTP server restart. The separate watch test collected two further samples. All 26 automated tests passed. No lab or server left running.
 
 | Scope | Measured status |
 |---|---|
@@ -13,4 +13,4 @@
 
 Start with HANDOVER.md and NEXT_SESSION.md. Use TEST_RESULTS.md for evidence and KNOWN_ISSUES.md for limitations.
 
-Day 1 core networking complete. Four live deployments removed. Zero remaining OceanGrid containers. All 16 offline tests passed. No active core blocker. See evidence/day1-*.json.
+Next connect the existing operator view to stored incidents without losing offline replay. Local-only API. PostgreSQL, WebSockets and multi-user permissions remain future scope. No active blocker.

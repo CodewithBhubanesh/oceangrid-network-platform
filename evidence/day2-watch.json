@@ -1,0 +1,46 @@
+{
+  "after": "offline",
+  "before": "offline",
+  "completed": "2026-12-17T15:39:02.862+00:00",
+  "last_sample": {
+    "alerts": [],
+    "checks": {
+      "alertmanager": true,
+      "grafana": true,
+      "hq_ospf": true,
+      "prometheus_matches_fib": true,
+      "ship_ospf": true,
+      "wan-a_bgp": true,
+      "wan-b_bgp": true
+    },
+    "health": "healthy",
+    "measured": 1797521935.538,
+    "metrics": {
+      "og_bgp_established{provider=\"wan-a\"}": 1,
+      "og_bgp_established{provider=\"wan-b\"}": 1,
+      "og_jitter_ms": 0.1232,
+      "og_loss_percent": 0,
+      "og_probe_success": 1,
+      "og_provider_in_use{provider=\"wan-a\"}": 1,
+      "og_provider_in_use{provider=\"wan-b\"}": 0,
+      "og_rtt_ms": 0.2462,
+      "og_sample_timestamp_seconds": 1797521935.538,
+      "og_wan_rx_bytes_total{provider=\"wan-a\"}": 7878,
+      "og_wan_rx_bytes_total{provider=\"wan-b\"}": 5816,
+      "og_wan_tx_bytes_total{provider=\"wan-a\"}": 7693,
+      "og_wan_tx_bytes_total{provider=\"wan-b\"}": 5635
+    },
+    "observed": 1797521936.6186483,
+    "prometheus_providers": [
+      "wan-a"
+    ],
+    "provider": "wan-a"
+  },
+  "prior_incidents_preserved": true,
+  "ready": true,
+  "remaining_containers": 0,
+  "run_id": 2,
+  "sample_count": 2,
+  "started": "2026-12-17T15:38:19.845+00:00",
+  "state": "stopped"
+}

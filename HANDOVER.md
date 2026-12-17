@@ -36,13 +36,34 @@ python3 lab/og.py down
 
 WSL idle exit can remove veth links. Never trust container state alone. Run og.py status first. After a forced stop restore A with python3 lab/og.py restore if live, then use down and a fresh up. For DC use python3 lab/fabric.py --down. For fleet use the identical ship count/profile and --mode down. Never prune Docker. Prior failures included missing links after WSL idle, premature ping before convergence, and local IPv4 gateway leakage. Restart policy no, readiness checks and ingress ACLs addressed those. No claim of physical satellite performance or intersite IPv6.
 
-## Paused after Day 1 · 17 December 2026
+## Day 2 · automation and read-only API
 
-Resume on `codex/oceangrid-core`. The last engineering commit is `f57b74f` (WAN timing and IPv6 drop accounting), following `a8c1089` (fleet and ECMP). All six Day 1 JSON records are tracked. No unfinished source edits, open link faults or active blockers. Docker listed zero OceanGrid containers at 11:17 UTC. Keep ignored .run directories and previous evidence intact. The next queued verification is scoped Ansible rollback. Follow NEXT_SESSION.md only when development resumes.
+Use Ubuntu at the Git root. The existing API environment is `~/.venvs/oceangrid-api` (Python 3.12, FastAPI 0.168.1, Uvicorn 0.58.0). On a fresh machine only, use `python3 -m venv ~/.venvs/oceangrid-api` and `~/.venvs/oceangrid-api/bin/python -m pip install -r requirements-api.txt`. Keep the existing Ansible environment separate.
+
+```bash
+# Inventory, Ansible hosts and six FRR files in .run/plans/segmented
+python3 lab/automation.py generate --segmented
+# With a verified owned segmented lab only
+id=$(python3 lab/automation.py backup)
+python3 lab/automation.py compare "$id"
+python3 lab/automation.py rehearse
+python3 lab/automation.py compare "$id"
+python3 lab/og.py down
+```
+
+Comparison exits 1 on drift. Manifests cover all six running configurations. The rehearsal changes only the ship's WAN A preference and verifies restoration. Full backups in .run/backups stay local. Never edit a manifest to force a match.
+
+Use one collector at a time with no existing lab. Terminal 1 runs `~/.venvs/oceangrid-api/bin/python lab/backend.py`. Terminal 2 runs `~/.venvs/oceangrid-api/bin/python lab/collect.py --watch` for continuous sampling or `~/.venvs/oceangrid-api/bin/python lab/collect.py --drill` for one deliberate cut and recovery. Stop watch with Ctrl+C, wait for teardown, then stop the API. The existing dashboard remains independent. Avoid concurrent deployments. Use `~/.venvs/oceangrid-api/bin/python lab/verify_api.py` alone for an end-to-end HTTP drill that writes evidence/api-rerun.json.
+
+GET http://127.0.0.1:8766/api/status for freshness, /api/devices for the startup inventory, /api/runs for config hashes and Grafana checks, /api/telemetry and /api/incidents for newest-first records with optional run_id and limit. /healthz checks the API and database. /readyz returns 200 only for a healthy current sample. /openapi.json lists the routes. No public access, HTTP writes or login. Treat local clients as trusted.
+
+Preserve .run/history.sqlite3 across sessions. It keeps the last 2,000 samples and separate run and incident records. Times are Unix seconds. Samples over 30 seconds old are stale. An unknown Alertmanager response cannot resolve an incident. A stopped run without a clear event leaves an unconfirmed incident. The earlier dashboard and monitor scripts do not populate this database. Keep the tracked JSON evidence for portability.
 
 ## Recovery point
 
-Branch codex/oceangrid-core. Day 1 began at 35b69c6. Fleet and two-link ECMP checkpoint a8c1089. Find the WAN checkpoint with `git log -1 --oneline -- evidence/day1-regression.json`. Initial checkpoint 5925e3f, last pre-interruption fleet code 5f79d32. Use git log -1 for the latest checkpoint. At recovery the tree was clean, no project containers were active, all eight evidence files parsed and the topology sizes matched. No unfinished files were discarded. GitHub deferred.
+Branch codex/oceangrid-core. Day 1 began at 35b69c6. Fleet and two-link ECMP checkpoint a8c1089. WAN checkpoint f57b74f is visible with `git log -1 --oneline -- evidence/day1-regression.json`. Initial checkpoint 5925e3f, last pre-interruption fleet code 5f79d32. Use git log -1 for the latest checkpoint. At recovery the tree was clean, no project containers were active, all eight evidence files parsed and the topology sizes matched. No unfinished files were discarded. GitHub deferred.
+
+Day 2 resumed from e0cc0fa. See 89f2258 for automation and e7a23ad for the collector, SQLite history and API. Check git log -1 for the most recent verification checkpoint.
 
 ## Verified work
 
@@ -105,8 +126,8 @@ After unexpected termination, use the checks above in the exact deployment direc
 
 - Day 1 core networking passed. Both WAN profiles independently timed FRR BGP tables and Linux FIB changes. Each lost 1/100 per direction on cut and zero on restore. All 330 policy probes matched. Four additional drops were identified as IPv6 router solicitations by the new counters. All four deployments removed, 16 offline tests passed. Use TEST_RESULTS.md and evidence/day1-*.json. No active core blocker.
 - Earlier tagged rehearsal from c3d4a3c passed OSPF, BGP, bidirectional A → B → A, 66 allowed and 264 denied probes, DHCP, DNS, queue and cleanup. One of 100 packets in each direction was lost during cut, none during restore. Counters incremented three extra times in aggregate. No causal attribution for those increments.
-- Day 1 DC tests cut each leaf1 uplink separately. Both leaves showed 2 → 1 → 2 → 1 → 2 paths and passed 50/50 stable probes. Five-ship enterprise rerun passed with 18 → 17 → 18 BGP sessions. See evidence/day1-fabric.json and evidence/day1-fleet-5.json. Scoped Ansible rollback remains an earlier result.
+- Day 1 DC tests cut each leaf1 uplink separately. Both leaves showed 2 → 1 → 2 → 1 → 2 paths and passed 50/50 stable probes. Five-ship enterprise rerun passed with 18 → 17 → 18 BGP sessions. See evidence/day1-fabric.json and evidence/day1-fleet-5.json. Day 2 also reverified scoped Ansible rollback.
 - Three monitoring runs confirmed WAN A, PrimaryWanLost on B, then A with the alert cleared. The Windows browser followed one drill. A clean archive of 724ad71 passed 14 tests, reproduced the embedded page byte for byte and completed the headless drill. Zero project containers at handoff. See TEST_RESULTS.md for the JSON files.
 - Release gate on any new host requires the above routing, segmentation, genuine alert and dashboard behavior, offline tests and clean shutdown. A fresh archive here reused installed dependencies and pinned images. A second computer and hosted CI are unverified.
-- For later P1 work repeat automation.py in a separate segmented deployment and compare all six rollback hashes. Check NEXT_SESSION.md. Stop on failed checks and preserve evidence.
-- Remaining engineering includes a persistent incident lifecycle, central logs and durable history, API and roles, multi-ship operator UI and end-to-end testing. Short-lived samples can miss convergence losses. Do not substitute them for incident.py. P2 remains deferred per ROADMAP.md. No remote CI run, push, cloud apply or GitHub login was attempted during recovery.
+- Day 2 passed six-router comparison and rollback, API failover, alert persistence, continuous sampling and clean shutdown. See evidence/day2-*.json. No active deployment. Next use NEXT_SESSION.md.
+- Remaining engineering includes incident acknowledgement, central logs, PostgreSQL, WebSockets and roles, multi-ship operator UI and end-to-end testing. Short-lived samples can miss convergence losses. Do not substitute them for incident.py. P2 remains deferred per ROADMAP.md. No remote CI run, push, cloud apply or GitHub login was attempted during recovery.

@@ -6,3 +6,4 @@
 4. Record actual route and traffic samples with monotonic times. Local timing includes Docker and host scheduling. A link cut tests carrier loss, not satellite impairment or provider blackholing.
 5. The four-day gate prioritizes live telemetry, reliability and a reproducible operator view. Preserve all earlier network work and defer optional expansion.
 6. Use a standalone HTML replay and a local read-only HTTP view to demonstrate measurements without exposing Grafana or Docker. Retain the richer application platform in the backlog. Preserve the original monitoring baseline when rerunning headless drills.
+7. For the 16 GB single-user machine use SQLite and a separate read-only FastAPI process. Avoid an extra database service during the demo. Preserve the later PostgreSQL and authenticated streaming scope.

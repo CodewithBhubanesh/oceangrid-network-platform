@@ -39,3 +39,6 @@ Ship i takes offset 16 × (i−1) and HQ takes 2. Access /31s start at 10.253.0.
 A host sampler may read only owned lab nodes. A separate shared loopback namespace carries the exporter, Prometheus, Grafana and Alertmanager. No Docker socket in monitoring containers. Expose only read-only results to the operator.
 
 lab/monitor.py samples the ship-edge FIB, BGP peer state, RX/TX bytes and ship-to-HQ ICMP. An atomic file connects the runner to monitor/exporter.py. The four monitoring containers share only loopback. Grafana queries Prometheus. Alertmanager receives local alerts. lab/dashboard.py publishes a separate read-only operator view at 127.0.0.1:8765, with no Docker controls in HTTP. dashboard.html embeds a measured offline recording.
+
+## Local status API
+lab/collect.py owns the disposable lightweight lab and reads real probes, edge routing, Prometheus, Grafana health and Alertmanager. lab/history.py writes observations and incident transitions transactionally to SQLite. lab/backend.py serves read-only HTTP on loopback in a separate process. No endpoint can execute a command. Health is sampled at intervals. Incident times denote the collector's observation of an alert state.

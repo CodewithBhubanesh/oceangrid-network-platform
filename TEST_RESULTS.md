@@ -90,3 +90,7 @@ Six Day 1 JSON files tracked across a8c1089 and f57b74f. Docker inventory includ
 ## Day 2 · FastAPI drill
 
 [Measured HTTP and routing record](evidence/day2-api.json) covers a live eight-node network and four monitoring containers. Inventory matched eight address plans. Grafana 13.4.0 served eight panels and a live value of 1 through Prometheus. During a controlled cut, WAN A → B → A matched Prometheus. Readiness returned 200 → 503 → 200. A 503 indicated degraded redundancy while B forwarded. PrimaryWanLost opened on B and resolved once on A. The SQLite log retained five samples and the incident through a loopback API server restart. Status was offline and readiness 503 after collection stopped. A POST to status returned 405. Inventory confirmed zero containers after teardown. 23 local unit tests passed.
+
+## Day 2 · separate service processes
+
+[Watch run](evidence/day2-watch.json) used the actual 127.0.0.1:8766 backend and a separate collector. With no live run, readiness returned 503. Two healthy WAN A samples were available across HTTP, with readiness 200. SIGINT stopped collection, removed all lab containers, preserved the earlier incident and returned readiness to 503. The API then stopped. Three HTTP contract tests covered empty history, method and Host restrictions, limits, run selection, stale and stopped samples. Together with 23 lab tests, 26 passed locally. Hosted CI has not run.

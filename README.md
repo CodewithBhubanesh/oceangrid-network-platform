@@ -55,6 +55,10 @@ bash lab/demo.sh --segmented
 
 Run one at a time. Each command checks offline invariants, starts eight nodes, verifies routing, cuts and restores A, writes JSON evidence, and removes its deployment. The segmented profile also downloads one pinned Alpine dnsmasq package on first use. It checks the hash and Alpine signature. The actual containers have no Internet path. Evidence filenames are reused on reruns. Git preserves the previous record.
 
+## Automation and status API
+
+[Day 2 instructions](HANDOVER.md#day-2--automation-and-read-only-api) cover standalone inventory, backups, configuration comparison and optional local HTTP monitoring. On the prepared machine run `~/.venvs/oceangrid-api/bin/python lab/backend.py` in Ubuntu. Read [network status](http://127.0.0.1:8766/api/status) and [incident history](http://127.0.0.1:8766/api/incidents). In a second terminal run `~/.venvs/oceangrid-api/bin/python lab/collect.py --watch` with no other lab running. Ctrl+C stops collection and removes the lab. The API labels retained measurements offline. See [live HTTP evidence](evidence/day2-api.json).
+
 ## Inspect a live lab
 
 ```bash
