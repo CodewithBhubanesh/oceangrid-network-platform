@@ -67,8 +67,13 @@ def cli():
         if not OWNER.exists():
             OWNER.write_text(secrets.token_hex(12))
         render(OWNER.read_text().strip(), args.segmented)
-        call("containerlab", "deploy", "-t", str(TOPO), "--skip-post-deploy", timeout=180)
-        require_lab()
+        try:
+            call("containerlab", "deploy", "-t", str(TOPO), "--skip-post-deploy", timeout=180)
+            require_lab()
+        except BaseException:
+            if inventory():
+                call("containerlab", "destroy", "-t", str(TOPO), timeout=120)
+            raise
         print("Eight OceanGrid nodes running with network mode none")
     elif action == "down":
         if inventory():

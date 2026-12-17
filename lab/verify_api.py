@@ -19,11 +19,11 @@ from monitor import monitors
 
 
 @contextmanager
-def local_api():
+def local_api(operator=None):
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
-        server = uvicorn.Server(uvicorn.Config(create_app(History()), access_log=False,
+        server = uvicorn.Server(uvicorn.Config(create_app(History(), operator), access_log=False,
                                                log_level="warning", loop="asyncio"))
         thread = threading.Thread(target=server.run, kwargs={"sockets": [sock]}, daemon=True)
         thread.start()

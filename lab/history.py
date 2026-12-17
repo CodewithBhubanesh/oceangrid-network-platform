@@ -15,7 +15,13 @@ class History:
         self.path = path
         path.parent.mkdir(parents=True, exist_ok=True)
         with self.connect() as db:
+            version = db.execute("PRAGMA user_version").fetchone()[0]
+            if version > 1:
+                raise RuntimeError("Newer OceanGrid history schema, upgrade the application first")
+            if version == 1:
+                return
             db.executescript("""
+                BEGIN IMMEDIATE;
                 CREATE TABLE IF NOT EXISTS runs (
                     id INTEGER PRIMARY KEY, started REAL NOT NULL, ended REAL,
                     state TEXT NOT NULL, mode TEXT NOT NULL, metadata TEXT NOT NULL);
@@ -29,6 +35,8 @@ class History:
                     opened_provider TEXT, resolved_provider TEXT);
                 CREATE UNIQUE INDEX IF NOT EXISTS open_per_alert
                     ON incidents(run_id,name) WHERE resolved IS NULL;
+                PRAGMA user_version=1;
+                COMMIT;
             """)
 
     @contextmanager

@@ -20,3 +20,5 @@ api=~/.venvs/oceangrid-api/bin/python
 "$api" -m unittest discover -s lab -p 'test_*.py'
 PYTHONPATH=lab "$api" -m unittest discover -s tests -p 'test_*.py'
 ```
+
+Release gate 1 passed. Next connect Settings, diagnosis and local backup records to /api/v1. Rehearse in an archive before tagging.

@@ -63,6 +63,7 @@ def sample():
         values["og_bgp_established"+label] = int(peers.get(remote.ip, {}).get("state") == "Established")
         values["og_provider_in_use"+label] = int(selected == remote.ip)
         link = next(x for x in links if x["ifname"] == port.name)
+        values["og_interface_up"+label] = int(link.get("operstate") == "UP")
         for direction in ("rx", "tx"):
             values[f"og_wan_{direction}_bytes_total"+label] = link["stats64"][direction]["bytes"]
     values["og_sample_timestamp_seconds"] = round(time.time(), 3)
@@ -139,14 +140,24 @@ class Stack:
 
 @contextmanager
 def managed():
+    import fcntl
+    RUN.mkdir(exist_ok=True)
+    with (RUN/"collector.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        with deploy_stack() as stack:
+            yield stack
+
+
+@contextmanager
+def deploy_stack():
     if inventory() or monitors():
         raise RuntimeError("existing lab or monitoring run detected, refusing to adopt it")
     for image in IMAGES.values():
         call("docker", "image", "inspect", "--format", "{{.Id}}", image)
     stack = Stack()
     DATA.mkdir(parents=True, exist_ok=True)
+    subprocess.run([*LAB_CLI, "up"], check=True)
     try:
-        subprocess.run([*LAB_CLI, "up"], check=True)
         wait_for(snapshot)
         sample()
         stack.boot()

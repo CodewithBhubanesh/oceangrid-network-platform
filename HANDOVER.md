@@ -139,3 +139,7 @@ After unexpected termination, use the checks above in the exact deployment direc
 - Release gate on any new host requires the above routing, segmentation, genuine alert and dashboard behavior, offline tests and clean shutdown. A fresh archive here reused installed dependencies and pinned images. A second computer and hosted CI are unverified.
 - Day 2 passed six-router comparison and rollback, API failover, alert persistence, continuous sampling and clean shutdown. See evidence/day2-*.json. No active deployment. Next use NEXT_SESSION.md.
 - Remaining engineering includes shared incident acknowledgement, central logs, PostgreSQL, WebSockets and roles, live multi-ship collection and cross-host testing. Short-lived samples can miss convergence losses. Do not substitute them for incident.py. P2 remains deferred per ROADMAP.md. No remote CI run, push, cloud apply or GitHub login was attempted during recovery.
+
+## Foundation gate 1
+
+lab/control.py permits one authenticated fixed drill per explicitly armed server. Default is viewer. lab/diagnosis.py explains incidents using only associated measured windows. Existing GET paths still work alongside /api/v1. Local history now has a transactional schema version. Preserve .run/history.sqlite3.

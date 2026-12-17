@@ -106,3 +106,7 @@ React and TypeScript built with Vite. 23 offline and four HTTP tests passed loca
 In the in-app browser checked 1366 × 820 desktop and 320 × 670 mobile layouts, both themes, vessel details, topology, provider sessions, routing, timed playback, inventory search, review toggling, incident links, configuration snapshots and ECMP controls. No browser console errors observed. Mobile tables scroll internally. Fixed provider selection, the one-path label and alert-clear versus forwarding recovery reporting.
 
 [Observed collector run 4](evidence/day3-console.json) records five windows. Browser showed healthy WAN A at 15:59:19 UTC, reachable WAN B with one of two ship-edge peers at 15:59:23, PrimaryWanLost at 15:59:27, alert clear while still on B at 15:59:33, then healthy A at 15:59:36. These are sample times. Recovery was verified only on the final healthy sample. Lab returned to offline and retained the recorded result. Zero lab and monitoring containers remained.
+
+## Release gate 1
+
+[Protected drill](evidence/release-drill.json) verified HTTP 401 without authorization, 202 on one operator request and 403 on reuse. Both WAN interfaces were measured. Primary link transitioned up → down → up. The rules tied PrimaryWanLost to observed link and BGP loss, and verified post-clearance forwarding. No nodes remained. Seven HTTP, migration and diagnosis tests passed.

@@ -142,6 +142,25 @@ def load_backup(key, profile):
     return saved
 
 
+def backup_records():
+    # Only verified manifests and hashes cross the API boundary.
+    result = []
+    for path in sorted((RUN/"backups").glob("*/manifest.json"), reverse=True):
+        key = path.parent.name
+        if not re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d-\d\d-\d\d\.\d{3}\+00-00", key):
+            continue
+        try:
+            profile = json.loads(path.read_text())["profile"]
+            expect(profile in ("lite", "segmented"), "unknown profile")
+            hashes = checksums(load_backup(key, profile))
+            result.append({"id": key, "profile": profile, "verified": True, "sha256": hashes})
+        except (OSError, AssertionError, KeyError, TypeError, ValueError):
+            result.append({"id": key, "verified": False})
+        if len(result) == 20:
+            break
+    return result
+
+
 def comparison(saved, current):
     before, after = checksums(saved), checksums(current)
     return {n: {"backup_sha256": before[n], "running_sha256": after[n]}

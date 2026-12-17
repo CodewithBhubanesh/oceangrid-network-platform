@@ -14,3 +14,5 @@
 Start with HANDOVER.md and NEXT_SESSION.md. Use TEST_RESULTS.md for evidence and KNOWN_ISSUES.md for limitations.
 
 The local console server was left running for inspection. The five-vessel and data-centre recordings, illustrative map, real API history, local review state, failover and verified recovery are documented in README.md. Day 4 release rehearsal is next. Hosted CI, live multi-ship telemetry and multi-user features are still unverified or deferred.
+
+Release gate 1 passed. Versioned API, interface status, typed one-shot operator drill, migration guard and evidence-based diagnosis verified. UI integration and clean rehearsal pending.
