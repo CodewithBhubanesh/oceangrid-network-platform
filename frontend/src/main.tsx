@@ -28,6 +28,8 @@ import { frames, phases, time, useLab } from './data'
 import { Fleet } from './Fleet'
 import { Configs, DataCentre, Devices, Incidents, Performance, Routes } from './Operations'
 import { Badge, Modal } from './ui'
+import SettingsIcon from 'lucide-react/icons/settings'
+import { Settings, Findings, Backups } from './Release'
 import './style.css'
 
 const nav = [
@@ -39,6 +41,7 @@ const nav = [
   { label: 'Inventory', icon: Boxes },
   { label: 'Incidents', icon: ShieldAlert },
   { label: 'Configurations', icon: History },
+  { label: 'Settings', icon: SettingsIcon },
 ]
 function current() {
   const id = location.hash.slice(1)
@@ -68,6 +71,10 @@ function App() {
     [play, animate] = useState(false)
   const [source, select] = useState('current')
   const lab = useLab()
+  function toggleTheme() {
+    setLight(!light)
+    localStorage.setItem('og.theme', light ? 'dark' : 'light')
+  }
   const overview = page === 'Overview' || page === 'Topology'
   const replay = overview || page === 'Routing'
   const go = (p: string) => {
@@ -180,10 +187,7 @@ function App() {
             <button
               className="icon"
               aria-label={'Use ' + (light ? 'dark' : 'light') + ' theme'}
-              onClick={() => {
-                setLight(!light)
-                localStorage.setItem('og.theme', light ? 'dark' : 'light')
-              }}
+              onClick={toggleTheme}
             >
               {light ? <Moon /> : <Sun />}
             </button>
@@ -212,7 +216,9 @@ function App() {
                         ? 'Configuration history and rollback verification'
                         : page === 'Inventory'
                           ? 'Interfaces, BGP sessions and OSPF adjacency'
-                          : 'Network alerts and verified recoveries'}
+                          : page === 'Settings'
+                            ? 'Local preferences and operator access'
+                            : 'Network alerts and verified recoveries'}
               </p>
             </div>
             <div className="row">
@@ -268,7 +274,12 @@ function App() {
           {page === 'Performance' && <Performance lab={lab} source={source} setSource={select} />}
           {page === 'Inventory' && <Devices lab={lab} />}
           {page === 'Incidents' && <Incidents lab={lab} view={view} />}
+          {page === 'Incidents' && <Findings lab={lab} />}
           {page === 'Configurations' && <Configs lab={lab} />}
+          {page === 'Configurations' && <Backups />}
+          {page === 'Settings' && (
+            <Settings lab={lab} light={light} theme={toggleTheme} view={() => view('current')} />
+          )}
         </main>
       </div>
       {help && (

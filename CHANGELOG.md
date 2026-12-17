@@ -20,3 +20,4 @@
 - Day 3. Added per-device routing observations and optional static console hosting on FastAPI.
 - Day 3. Added a responsive React and TypeScript console, fleet replay, topology, live and historical operations views, local incident reviews, device inspection, ECMP playback, dark and light themes and a five-minute tour.
 - Added versioned APIs, an opt-in single-use operator drill, interface telemetry, backup integrity records, schema protection and a rule-based diagnostic provider.
+- Connected diagnosis, operator controls, settings, interface state and backup integrity to the console. Added repeatable launch, stop and headless browser test commands, screenshots and clean-archive network evidence.

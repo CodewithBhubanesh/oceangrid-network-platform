@@ -408,6 +408,7 @@ export function Performance({
                   <tr>
                     <th>Provider</th>
                     <th>Ship BGP</th>
+                    <th>Interface</th>
                     <th>Forwarding</th>
                     <th>Received</th>
                     <th>Transmitted</th>
@@ -418,6 +419,13 @@ export function Performance({
                     <tr key={w}>
                       <td>{wan(w)}</td>
                       <td>{providerMetric(last, w, 'bgp_established') ? 'Established' : 'Down'}</td>
+                      <td>
+                        {providerMetric(last, w, 'interface_up') == null
+                          ? 'Unmeasured'
+                          : providerMetric(last, w, 'interface_up')
+                            ? 'Up'
+                            : 'Down'}
+                      </td>
                       <td>{last.provider === w ? 'Selected' : 'Inactive'}</td>
                       {['rx', 'tx'].map((dir) => (
                         <td key={dir}>

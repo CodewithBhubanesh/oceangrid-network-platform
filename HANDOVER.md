@@ -143,3 +143,7 @@ After unexpected termination, use the checks above in the exact deployment direc
 ## Foundation gate 1
 
 lab/control.py permits one authenticated fixed drill per explicitly armed server. Default is viewer. lab/diagnosis.py explains incidents using only associated measured windows. Existing GET paths still work alongside /api/v1. Local history now has a transactional schema version. Preserve .run/history.sqlite3.
+
+## Foundation gate 2
+
+Use bash scripts/oceangrid.sh start for the viewer or operator for a single guarded lab drill, and stop for a managed server. Settings shows control state. Incidents explains measured failures. Configuration backups lists integrity-checked local manifests.

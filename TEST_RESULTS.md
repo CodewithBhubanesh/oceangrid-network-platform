@@ -110,3 +110,9 @@ In the in-app browser checked 1366 × 820 desktop and 320 × 670 mobile layouts,
 ## Release gate 1
 
 [Protected drill](evidence/release-drill.json) verified HTTP 401 without authorization, 202 on one operator request and 403 on reuse. Both WAN interfaces were measured. Primary link transitioned up → down → up. The rules tied PrimaryWanLost to observed link and BGP loss, and verified post-clearance forwarding. No nodes remained. Seven HTTP, migration and diagnosis tests passed.
+
+## Release gate 2
+
+A fresh archive of 6546d86 ran the segmented, rollback, fabric and five-ship exercises with no carried .run state. [Routing](evidence/release-network/tagged.json) and [segmented failover](evidence/release-network/segmented-regression.json) passed 66 allowed and 264 denied checks. Both FIBs observed B at 696.0 ms and A at 1708.6 ms, both BGP tables at 977.8 and 1787.1 ms respectively. Each direction received 99/100 on cut and 100/100 on restore. [Rollback](evidence/release-network/change.json) restored all six hashes. [Fabric](evidence/release-network/fabric.json) passed 2 → 1 → 2 → 1 → 2. [Fleet](evidence/release-network/fleet-5.json) ran 26 nodes simultaneously with 18 → 17 → 18 BGP sessions and 440.79–441.75 MiB of summed Docker memory readings. This excludes WSL and Docker overhead. No nodes remained.
+
+The production viewer passed frontend/test-console.mjs in an ephemeral Edge profile. The test checked failover, provider and route details, both ECMP path counts, inventory, diagnosis, backups, viewer-only Settings, theme, graphs and mobile width. Screenshots saved under docs/screenshots/.

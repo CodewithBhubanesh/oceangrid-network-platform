@@ -22,3 +22,5 @@ PYTHONPATH=lab "$api" -m unittest discover -s tests -p 'test_*.py'
 ```
 
 Release gate 1 passed. Next connect Settings, diagnosis and local backup records to /api/v1. Rehearse in an archive before tagging.
+
+Gate 2 passed. Finish release instructions, v2 registry, clean console reproduction and tag review.
